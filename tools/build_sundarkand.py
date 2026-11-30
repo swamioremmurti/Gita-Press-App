@@ -29,7 +29,7 @@ MAP = {
     "Title-Page---Tvamev-mata": "cover-Tvamev-mata",
     "Title-Page---Author-Name": "cover-Author-Name",
     "Content": "Heading",                # the section headings (contents entries)
-    "SHLOL-Black": "Shlok-Black",        # आरती and the opening सोरठा
+    "SHLOL-Black": "Shlok",              # आरती and the opening सोरठा
     "SHLOK-Color-1": "Shlok",            # श्लोक, दोहा, सोरठा, छन्द: the same style as the चौपाई
     "Shlok-Color-2": "Shlok",            # चौपाई
     "chapterend2": "ChapterEnd1",

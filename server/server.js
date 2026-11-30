@@ -63,7 +63,13 @@ function serveStatic(req, res) {
       res.writeHead(404); res.end('Not found: ' + p); return;
     }
     const ext = path.extname(filePath).toLowerCase();
-    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+    const headers = { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Cache-Control': 'no-store' };
+    // same as vercel.json: a book file opened directly may run no script
+    if (path.relative(ROOT, filePath).split(path.sep)[0].startsWith('Gita')) {
+      headers['Content-Security-Policy'] = "script-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'self'";
+      headers['X-Content-Type-Options'] = 'nosniff';
+    }
+    res.writeHead(200, headers);
     res.end(data);
   });
 }

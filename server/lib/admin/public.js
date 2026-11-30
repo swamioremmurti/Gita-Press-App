@@ -10,6 +10,13 @@ const audio = require('./audio');
 const css = require('./css');
 const stotras = require('./stotras');
 
+/* Sent with book files and book text. The reader fetches them as text, where these headers do nothing; they matter when such an
+   address is opened directly in the browser: the page may then run no script at all. */
+const BOOK_HEADERS = {
+  'Content-Security-Policy': "script-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'self'",
+  'X-Content-Type-Options': 'nosniff'
+};
+
 async function publicMeta() {
   const [cats, tags, authorsLink, states, docs, categories, site, audioState, customCss, stotraCats] = await Promise.all([
     db.all('SELECT bc.book_file, c.key, c.hi, c.en, c.icon FROM book_categories bc JOIN categories c ON c.key = bc.category_key'),
@@ -57,7 +64,7 @@ async function publicMeta() {
 async function serveBookContent(req, res, file) {
   const doc = await db.get('SELECT prefix, suffix, updated_at FROM book_docs WHERE book_file = ?', [file]);
   if (!doc || !(Number(doc.updated_at) > 0)) { res.writeHead(404, { 'Content-Type': 'text/plain' }); res.end('Not found'); return; }
-  res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300, s-maxage=86400, stale-while-revalidate=86400' });
+  res.writeHead(200, Object.assign({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300, s-maxage=86400, stale-while-revalidate=86400' }, BOOK_HEADERS));
   res.write(doc.prefix + '\n');
   const ids = await db.all('SELECT id FROM book_chapters WHERE book_file = ? ORDER BY pos', [file]);
   for (let i = 0; i < ids.length; i += 20) {

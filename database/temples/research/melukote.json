@@ -1,0 +1,337 @@
+{
+  "id": "melukote",
+  "researchedOn": "2026-11-30",
+  "approved": [
+    "history",
+    "steps",
+    "timings",
+    "bestTime",
+    "festivals",
+    "tips",
+    "stays",
+    "cautions"
+  ],
+  "sources": {
+    "wiki": {
+      "url": "https://en.wikipedia.org/wiki/Melukote",
+      "title": "Melukote",
+      "type": "encyclopedia"
+    },
+    "wikiC": {
+      "url": "https://en.wikipedia.org/wiki/Cheluvanarayana_Swamy_Temple",
+      "title": "Cheluvanarayana Swamy Temple",
+      "type": "encyclopedia"
+    },
+    "hoysala": {
+      "url": "https://templeofhoysala.blogspot.com/2013/02/",
+      "title": "Temples of Hoysalas, February 2013",
+      "type": "community"
+    },
+    "deccanviews": {
+      "url": "https://deccanviews.wordpress.com/category/melkote/",
+      "title": "DeccanViews: Melkote",
+      "type": "community"
+    },
+    "kt": {
+      "url": "https://karnatakatourism.org/destinations/melkote",
+      "title": "Karnataka Tourism: Melkote",
+      "type": "government"
+    },
+    "kcom": {
+      "url": "https://www.karnataka.com/melukote/yoga-narasimha-temple-melukote/",
+      "title": "Karnataka.com: Yoga Narasimha Temple (2014)",
+      "type": "travel"
+    },
+    "trawell": {
+      "url": "https://www.trawell.in/karnataka/mysore/melukote-melkote",
+      "title": "Trawell: Melukote",
+      "type": "travel"
+    },
+    "inmysore": {
+      "url": "https://www.inmysore.com/melkote",
+      "title": "inMysore: Melkote",
+      "type": "travel"
+    },
+    "wanderlog": {
+      "url": "https://wanderlog.com/place/details/589964/shri-yoganarasimha-swamy-temple",
+      "title": "Wanderlog: Yoganarasimha Swamy Temple, visitor reviews",
+      "type": "community"
+    }
+  },
+  "sections": {
+    "history": {
+      "items": [
+        {
+          "kind": "legend",
+          "title": "Installation of the image",
+          "titleHi": "विग्रह की प्रतिष्ठा",
+          "text": "By belief, the image of Yoga Narasimha was installed by Prahlada himself, who is also said to have done penance here.",
+          "textHi": "मान्यता है कि योगनरसिंह के विग्रह की प्रतिष्ठा स्वयं प्रह्लाद ने की थी और उन्होंने यहाँ तपस्या भी की थी।",
+          "status": "tradition",
+          "sources": [
+            "wiki",
+            "hoysala",
+            "deccanviews"
+          ]
+        },
+        {
+          "kind": "gift",
+          "title": "Gold crown",
+          "titleHi": "स्वर्ण मुकुट",
+          "text": "Krishnaraja Wodeyar III of Mysore is said to have presented a gold crown to Lord Yoga Narasimha. The year is not stated.",
+          "textHi": "मैसूरु के कृष्णराज वोडेयार तृतीय द्वारा भगवान योगनरसिंह को स्वर्ण मुकुट अर्पित करने का उल्लेख मिलता है। वर्ष नहीं बताया गया है।",
+          "status": "reported",
+          "sources": [
+            "wiki"
+          ]
+        },
+        {
+          "kind": "founded",
+          "title": "Neighbouring Sri Cheluvanarayana Swamy Temple",
+          "titleHi": "निकट का श्री चेलुवनारायण स्वामी मंदिर",
+          "when": "1099–1104 CE",
+          "whenHi": "1099–1104 ई.",
+          "text": "The deity was installed as Tirunarayana in 1099 CE and Ramanujacharya worshipped here. King Vishnuvardhana granted 5000 gadyanas for building the temple, completed in 1104 CE.",
+          "textHi": "1099 ई. में तिरुनारायण रूप में विग्रह की प्रतिष्ठा हुई और श्रीरामानुजाचार्य ने यहाँ आराधना की। राजा विष्णुवर्धन ने मंदिर-निर्माण के लिए 5000 गद्याण दिए; निर्माण 1104 ई. में पूरा हुआ।",
+          "status": "reported",
+          "sources": [
+            "wikiC"
+          ]
+        },
+        {
+          "kind": "gift",
+          "title": "Neighbouring Sri Cheluvanarayana Swamy Temple: royal gifts",
+          "titleHi": "निकट का श्री चेलुवनारायण स्वामी मंदिर: राजकीय भेंट",
+          "text": "Raja Wodeyar (1578–1617) gave the jewelled crown called Rajamudi, and Krishnaraja Wodeyar III later gave the crown called Krishnarajamudi.",
+          "textHi": "राजा वोडेयार (1578–1617) ने राजमुडी नामक रत्नजटित मुकुट और बाद में कृष्णराज वोडेयार तृतीय ने कृष्णराजमुडी नामक मुकुट अर्पित किया।",
+          "status": "reported",
+          "sources": [
+            "wikiC",
+            "hoysala"
+          ]
+        }
+      ],
+      "gapNote": "We found no reliable record of who built the Yoga Narasimha temple on the hill, or who later renovated or rebuilt it.",
+      "gapNoteHi": "पहाड़ी पर स्थित योगनरसिंह मंदिर किसने बनवाया और बाद में किसने इसका जीर्णोद्धार या पुनर्निर्माण कराया, इसका कोई विश्वसनीय अभिलेख हमें नहीं मिला।"
+    },
+    "steps": {
+      "items": [
+        {
+          "title": "Number of steps",
+          "titleHi": "सीढ़ियों की संख्या",
+          "text": "Sources give different counts, from about 300 to nearly 400 stone steps from the foot of the hill.",
+          "textHi": "पहाड़ी के नीचे से पत्थर की सीढ़ियों की संख्या अलग-अलग स्रोतों में लगभग 300 से लगभग 400 तक बताई गई है।",
+          "status": "reported",
+          "sources": [
+            "kcom",
+            "inmysore",
+            "trawell"
+          ]
+        },
+        {
+          "title": "By vehicle",
+          "titleHi": "वाहन से",
+          "text": "Small vehicles can go part of the way up the hill, which shortens the climb. The rest is on foot.",
+          "textHi": "छोटे वाहन पहाड़ी पर कुछ ऊँचाई तक जा सकते हैं, जिससे चढ़ाई कम हो जाती है। आगे पैदल जाना होता है।",
+          "status": "agreed",
+          "sources": [
+            "kcom",
+            "inmysore",
+            "wanderlog"
+          ]
+        }
+      ]
+    },
+    "timings": {
+      "items": [
+        {
+          "title": "Darshan",
+          "titleHi": "दर्शन",
+          "text": "Travel guides give 9:30 AM – 1:30 PM and 5:30 PM – 8:00 PM. An older page gives morning darshan from 11 AM.",
+          "textHi": "यात्रा-मार्गदर्शिकाओं में प्रातः 9:30 से 1:30 और सायं 5:30 से 8:00 बजे का समय है। एक पुराने पृष्ठ में प्रातः दर्शन 11 बजे से बताया गया है।",
+          "status": "reported",
+          "sources": [
+            "trawell",
+            "inmysore",
+            "kcom"
+          ]
+        }
+      ]
+    },
+    "bestTime": {
+      "items": [
+        {
+          "title": "Season",
+          "titleHi": "ऋतु",
+          "text": "Karnataka Tourism advises October to March.",
+          "textHi": "कर्नाटक पर्यटन के अनुसार अक्टूबर से मार्च का समय उपयुक्त है।",
+          "status": "official",
+          "sources": [
+            "kt"
+          ]
+        },
+        {
+          "title": "Another view",
+          "titleHi": "अन्य मत",
+          "text": "A travel guide prefers June to November.",
+          "textHi": "एक यात्रा-मार्गदर्शिका जून से नवम्बर के समय को बेहतर बताती है।",
+          "status": "reported",
+          "sources": [
+            "trawell"
+          ]
+        },
+        {
+          "title": "Time of day",
+          "titleHi": "दिन का समय",
+          "text": "Climb in the morning or evening; the stone steps become hot by midday.",
+          "textHi": "प्रातः या सायं चढ़ें; दोपहर तक पत्थर की सीढ़ियाँ तप जाती हैं।",
+          "status": "reported",
+          "sources": [
+            "inmysore"
+          ]
+        }
+      ]
+    },
+    "festivals": {
+      "items": [
+        {
+          "title": "Narasimha Jayanti",
+          "titleHi": "नृसिंह जयन्ती",
+          "when": "Vaishakha Shukla Chaturdashi",
+          "whenHi": "वैशाख शुक्ल चतुर्दशी",
+          "text": "The temple's own chief festival, with special worship.",
+          "textHi": "इस मंदिर का अपना प्रमुख उत्सव, जिसमें विशेष पूजा होती है।",
+          "status": "reported",
+          "sources": [
+            "kcom"
+          ]
+        },
+        {
+          "title": "Vairamudi Brahmotsava (Sri Cheluvanarayana Temple)",
+          "titleHi": "वैरमुडी ब्रह्मोत्सव (श्री चेलुवनारायण मंदिर)",
+          "when": "March–April",
+          "whenHi": "मार्च–अप्रैल",
+          "text": "Melukote's largest festival, about thirteen days long, with a night procession of the Lord wearing the diamond crown. Expect very large crowds and traffic.",
+          "textHi": "मेलुकोटे का सबसे बड़ा उत्सव, लगभग तेरह दिन का; हीरे का मुकुट धारण किए भगवान की रात्रि-यात्रा निकलती है। बहुत भीड़ और यातायात रहता है।",
+          "status": "agreed",
+          "sources": [
+            "wiki",
+            "trawell",
+            "inmysore"
+          ]
+        },
+        {
+          "title": "Rajamudi Brahmotsava (Sri Cheluvanarayana Temple)",
+          "titleHi": "राजमुडी ब्रह्मोत्सव (श्री चेलुवनारायण मंदिर)",
+          "when": "October–November",
+          "whenHi": "अक्टूबर–नवम्बर",
+          "text": "A second Brahmotsava with the crown given by the Mysore king.",
+          "textHi": "मैसूरु नरेश द्वारा अर्पित मुकुट के साथ होने वाला दूसरा ब्रह्मोत्सव।",
+          "status": "reported",
+          "sources": [
+            "inmysore"
+          ]
+        }
+      ]
+    },
+    "tips": {
+      "items": [
+        {
+          "title": "Dress",
+          "titleHi": "वेश",
+          "text": "Dress modestly, with shoulders and knees covered. Footwear is left outside.",
+          "textHi": "मर्यादित वस्त्र पहनें; कन्धे और घुटने ढके हों। जूते-चप्पल बाहर रखे जाते हैं।",
+          "status": "agreed",
+          "sources": [
+            "kt",
+            "inmysore"
+          ]
+        },
+        {
+          "title": "Photography",
+          "titleHi": "छायाचित्र",
+          "text": "Photography is not allowed inside the temple.",
+          "textHi": "मंदिर के भीतर छायाचित्र लेना मना है।",
+          "status": "agreed",
+          "sources": [
+            "kcom",
+            "inmysore"
+          ]
+        },
+        {
+          "title": "Carry",
+          "titleHi": "साथ रखें",
+          "text": "Carry drinking water and protection from the sun, and confirm the timings before you travel.",
+          "textHi": "पीने का पानी और धूप से बचाव का साधन साथ रखें; यात्रा से पहले समय की पुष्टि करें।",
+          "status": "official",
+          "sources": [
+            "kt"
+          ]
+        },
+        {
+          "title": "Monkeys",
+          "titleHi": "बन्दर",
+          "text": "Visitors report monkeys on the steps that go for food. Keep eatables and loose belongings out of sight.",
+          "textHi": "यात्री बताते हैं कि सीढ़ियों पर बन्दर खाने की वस्तुओं पर झपटते हैं। खाद्य पदार्थ और खुला सामान सँभालकर रखें।",
+          "status": "reported",
+          "sources": [
+            "wanderlog"
+          ]
+        }
+      ]
+    },
+    "stays": {
+      "items": [
+        {
+          "title": "Cheluvanarayana Guest House",
+          "titleHi": "चेलुवनारायण गेस्ट हाउस",
+          "text": "Listed by Karnataka Tourism.",
+          "textHi": "कर्नाटक पर्यटन की सूची में है।",
+          "status": "official",
+          "sources": [
+            "kt"
+          ]
+        },
+        {
+          "title": "Hotel Sri Varsha",
+          "titleHi": "होटल श्री वर्षा",
+          "text": "Near the temple, as listed by Karnataka Tourism.",
+          "textHi": "मंदिर के निकट; कर्नाटक पर्यटन की सूची में है।",
+          "status": "official",
+          "sources": [
+            "kt"
+          ]
+        },
+        {
+          "title": "Homestays and town lodges",
+          "titleHi": "होमस्टे एवं लॉज",
+          "text": "Homestays and budget lodges are available in Melukote town.",
+          "textHi": "मेलुकोटे नगर में होमस्टे और साधारण लॉज उपलब्ध हैं।",
+          "status": "official",
+          "sources": [
+            "kt"
+          ]
+        }
+      ],
+      "gapNote": "Rates and availability were not checked. Confirm directly before travelling.",
+      "gapNoteHi": "किराया और उपलब्धता जाँची नहीं गई है। यात्रा से पहले सीधे पुष्टि करें।"
+    },
+    "cautions": {
+      "items": [],
+      "gapNote": "We found no reliable report of fraud or touting at this temple. That does not prove there is no risk.",
+      "gapNoteHi": "इस मंदिर में ठगी या दलाली का कोई विश्वसनीय समाचार हमें नहीं मिला। इसका अर्थ यह नहीं कि कोई जोखिम नहीं है।"
+    }
+  },
+  "conflicts": [
+    "Darshan: the directory record has 9:30 AM–1:30 PM and 5:30–8:00 PM (kept on the page). Karnataka.com (2014) gives morning darshan 11–1, and 11–2 / 5–8 on weekends and holidays. No official source found.",
+    "Steps: about 300 (karnataka.com), about 365 (inMysore), nearly 400 (Trawell). Wanderlog reviewers say 300 to 400. Nobody official counts them.",
+    "Best season: October–March (Karnataka Tourism) against June–November (Trawell). Both are shown, each with its label.",
+    "The directory record's puja at 9:00 AM comes before darshan at 9:30 AM.",
+    "Travel pages credit Hoysala king Vishnuvardhana with the hill temple only in search summaries that could not be opened (TripAdvisor refused); left out.",
+    "Wikipedia mentions a new temple tower of the 1970s under the Yoga Narasimha heading without naming the temple; left out.",
+    "Ramanujacharya dates: December 1098 (one Wikipedia page) against 1099 CE (the other).",
+    "Karnataka Tourism's transport figures for Melukote (Mangalore airport, a Melkote railway station) look wrong and were not used.",
+    "Monkeys: only visitor reviews (one Wanderlog page) were opened, so this is a visitor tip marked 'reported', not a caution.",
+    "One visitor review (June 2026) mentions paid 'deeksha' tickets for closer darshan that can block others' view. A single review and unclear whether it is official: not used."
+  ]
+}

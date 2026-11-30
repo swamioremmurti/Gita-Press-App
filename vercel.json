@@ -89,6 +89,19 @@
       ]
     },
     {
+      "source": "/(Gita.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "script-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'self'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    },
+    {
       "source": "/admin/:path*",
       "headers": [
         {

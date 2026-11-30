@@ -12,6 +12,7 @@ const crypto = require('crypto');
 const db = require('../db');
 const { sendJSON, readJSON, queryOf } = require('../http');
 const { audit, batchInChunks } = require('./common');
+const guard = require('../../../swadhyay-code-guard.js');
 
 const KV_KEYS = ['site_settings', 'audio_state', 'custom_css'];
 const PAGE_BYTES = 1500000;          // one transfer page of chapter text (Vercel accepts ~4.5 MB bodies)
@@ -164,6 +165,12 @@ async function applySmall(id, data, user) {
   return {};
 }
 
+/* a copy from another site is checked like any other save: book text holds no code */
+function noCode(html, where, options) {
+  const found = guard.problems(html, options);
+  if (found.length) throw new Error('Not copied: ' + where + ' contains code or markup that books may not hold: ' + guard.describe(found));
+}
+
 /** Book text arrives in steps: begin (clears the staging area), pages (any number), commit (swaps staged chapters in, in one transaction). */
 async function applyBook(b, user) {
   const file = String(b.file || '');
@@ -174,6 +181,7 @@ async function applyBook(b, user) {
     return {};
   }
   if (b.step === 'pages') {
+    (b.chapters || []).forEach((c) => noCode(String(c.html || ''), 'chapter ' + (num(c.pos) + 1)));
     const stmts = (b.chapters || []).map((c) => ({
       sql: 'INSERT INTO book_chapters (book_file, pos, title, size, html, updated_at) VALUES (?, ?, ?, ?, ?, ?)',
       args: [stage, num(c.pos), String(c.title || ''), num(c.size), String(c.html || ''), num(c.updated_at)]
@@ -183,6 +191,7 @@ async function applyBook(b, user) {
   }
   if (b.step === 'commit') {
     const d = b.doc || {};
+    noCode(String(d.prefix || '') + '\n' + String(d.suffix || ''), 'the head of the book', { document: true });
     const staged = await db.get('SELECT COUNT(*) AS n FROM book_chapters WHERE book_file = ?', [stage]);
     if (num(staged.n) !== num(b.count)) throw new Error('The book arrived incomplete (' + num(staged.n) + ' of ' + num(b.count) + ' chapters). Nothing was changed; try again.');
     await db.getClient().batch([

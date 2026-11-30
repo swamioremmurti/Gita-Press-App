@@ -86,7 +86,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  821.1
+        "sizeKB":  820.4
     },
     {
         "file":  "श्रीकृष्ण विज्ञान.html",
@@ -95,7 +95,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "पुरोहित रामप्रताप",
         "publisher":  "",
-        "sizeKB":  475.8
+        "sizeKB":  467.1
     },
     {
         "file":  "अमोघ शिवकवच.html",
@@ -662,7 +662,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  3183.9
+        "sizeKB":  3180.3
     },
     {
         "file":  "अपात्रको भी भगवत्प्राप्ति.html",
@@ -770,7 +770,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  427.6
+        "sizeKB":  427.5
     },
     {
         "file":  "आचार्य के सदुपेदश.html",
@@ -788,7 +788,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  426.2
+        "sizeKB":  426.1
     },
     {
         "file":  "आत्मोद्धारके सरल उपाय.html",
@@ -815,7 +815,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  442.5
+        "sizeKB":  442.4
     },
     {
         "file":  "आदर्श कहानियाँ.html",
@@ -869,7 +869,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  430.3
+        "sizeKB":  430.2
     },
     {
         "file":  "आध्यात्मिक कहानियाँ.html",
@@ -914,7 +914,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  390.6
+        "sizeKB":  390.5
     },
     {
         "file":  "आनन्द मार्ग.html",
@@ -968,7 +968,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  532.1
+        "sizeKB":  532.0
     },
     {
         "file":  "ईशावास्योपनिषद्.html",
@@ -1022,7 +1022,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "श्रीहरिकृष्णदास गोयन्दका",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  90
+        "sizeKB":  90.0
     },
     {
         "file":  "ऐतरेयोपनिषद्.html",
@@ -1031,7 +1031,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "श्रीहरिकृष्णदास गोयन्दका",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  166
+        "sizeKB":  166.0
     },
     {
         "file":  "तैत्तिरीयोपनिषद्.html",
@@ -1049,7 +1049,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "श्रीहरिकृष्णदास गोयन्दका",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  450.5
+        "sizeKB":  450.4
     },
     {
         "file":  "ईश्वर और संसार.html",
@@ -1193,7 +1193,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  248.8
+        "sizeKB":  248.7
     },
     {
         "file":  "कर्णवास का सत्संग.html",
@@ -1283,7 +1283,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  452.9
+        "sizeKB":  427.5
     },
     {
         "file":  "कल्याणकारी प्रवचन.html",
@@ -1328,7 +1328,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  207.9
+        "sizeKB":  207.1
     },
     {
         "file":  "गंगालहरी.html",
@@ -1337,7 +1337,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  80
+        "sizeKB":  78.8
     },
     {
         "file":  "गजलगीता.html",
@@ -1375,7 +1375,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  926.1
+        "sizeKB":  924.6
     },
     {
         "file":  "गीता के परम प्रचारक.html",
@@ -1393,7 +1393,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  1385.8
+        "sizeKB":  1385.2
     },
     {
         "file":  "गीता दर्पण.html",
@@ -1402,7 +1402,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  2714.2
+        "sizeKB":  2710.0
     },
     {
         "file":  "गीता पढ़ने के लाभ.html",
@@ -1411,7 +1411,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  68.7
+        "sizeKB":  68.3
     },
     {
         "file":  "गीता बाल प्रश्नोत्तरी.html",
@@ -1438,7 +1438,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  437.6
+        "sizeKB":  437.5
     },
     {
         "file":  "गीता संग्रह.html",
@@ -1645,7 +1645,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  524.9
+        "sizeKB":  522.8
     },
     {
         "file":  "जीवनचर्या विज्ञान.html",
@@ -1654,7 +1654,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  1063
+        "sizeKB":  1063.0
     },
     {
         "file":  "जीवनोपयोगी कल्याण मार्ग.html",
@@ -1717,7 +1717,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  10508.2
+        "sizeKB":  10505.3
     },
     {
         "file":  "तत्त्वज्ञान कैसे हो.html",
@@ -1762,7 +1762,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  864.8
+        "sizeKB":  864.3
     },
     {
         "file":  "तू ही तू.html",
@@ -1798,7 +1798,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  431.4
+        "sizeKB":  430.4
     },
     {
         "file":  "दत्तात्रेय वज्र कवच.html",
@@ -2041,7 +2041,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  440.3
+        "sizeKB":  438.8
     },
     {
         "file":  "नित्ययोग की प्राप्ति.html",
@@ -2086,7 +2086,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  815.6
+        "sizeKB":  815.0
     },
     {
         "file":  "पंचदेव अथर्वशीर्ष संग्रह.html",
@@ -2104,7 +2104,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  3412.2
+        "sizeKB":  3406.3
     },
     {
         "file":  "पदच्छेद.html",
@@ -2113,7 +2113,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  1839.7
+        "sizeKB":  1835.5
     },
     {
         "file":  "परम पिता से प्रार्थना.html",
@@ -2176,7 +2176,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  622.7
+        "sizeKB":  622.6
     },
     {
         "file":  "परलोक और पुनर्जन्म.html",
@@ -2230,7 +2230,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  4191.4
+        "sizeKB":  4189.3
     },
     {
         "file":  "पारमार्थिक पत्र.html",
@@ -2293,7 +2293,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  413.1
+        "sizeKB":  413.0
     },
     {
         "file":  "पौराणिक कहानियाँ.html",
@@ -2302,7 +2302,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  403.5
+        "sizeKB":  403.4
     },
     {
         "file":  "प्रतिकूलता में प्रसन्नता.html",
@@ -2320,7 +2320,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  756.2
+        "sizeKB":  752.7
     },
     {
         "file":  "प्रश्नोत्तर मणिमाला.html",
@@ -2356,7 +2356,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  222.2
+        "sizeKB":  221.2
     },
     {
         "file":  "प्रेम का सच्चा स्वरूप.html",
@@ -2383,7 +2383,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  586.5
+        "sizeKB":  581.8
     },
     {
         "file":  "प्रेम में विलक्षण एकता.html",
@@ -2401,7 +2401,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  1034.9
+        "sizeKB":  1034.3
     },
     {
         "file":  "प्रेम सत्संग सुधा माला.html",
@@ -2419,7 +2419,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  1224.4
+        "sizeKB":  1217.5
     },
     {
         "file":  "प्रेमी भक्त उद्धव.html",
@@ -2464,7 +2464,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  37.1
+        "sizeKB":  36.6
     },
     {
         "file":  "बाल अमृत वचन.html",
@@ -2554,7 +2554,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  492
+        "sizeKB":  487.8
     },
     {
         "file":  "भक्त नारी.html",
@@ -2698,7 +2698,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  6773.2
+        "sizeKB":  6772.2
     },
     {
         "file":  "भगवच्चर्चा.html",
@@ -2779,7 +2779,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  402.6
+        "sizeKB":  402.5
     },
     {
         "file":  "भगवत्प्राप्ति कैसे ह.html",
@@ -2806,7 +2806,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  399.5
+        "sizeKB":  398.2
     },
     {
         "file":  "भगवत्प्राप्तिमें भावकी प्रधानता.html",
@@ -2932,7 +2932,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  643.9
+        "sizeKB":  643.8
     },
     {
         "file":  "भगवान् क्या है.html",
@@ -3031,7 +3031,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "पं० नित्यानन्द पाण्डेय",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  2387.6
+        "sizeKB":  2386.9
     },
     {
         "file":  "भारतीय संस्कृति तथा शास्त्रों में नारी धर्म.html",
@@ -3148,7 +3148,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  210.7
+        "sizeKB":  210.6
     },
     {
         "file":  "महात्मा किसे कहते हैं.html",
@@ -3202,7 +3202,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  245.5
+        "sizeKB":  231.7
     },
     {
         "file":  "माघ मास माहात्म्य.html",
@@ -3391,7 +3391,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  1295.3
+        "sizeKB":  1295.2
     },
     {
         "file":  "लोक परलोक का सुधार.html",
@@ -3454,7 +3454,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  1449
+        "sizeKB":  1448.9
     },
     {
         "file":  "विरह पदावली.html",
@@ -3490,7 +3490,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  178.5
+        "sizeKB":  178.3
     },
     {
         "file":  "वेदान्त-दर्शन (ब्रह्मसूत्र).html",
@@ -3499,7 +3499,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "श्रीहरिकृष्णदास गोयन्दका",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  1975.4
+        "sizeKB":  1972.0
     },
     {
         "file":  "योग-दर्शन.html",
@@ -3616,7 +3616,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  540.6
+        "sizeKB":  540.5
     },
     {
         "file":  "शतनामस्तोत्रसंग्रह.html",
@@ -3679,7 +3679,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  384.3
+        "sizeKB":  384.1
     },
     {
         "file":  "शिक्षाप्रद पत्र.html",
@@ -3697,7 +3697,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  123.8
+        "sizeKB":  123.5
     },
     {
         "file":  "शिव स्मरण.html",
@@ -3715,7 +3715,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  113.6
+        "sizeKB":  110.5
     },
     {
         "file":  "शीघ्र कल्याण के सोपान.html",
@@ -3769,7 +3769,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "पं० श्रीरामनारायणदत्तजी शास्त्री पाण्डेय ‘राम’; पं० श्रीगदाधरजी शर्मा; पं० श्रीरामाधारजी शुक्ल",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  4672.8
+        "sizeKB":  4671.8
     },
     {
         "file":  "श्री प्रेम सुधा सागर.html",
@@ -3787,7 +3787,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  703.3
+        "sizeKB":  701.6
     },
     {
         "file":  "श्री राम चिन्तन.html",
@@ -3796,7 +3796,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  604
+        "sizeKB":  601.6
     },
     {
         "file":  "श्री सत्यनारायण व्रत कथा.html",
@@ -3888,7 +3888,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "श्रीलक्ष्मण नारायण गर्दे",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  2136.8
+        "sizeKB":  2131.0
     },
     {
         "file":  "श्रीदुर्गाचालीसा एवं श्रीविन्ध्येश्वरीचालीसा.html",
@@ -3915,7 +3915,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  2415.8
+        "sizeKB":  2415.9
     },
     {
         "file":  "श्रीविष्णुपुराण.html",
@@ -3951,7 +3951,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  49.8
+        "sizeKB":  49.4
     },
     {
         "file":  "श्रीभक्तमाल.html",
@@ -3960,7 +3960,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "श्रीप्रियादासजी",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  6427.6
+        "sizeKB":  6426.3
     },
     {
         "file":  "श्रीभगवन्नाम.html",
@@ -3996,7 +3996,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "श्रीहरिकृष्णदास गोयन्दका; सहित",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  3272.6
+        "sizeKB":  3272.4
     },
     {
         "file":  "श्रीमद्भगवद्गीता श्रीरामानुज भाष्य.html",
@@ -4014,7 +4014,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "श्रद्धेय श्रीजयदयालजी गोयन्दका",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  5902
+        "sizeKB":  5901.7
     },
     {
         "file":  "श्रीमद्भगवद्गीता_तत्त्वविवेचनी पदच्छेद_अन्वयसहित.html",
@@ -4041,7 +4041,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  12055.9
+        "sizeKB":  12055.6
     },
     {
         "file":  "श्रीमद्वाल्मीकीय रामायण.html",
@@ -4050,7 +4050,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  17306.8
+        "sizeKB":  17306.1
     },
     {
         "file":  "श्रीमद‍्भागवतमहापुराण.html",
@@ -4059,7 +4059,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  15178.8
+        "sizeKB":  15178.3
     },
     {
         "file":  "श्रीराधा माधव चिन्तन.html",
@@ -4086,7 +4086,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  167.6
+        "sizeKB":  165.1
     },
     {
         "file":  "श्रीरामकृष्णलीला भजनावली.html",
@@ -4113,7 +4113,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  143.3
+        "sizeKB":  141.2
     },
     {
         "file":  "श्रीलक्ष्मीसहस्रनामस्तोत्रम्.html",
@@ -4122,7 +4122,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  144.7
+        "sizeKB":  142.8
     },
     {
         "file":  "श्रीललितासहस्रनामस्तोत्रम्.html",
@@ -4149,7 +4149,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "स्वामी श्रीभोलेबाबाजी",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  1248.3
+        "sizeKB":  1246.5
     },
     {
         "file":  "श्रीविष्णुसहस्रनामस्तोत्रम्.html",
@@ -4176,7 +4176,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  146.8
+        "sizeKB":  144.6
     },
     {
         "file":  "श्रीशुक सुधा सागर.html",
@@ -4185,7 +4185,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  8278.3
+        "sizeKB":  8278.0
     },
     {
         "file":  "श्रीश्रीचैतन्य-चरितावली.html",
@@ -4230,7 +4230,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  5477.7
+        "sizeKB":  5477.3
     },
     {
         "file":  "संक्षिप्त पद्मपुराण.html",
@@ -4239,7 +4239,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  8120.5
+        "sizeKB":  8120.3
     },
     {
         "file":  "संक्षिप्त ब्रह्मपुराण.html",
@@ -4248,7 +4248,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  2938.3
+        "sizeKB":  2938.1
     },
     {
         "file":  "संक्षिप्त ब्रह्मवैवर्तपुराण.html",
@@ -4257,7 +4257,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  5792.7
+        "sizeKB":  5792.6
     },
     {
         "file":  "संक्षिप्त महाभारत.html",
@@ -4266,7 +4266,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  14862.9
+        "sizeKB":  14862.8
     },
     {
         "file":  "संक्षिप्त मार्कण्डेयपुराण.html",
@@ -4275,7 +4275,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  1997.1
+        "sizeKB":  1996.9
     },
     {
         "file":  "संक्षिप्त योगवासिष्ठ.html",
@@ -4302,7 +4302,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  6069.4
+        "sizeKB":  6066.1
     },
     {
         "file":  "संक्षिप्त श्रीवराहपुराण.html",
@@ -4311,7 +4311,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  2825.1
+        "sizeKB":  2825.0
     },
     {
         "file":  "संक्षिप्त स्कन्दपुराण.html",
@@ -4356,7 +4356,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  140.4
+        "sizeKB":  138.9
     },
     {
         "file":  "संध्या.html",
@@ -4392,7 +4392,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  1902.7
+        "sizeKB":  1896.8
     },
     {
         "file":  "सच्चा गुरु कौन.html",
@@ -4455,7 +4455,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  579
+        "sizeKB":  578.9
     },
     {
         "file":  "सत्य की खोज.html",
@@ -4536,7 +4536,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  572.8
+        "sizeKB":  571.0
     },
     {
         "file":  "सत्संग के बिखरे मोती.html",
@@ -4743,7 +4743,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  5798.1
+        "sizeKB":  5798.0
     },
     {
         "file":  "साधन सुधा सिन्धु.html",
@@ -4752,7 +4752,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  10313.4
+        "sizeKB":  10288.8
     },
     {
         "file":  "साधन-कल्पतरु.html",
@@ -4761,7 +4761,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  8972.2
+        "sizeKB":  8930.0
     },
     {
         "file":  "साधना पथ.html",
@@ -4797,7 +4797,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  98.4
+        "sizeKB":  98.3
     },
     {
         "file":  "सिद्धान्त एवं रहस्य की बातें.html",
@@ -4878,7 +4878,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "सुदर्शन सिंह",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  884.6
+        "sizeKB":  883.4
     },
     {
         "file":  "सूर विनय पत्रिका.html",
@@ -5166,7 +5166,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  157.3
+        "sizeKB":  155.0
     },
     {
         "file":  "अथर्वशिखोपनिषत्.html",
@@ -5202,7 +5202,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  114.8
+        "sizeKB":  114.3
     },
     {
         "file":  "धर्म क्या है भगवान् क्या है.html",
@@ -5220,7 +5220,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  1374.5
+        "sizeKB":  1373.9
     },
     {
         "file":  "प्रेरणाप्रद कथाएँ.html",
@@ -5337,7 +5337,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  7412.2
+        "sizeKB":  7409.2
     },
     {
         "file":  "नारद भक्ति सूत्र एवं शाण्डिल्य भक्ति सूत्र.html",
@@ -5604,7 +5604,7 @@ var SWADHYAY_BOOKS_RAW = [
         "tikakar":  "जगद्गुरु आदि शंकराचार्य",
         "translator":  "",
         "publisher":  "गीताप्रेस",
-        "sizeKB":  938.7
+        "sizeKB":  935.6
     },
     {
         "file":  "शिवपुराण-कथासार.html",
@@ -5741,6 +5741,15 @@ var SWADHYAY_BOOKS_RAW = [
         "publisher":  "गीताप्रेस",
         "swith_arth":  "yes",
         "arth_hide":  "TEXT",
-        "sizeKB":  294.8
+        "sizeKB":  294.7
+    },
+    {
+        "file":  "नृसिंह चतुर्दशी.html",
+        "category":  "Nitya Puja evam Karmakand",
+        "author":  "",
+        "tikakar":  "",
+        "translator":  "",
+        "publisher":  "कल्याण सेवा ट्रस्ट",
+        "sizeKB":  96.8
     }
 ];

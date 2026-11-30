@@ -97,6 +97,10 @@
       title: BRAND + " — ऑडियो | Bhajan, Satsang, Pravachan, Katha & Audio Books",
       desc: "भजन, सत्संग, प्रवचन, कथा एवं ऑडियो बुक — कल्याण में सुनें। Listen to bhajans, satsang, pravachan, katha and audio books on Kalyan."
     },
+    temples: {
+      title: BRAND + " — मन्दिर | Temples of India by State & Deity",
+      desc: "भारत के मन्दिर — राज्य एवं देवता के अनुसार सूची और मानचित्र। Temples of India listed by state and deity, with a map."
+    },
     vangmay: {
       title: BRAND + " — वाङ्मय | Scripture Explorer: Vedas, Upanishads, Puranas, Itihasa & Darshanas",
       desc: "वेद, उपनिषद्, पुराण, इतिहास, धर्मशास्त्र और दर्शन — शास्त्रों का शाखा-वृक्ष, उपलब्ध ग्रंथों के सीधे लिंक के साथ। Explore the Sanatana scripture tradition branch by branch, with direct links to the books in the library."

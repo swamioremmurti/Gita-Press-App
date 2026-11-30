@@ -416,6 +416,7 @@
   }
 
   var COVER_OVERRIDES = {
+    "नृसिंह चतुर्दशी.html": "assets/covers/nrisinh-chaturdashee.webp",
     "सुन्दरकाण्ड (सटीक).html": "assets/covers/sundarakand-satik.webp",
     "श्रीकृष्णांक.html": "assets/covers/shreekrishnaank.webp",
     "भारतीय मनोविज्ञान.html": "assets/covers/bhaarateey-manovijnyaan.webp",
@@ -509,7 +510,8 @@
     "क्या गुरु बिना मुक्ति नहीं.html": "assets/covers/kyaa-guru-binaa-mukti-naheen.webp",
     "गंगालहरी.html": "assets/covers/gngaalaharee.webp",
     "गजलगीता.html": "assets/covers/gajalageetaa.webp",
-    "गीता माधुर्य.html": "assets/covers/geetaa-maadhury.webp",
+    "गीता माधुर्य.html": "assets/covers/gita-madhurya-388.webp",
+    "गीता माधुर्यम्.html": "assets/covers/geetaa-maadhury.webp",   // this picture reads गीता-माधुर्यम्
     "गो सेवा के चमत्कार.html": "assets/covers/go-sevaa-ke-chamatkaar.webp",
     "चिन्ता शोक कैसे मिटें.html": "assets/covers/chintaa-shok-kaise-miten.webp",
     "जित देखूँ तित तू.html": "assets/covers/jit-dekhoon-tit-too.webp",
@@ -788,7 +790,7 @@
     "श्रीविष्णुसहस्रनाम (शांकरभाष्य, हिन्दी अनुवाद सहित).html": "assets/covers/shreevishnusahasranaam-shaankarabhaashy-hindee-anuvaad-sahit-2.webp",
     "श्रीविष्णुसहस्रनामस्तोत्रम्.html": "assets/covers/shreevishnusahasranaamastotram.webp",
     "श्रीश्रीचैतन्य-चरितावली.html": "assets/covers/shreeshreechaitany-charitaavalee.webp",
-    "श्रीहनुमानचालीसा (लाल रंग में).html": "assets/covers/shreehanumaanachaaleesaa-laal-rng-men.webp",
+    "श्रीहनुमानचालीसा (लाल रंग में).html": "assets/covers/shreehanumaanachaaleesaa-laal-rng-men-1917.webp",
     "संत महिमा.html": "assets/covers/snt-mahimaa.webp",
     "संत वाणी.html": "assets/covers/snt-vaanee.webp",
     "संत समागम.html": "assets/covers/snt-samaagam.webp",
@@ -970,6 +972,7 @@
   // Gita Prakashan, Tirumala Tirupati Devasthanam, etc.) — affiliate buy buttons are
   // hidden for these since Gita Press does not sell them.
   var NON_GITA_PRESS_BOOKS = {
+    "नृसिंह चतुर्दशी.html": true,
     "भारतीय मनोविज्ञान.html": true,
     "ब्रज का एक दिन.html": true,
     "कल्कि अवतार.html": true,
@@ -1585,7 +1588,7 @@
     myreads: ["अध्ययन", "My Reading"], authors: ["लेखक", "Lekhak"], chat: ["प्रश्नोत्तर", "Q & A"],
     panchang: ["पंचांग", "Panchang"], admin: ["एडमिन पैनल", "Admin Panel"], settings: ["सेटिंग्स", "Settings"],
     help: ["सहायता", "Help"], feedback: ["विषय सुधार", "Feedback"],
-    gita: ["गीता LMS", "Gita LMS"], sankalp: ["पाठ-संकल्प", "Path Sankalp"], vrat: ["व्रत एवं पर्व", "Vrats & Festivals"],
+    gita: ["गीता LMS", "Gita LMS"], sankalp: ["पाठ-संकल्प", "Path Sankalp"], vrat: ["व्रत एवं पर्व", "Vrats & Festivals"], temples: ["मन्दिर", "Temples"],
     prashnavali: ["प्रश्नावली", "Prashnavali"], shalaka: ["राम शलाका", "Ram Shalaka"], hanuman: ["हनुमान प्रश्नावली", "Hanuman Prashnavali"], vangmay: ["वाङ्मय", "Vangmay"], stotras: ["स्तोत्र", "Stotras"]
   };
   var SHELL_TITLES = [
@@ -1934,10 +1937,16 @@
   }
   function vratWhen(p) { return (p.adhika ? "अधिक मास" : p.maas) + " " + p.paksha + " पक्ष " + p.tithiName + " · " + p.weekdayHi; }
   function vratPath(v) { return "/vrat/" + encodeURIComponent(v.slug); }
-  /* the books shown beside a vrat: the व्रत परिचय book, then books whose title has one of the vrat's keywords */
+  /* a book written about one vrat (vrat slug -> book files): linked at the top of that vrat's page and first among its books */
+  var VRAT_OWN_BOOKS = {
+    "नृसिंह-जयन्तीव्रत": ["नृसिंह चतुर्दशी.html"]
+  };
+  function vratOwnBooks(v) { return (VRAT_OWN_BOOKS[v.slug] || []).map(findByFile).filter(Boolean); }
+  /* the books shown beside a vrat: its own books, the व्रत परिचय book, then books whose title has one of the vrat's keywords */
   function vratBooks(v) {
     var out = [], seen = {};
     function add(b) { if (b && !seen[b.id] && out.length < 4) { seen[b.id] = 1; out.push(b); } }
+    vratOwnBooks(v).forEach(add);
     add(findByFile("व्रत परिचय.html"));
     (v.keywords || []).forEach(function (kw) { BOOKS.forEach(function (b) { if (b.title.indexOf(kw) !== -1) add(b); }); });
     pickN(BOOKS, 4, 13).forEach(add);
@@ -3241,7 +3250,9 @@
   }
 
   function buildReaderBook(bookId, htmlText) {
-    var doc = new DOMParser().parseFromString(htmlText, "text/html");
+    /* No code from a book ever reaches the page: scripts, "on..." attributes, javascript: links, frames, forms and comments are
+       taken out here, before anything is cut into pages (swadhyay-code-guard.js). If that file failed to load, no book opens. */
+    var doc = window.SwadhyayCodeGuard.clean(new DOMParser().parseFromString(htmlText, "text/html"));
     /* a book with reading modes: keep the headings of the chosen mode, drop those of the others (see READ_MODES) */
     var readMode = getReadMode(BOOKS_BY_ID[bookId]);
     if (readMode) {
@@ -3257,8 +3268,8 @@
        served from the site. From a CDN folder that path would land on the CDN, so point it back at the site. */
     if (CDN_BOOKS) headHtml = headHtml.replace(/(["'])(?:\.\.\/)+master\.css/g, function (m, q) { return q + new URL("master.css", document.baseURI).href; });
     /* the admin's custom stylesheet for book text (admin panel -> CSS editor), after the book's own styles */
-    if (SITE_STATE.css && SITE_STATE.css.books) headHtml += "<style>" + SITE_STATE.css.books.replace(/<\/style/gi, "") + "</style>";
-    var bodyHtml = doc.body ? doc.body.innerHTML : htmlText;
+    if (SITE_STATE.css && SITE_STATE.css.books) headHtml += "<style>" + SITE_STATE.css.books.replace(/<\/(?=style)/gi, "<\\/") + "</style>";
+    var bodyHtml = doc.body ? doc.body.innerHTML : "";
     var rawChunks = splitBookChapters(bodyHtml);
 
     /* "Legacy" chapter numbers (one chapter per page-break chunk, before pages were cut at
@@ -3706,15 +3717,29 @@
       ".rdr-sepia{filter:sepia(0.55) saturate(1.15) brightness(0.98);}";
   }
 
-  // Runs inside the sandboxed same-origin iframe: swipe-to-turn-page, scroll-position
+  // A value written into the reader's inline script. "<" is escaped so that no text -- a page address, a highlighted passage --
+  // can close the script tag and start its own.
+  function scriptValue(v) {
+    return JSON.stringify(v).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+  }
+
+  /* The page inside the reader frame may run one script only: the reader's own, marked with a number made fresh for every page
+     (Content-Security-Policy). Anything else -- even if it slipped past the clean-up of the book text -- is refused by the browser. */
+  function readerNonce() {
+    var bytes = new Uint8Array(16);
+    window.crypto.getRandomValues(bytes);
+    return Array.prototype.map.call(bytes, function (b) { return (b + 256).toString(16).slice(1); }).join("");
+  }
+
+  // Runs inside the same-origin iframe: swipe-to-turn-page, scroll-position
   // tracking (for exact last-read-position resume), highlight re-application on load,
   // and a selection popup offering "Highlight" + "Copy". Talks back to the parent shell
   // via window.parent.__reader* (same-origin srcdoc iframes share the app's origin).
   function readerInlineScript(highlightList, restoreScrollPct, anchorId) {
     return '(function(){' +
-      'var HL=' + JSON.stringify(highlightList) + ';' +
-      'var RESTORE_PCT=' + JSON.stringify(restoreScrollPct || 0) + ';' +
-      'var ANCHOR_ID=' + JSON.stringify(anchorId || null) + ';' +
+      'var HL=' + scriptValue(highlightList) + ';' +
+      'var RESTORE_PCT=' + scriptValue(restoreScrollPct || 0) + ';' +
+      'var ANCHOR_ID=' + scriptValue(anchorId || null) + ';' +
       /* footnotes: the reference mark ("*", "[१]" ...) opens the note in a modal instead of the note sitting under the paragraph
          (swadhyay-footnotes.js). Done first, before the scroll position is restored, since it hides the notes. */
       '(function(){try{if(parent.SwadhyayFootnotes)parent.SwadhyayFootnotes.init(document);}catch(err){}})();' +
@@ -3722,7 +3747,7 @@
       '(function(){try{if(parent.SwadhyayVerseFit)parent.SwadhyayVerseFit.init(document);}catch(err){}})();' +
       /* Gita shlokas that have a recording get a small play button after the shloka number
          (swadhyay-shloka-audio.js lists them by their anchor id; this is a no-op for every other book) */
-      'var SHA=' + JSON.stringify(window.SwadhyayShlokaAudio && reader.book && SHLOKA_AUDIO_BOOKS[reader.book.file] ? window.SwadhyayShlokaAudio.anchors() : {}) + ';' +
+      'var SHA=' + scriptValue(window.SwadhyayShlokaAudio && reader.book && SHLOKA_AUDIO_BOOKS[reader.book.file] ? window.SwadhyayShlokaAudio.anchors() : {}) + ';' +
       '(function(){try{var P=parent.SwadhyayShlokaAudio;if(!P)return;var ids=Object.keys(SHA),btns={},any=false;' +
       'var st=document.createElement("style");' +
       'st.textContent=".rdr-sh-play{display:inline-flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;margin-left:.7em;border:0;border-radius:50%;background:#8f1a12;color:#fff;font-size:.6em;line-height:1;vertical-align:middle;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}.rdr-sh-play.on{background:#176b3d}";' +
@@ -3898,8 +3923,12 @@
     var arthCss = book.swithArth ? book.arthHideSel.map(function (s) { return "body.rdr-noarth " + s; }).join(",") + "{display:none !important;}" : "";
     if (book.swithArth && arthHidden) themeClass = (themeClass + " rdr-noarth").trim();
     var bg = readerBg(theme);
+    var nonce = readerNonce();
     // the canvas colour comes first, ahead of the book's own (render-blocking) stylesheet, so nothing paints white while that loads
-    return '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="color-scheme" content="' + (theme === "night" ? "dark" : "light") + '">' +
+    return '<!DOCTYPE html><html><head><meta charset="UTF-8">' +
+      /* must stand before anything that comes from the book: only the script carrying this page's nonce may run */
+      '<meta http-equiv="Content-Security-Policy" content="script-src \'nonce-' + nonce + '\'; object-src \'none\'; frame-src \'none\'; form-action \'none\'">' +
+      '<meta name="color-scheme" content="' + (theme === "night" ? "dark" : "light") + '">' +
       '<style>html{background:' + bg + ';}</style>' +
       '<base href="' + esc(readerBaseUrl(book)) + '">' +
       headHtml +
@@ -3928,7 +3957,7 @@
       arthCss +
       readerThemeCSS() +
       '</style></head><body class="' + themeClass + '">' + chapterHtml +
-      '<script>' + readerInlineScript(highlightList, restoreScrollPct, anchorId) + '</script>' +
+      '<script nonce="' + nonce + '">' + readerInlineScript(highlightList, restoreScrollPct, anchorId) + '</script>' +
       '</body></html>';
   }
 
@@ -5753,6 +5782,9 @@
       '<div class="vrat-chips">' + chips + (isToday ? '<span class="vrat-chip is-today">' + esc(tx("आज", "Today")) + '</span>' : "") + '</div>' +
       vratNextBlock(v) +
       ((v.aliases || []).length ? '<p class="vrat-alias">' + esc(tx("अन्य नाम: ", "Also known as: ")) + esc(v.aliases.join(" · ")) + '</p>' : "") + '</div></header>';
+    html += vratOwnBooks(v).map(function (b) {
+      return '<p class="vrat-book"><a class="btn-primary" href="' + esc(readPath(b)) + '">📖 ' + esc(tx("पूरी पुस्तक पढ़ें: ", "Read the book: ")) + esc(b.title) + '</a></p>';
+    }).join("");
     html += vratParts(v);
     (v.extras || []).forEach(function (x) {
       html += '<details class="vrat-more"><summary>' + esc(x.label) + (x.name ? " — " + esc(x.name) : "") + '</summary>' + vratParts(x) + '</details>';
@@ -6117,7 +6149,7 @@
   }
 
   function setActiveNav(path) {
-    var map = { "": "home", "library": "library", "favorites": "favorites", "myreads": "myreads", "notes": "notes", "chat": "chat", "settings": "settings", "panchang": "panchang", "help": "help", "feedback": "feedback", "authors": "authors", "author": "authors", "audio": "audio", "gita": "gita", "sankalp": "home", "vrat": "home", "shalaka": "shalaka", "hanuman": "hanuman", "vangmay": "vangmay", "stotras": "stotras", "stotra": "stotras", "admin": "admin", "login": "login", "signup": "login" };
+    var map = { "": "home", "library": "library", "favorites": "favorites", "myreads": "myreads", "notes": "notes", "chat": "chat", "settings": "settings", "panchang": "panchang", "help": "help", "feedback": "feedback", "authors": "authors", "author": "authors", "audio": "audio", "gita": "gita", "sankalp": "home", "vrat": "home", "shalaka": "shalaka", "hanuman": "hanuman", "vangmay": "vangmay", "stotras": "stotras", "stotra": "stotras", "temples": "temples", "admin": "admin", "login": "login", "signup": "login" };
     var key = map[path.split("/")[0]] || "";
     document.querySelectorAll("[data-nav]").forEach(function (el) {
       el.classList.toggle("active", el.getAttribute("data-nav") === key);
@@ -6228,6 +6260,19 @@
         "/vangmay/advaita");
       return;
     }
+    if (seg[0] === "temples" && seg[1] && window.SwadhyayTemples) {
+      var god = window.SwadhyayTemples.deity(seg[1]), shrine = seg[2] ? window.SwadhyayTemples.temple(seg[1], seg[2]) : null;
+      if (shrine) {
+        var inTitle = function (parts) { return parts.filter(Boolean).join(", "); };   // not every temple has a district
+        setMeta("Kalyan | कल्याण — " + inTitle([shrine.nameHi || shrine.name, shrine.districtHi || shrine.placeHi]) + " | " + inTitle([shrine.name, shrine.district || shrine.place, shrine.state]),
+          [shrine.descriptionHi, shrine.description].filter(Boolean).join(" "), "/temples/" + shrine.god + "/" + shrine.id);
+        return;
+      }
+      if (god) {
+        setMeta("Kalyan | कल्याण — " + god.hi + " मन्दिर | " + god.en + " Temples", god.aboutHi + " — सूची एवं मानचित्र। " + god.aboutEn + ", with a map.", "/temples/" + god.key);
+        return;
+      }
+    }
     var fixed = SwadhyayMeta.STATIC_ROUTES[seg[0]];
     if (fixed && seg.length === 1) { setMeta(fixed.title, fixed.desc, "/" + seg[0]); return; }
     resetPageMeta();
@@ -6240,6 +6285,10 @@
     return { tx: tx, esc: esc, books: BOOKS, bookPath: bookPath, readPath: readPath, coverEl: coverEl, book: book || null,
       isFav: function (b) { return !!b && isFavorite(b.id); }, toggleFav: function (b) { return toggleFavorite(b.id); },
       loadText: function (b) { return fetch(b.contentHref || b.href).then(function (res) { if (!res.ok) throw new Error("fetch failed"); return res.text(); }); } };
+  }
+  function templesCtx() {
+    var p = parsePath();
+    return { tx: tx, esc: esc, sub: p.path.split("/")[1] || "", item: p.path.split("/")[2] || "", temple: p.params.get("t") || "", state: p.params.get("state") || "", q: p.params.get("q") || "" };
   }
   function vangmayCtx() { return { tx: tx, esc: esc, books: BOOKS, bookPath: bookPath, readPath: readPath, coverEl: coverEl, sub: parsePath().path.split("/")[1] || "" }; }
 
@@ -6310,6 +6359,15 @@
     else if (seg[0] === "shalaka") { html = window.SwadhyayShalaka ? window.SwadhyayShalaka.pageHtml() : viewHome(); }
     else if (seg[0] === "hanuman") { html = window.SwadhyayHanuman ? window.SwadhyayHanuman.pageHtml() : viewHome(); }
     else if (seg[0] === "vangmay") { html = window.SwadhyayVangmay ? window.SwadhyayVangmay.pageHtml(vangmayCtx()) : viewHome(); }
+    else if (seg[0] === "temples") {
+      if (!window.SwadhyayTemples) html = viewHome();
+      else {
+        // an address that names no deity, or no temple of that deity, falls back to the page above it
+        var tUp = seg[1] && !window.SwadhyayTemples.deity(seg[1]) ? "/temples" : seg[2] && !window.SwadhyayTemples.temple(seg[1], seg[2]) ? "/temples/" + seg[1] : "";
+        if (tUp) { try { history.replaceState(null, "", tUp); } catch (e) {} r = parsePath(); seg = r.path.split("/"); }
+        html = window.SwadhyayTemples.pageHtml(templesCtx());
+      }
+    }
     else if (seg[0] === "stotras") { html = window.SwadhyayStotra ? window.SwadhyayStotra.hubHtml(stotraCtx()) : viewHome(); }
     else if (seg[0] === "stotra" && seg[1] !== undefined) {
       var sBook = resolveBookParam(seg[1]);
@@ -6340,6 +6398,7 @@
     }
     else { html = viewHome(); }
 
+    if (window.SwadhyayTemples) window.SwadhyayTemples.unmount();   // a map on the page being left is released
     root.innerHTML = html;
     applyRouteMeta(seg, r, pageBook, pagePerson);
     setActiveNav(r.path);
@@ -6356,6 +6415,7 @@
     if (window.SwadhyayShalaka && seg[0] === "shalaka") window.SwadhyayShalaka.mount({ tx: tx, toast: toast });
     if (window.SwadhyayHanuman && seg[0] === "hanuman") window.SwadhyayHanuman.mount({ tx: tx, toast: toast });
     if (window.SwadhyayVangmay && seg[0] === "vangmay") window.SwadhyayVangmay.mount(vangmayCtx());
+    if (window.SwadhyayTemples && seg[0] === "temples") window.SwadhyayTemples.mount(templesCtx());
     if (window.SwadhyayStotra && seg[0] === "stotras") window.SwadhyayStotra.mountHub(stotraCtx());
     if (window.SwadhyayStotra && seg[0] === "stotra" && seg[1] !== undefined) { var sb2 = resolveBookParam(seg[1]); if (sb2 && (sb2.stotra || sb2.stview)) window.SwadhyayStotra.mountViewer(stotraCtx(sb2)); }
     loadQuoteOfTheDay();

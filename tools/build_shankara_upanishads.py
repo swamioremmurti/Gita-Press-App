@@ -16,7 +16,7 @@ The target format is the one of the library's existing प्रश्नोप�
     its Hindi translation                 Normal
     the bhashya (Sanskrit)                Bhashya-Sanskrit (a bold lemma line of the तैत्तिरीय bhashya: span.bold)
     the bhashya's Hindi translation       Normal
-    a verse quoted in the bhashya         Shlok-Black, its reference "(गीता ३। १७)" Shlok-reference
+    a verse quoted in the bhashya         Shlok, its reference "(गीता ३। १७)" Shlok-reference
     "इति ... अनुवाक: ॥ २॥" and the like   Chapter-End-Text
     footnotes (EPUB "Notes")              <sup>[१]</sup> in the text and, right under the paragraph that cites it, <p class="Footnotes"><b>[१]</b> ...</p>
                                           (which swadhyay-footnotes.js turns into a tap-to-open note; as in the तत्त्वविवेचनी import)
@@ -386,7 +386,7 @@ def build(key, src_dir, dry):
             else:
                 body = inline(node)
                 if cls in (cfg["verse_classes"] | cfg["mantra_classes"]) or (cls in ("block_12", "block_13") and not is_hindi(text, "preface")):
-                    out.add("Shlok-Black", body)
+                    out.add("Shlok", body)
                 else:
                     out.add("Normal", body)
                 continue
@@ -458,7 +458,7 @@ def build(key, src_dir, dry):
             n_mantra += 1
             out.add("Shlok", body)
         elif cls in cfg["verse_classes"]:
-            out.add("Shlok-Black", body)
+            out.add("Shlok", body)
         else:
             out.add("Bhashya-Sanskrit", body)
 

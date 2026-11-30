@@ -226,6 +226,8 @@
         <div class="css-pv-wrap"><iframe id="pvframe" title="Preview" style="width:${width}"></iframe></div>
         <p class="hint" style="padding:6px 10px">${target === 'site' ? 'This is the real site; your unsaved CSS is applied on top as you type. Links inside the preview work.' : 'Your unsaved CSS is applied to sample text, or to the first paragraphs of a real book.'}</p>`.s;
       frame = A.q('#pvframe', tool);
+      /* sample text and book text are only to be looked at: no script of theirs may run in the admin panel */
+      if (target !== 'site') frame.setAttribute('sandbox', 'allow-same-origin');
       if (target === 'site') {
         frame.onload = function () {
           var apply = function () { try { frame.contentDocument.documentElement.setAttribute('data-theme', st.dark ? 'dark' : 'light'); } catch (e) {} pushLive(); };

@@ -43,3 +43,6 @@ server/.env.example
 
 # design prototype of the new home page: local only until the design is decided (served at /home-v2/ by server/server.js)
 home-v2
+
+# the temple guides still waiting for review (localhost only)
+swadhyay-temples-guide.draft.js

@@ -9,6 +9,7 @@
 const db = require('../db');
 const seo = require('../seo');
 const bd = require('../bookdoc');
+const guard = require('../../../swadhyay-code-guard.js');
 const { sendJSON, readJSON, queryOf } = require('../http');
 const { audit, num, batchInChunks } = require('./common');
 
@@ -224,6 +225,17 @@ async function handleBulk(ctx) {
   sendJSON(ctx.res, 200, { ok: true, changed: targets.length });
 }
 
+// ------------------------------------------------------------------ no code in book text
+
+/** Book text holds no code (swadhyay-code-guard.js). Answers 400 and returns true if `html` has anything that could run or load
+    a program; every place that stores book text asks this first. */
+function refuseCode(ctx, html, where, options) {
+  const found = guard.problems(html, options);
+  if (!found.length) return false;
+  sendJSON(ctx.res, 400, { error: 'Not saved: ' + where + ' contains code or markup that books may not hold: ' + guard.describe(found) });
+  return true;
+}
+
 // ------------------------------------------------------------------ creating / removing
 
 function fileNameFor(title, taken) {
@@ -258,6 +270,9 @@ async function handleCreate(ctx) {
     if (m) html = Buffer.from(m[1], 'base64').toString('utf8');
     if (!html.trim()) return sendJSON(ctx.res, 400, { error: 'The HTML file is empty' });
     parts = bd.splitDoc(html);
+    // each piece on its own, as it will be stored: cutting at page breaks must not turn commented-out markup into real markup
+    if (refuseCode(ctx, parts.prefix + '\n' + parts.suffix, 'the head of the file', { document: true })) return;
+    for (let i = 0; i < parts.chapters.length; i++) if (refuseCode(ctx, parts.chapters[i], 'chapter ' + (i + 1) + ' of the file')) return;
   } else {
     parts = bd.blankBook(title);
   }
@@ -382,6 +397,7 @@ async function handleChapterSave(ctx, id) {
   const b = await readJSON(ctx.req, 12e6);
   if (typeof b.html !== 'string') return sendJSON(ctx.res, 400, { error: 'html is required' });
   if (/<hr\s*\/?>|<hr[^>]*\bclass=["']page-break["']/i.test(b.html)) return sendJSON(ctx.res, 400, { error: 'A chapter cannot contain a page break. Use "Split chapter" instead.' });
+  if (refuseCode(ctx, b.html, 'this chapter')) return;
   const changed = await writeChapter(ch, b.html.trim(), ctx.user, b.note);
   if (changed) await audit(ctx.user, 'chapter.save', ch.book_file + ' #' + (Number(ch.pos) + 1), bd.chapterTitle(b.html));
   const fresh = await chapterRow(id);
@@ -392,6 +408,7 @@ async function handleChapterAdd(ctx, file) {
   await ensureDoc(file, ctx.req);
   const b = await readJSON(ctx.req, 12e6);
   const html = typeof b.html === 'string' ? b.html.trim() : '<p class="Heading">New chapter</p>\n<p class="Normal"></p>';
+  if (refuseCode(ctx, html, 'the new chapter')) return;
   let pos;
   if (b.afterId) {
     const ref = await chapterRow(b.afterId);
@@ -458,6 +475,7 @@ async function handleRestore(ctx, id) {
   const b = await readJSON(ctx.req);
   const v = await db.get('SELECT html FROM chapter_versions WHERE id = ? AND chapter_id = ?', [num(b.versionId, 0), id]);
   if (!v) return sendJSON(ctx.res, 404, { error: 'Version not found' });
+  if (refuseCode(ctx, v.html, 'that earlier version')) return;
   await writeChapter(ch, v.html, ctx.user, 'before restore');
   await audit(ctx.user, 'chapter.restore', ch.book_file + ' #' + (Number(ch.pos) + 1), 'version ' + b.versionId);
   sendJSON(ctx.res, 200, { ok: true, html: v.html });
@@ -476,6 +494,7 @@ async function handleTrashRestore(ctx, file) {
   const b = await readJSON(ctx.req);
   const v = await db.get("SELECT html FROM chapter_versions WHERE id = ? AND book_file = ? AND note = 'deleted'", [num(b.versionId, 0), file]);
   if (!v) return sendJSON(ctx.res, 404, { error: 'Nothing to restore' });
+  if (refuseCode(ctx, v.html, 'the deleted chapter')) return;
   const max = await db.get('SELECT COALESCE(MAX(pos), -1) AS m FROM book_chapters WHERE book_file = ?', [file]);
   await db.run('INSERT INTO book_chapters (book_file, pos, title, size, html, updated_at) VALUES (?, ?, ?, ?, ?, ?)',
     [file, Number(max.m) + 1, bd.chapterTitle(v.html), Buffer.byteLength(v.html, 'utf8'), v.html, Date.now()]);
@@ -509,7 +528,7 @@ async function handleReplace(ctx, file) {
   const replacement = String(b.replace == null ? '' : b.replace);
   const apply = !!b.apply;
   const rows = await db.all('SELECT id FROM book_chapters WHERE book_file = ? ORDER BY pos', [file]);
-  const hits = [];
+  const hits = [], writes = [];
   let total = 0, changedChapters = 0;
   for (const r of rows) {
     const ch = await chapterRow(r.id);
@@ -523,8 +542,10 @@ async function handleReplace(ctx, file) {
     const m = re.exec(sample);
     re.lastIndex = 0;
     hits.push({ id: ch.id, pos: Number(ch.pos), title: ch.title, count: counter.n, sample: m ? sample.slice(Math.max(0, m.index - 30), m.index + m[0].length + 30) : '' });
-    if (apply) await writeChapter(ch, next, ctx.user, 'before replace "' + find.slice(0, 40) + '"');
+    if (next !== ch.html && refuseCode(ctx, next, 'chapter ' + (Number(ch.pos) + 1) + ' after this replacement')) return;
+    if (apply) writes.push([ch, next]);
   }
+  for (const w of writes) await writeChapter(w[0], w[1], ctx.user, 'before replace "' + find.slice(0, 40) + '"');
   if (apply && total) await audit(ctx.user, 'book.replace', file, '"' + find.slice(0, 60) + '" -> "' + replacement.slice(0, 60) + '" x' + total);
   sendJSON(ctx.res, 200, { applied: apply, total, chapters: changedChapters, hits: hits.slice(0, 200) });
 }

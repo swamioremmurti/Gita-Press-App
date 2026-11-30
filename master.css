@@ -170,7 +170,9 @@ p.Chapter-Heading {
 	text-decoration:none;
 	text-indent:0px;
 }
-p.Shlok {
+/* the extra names are old ones (renamed to Shlok 2026-11-28), kept for book copies saved through the admin panel */
+p.Shlok, p.SHLOK-Black, p.Shlok-black, p.Shlok-Black,
+p.SHLOK-Black-1, p.SHLOK-Black-2, p.SHLOK-Black-3, p.Shlok-Black-1, p.Shlok-Black-2, p.Sholk-Black {
 	-epub-ruby-position:over;
 	color:#c10202;
 	font-family:NotoSerifDevanagari, serif;
@@ -555,22 +557,6 @@ p.sub-heading {
 	color:black;
 	font-family:NotoSerifDevanagari, serif;
 	font-size:1.5em;
-	font-style:normal;
-	font-variant:normal;
-	font-weight:bold;
-	line-height:1.2;
-	margin-bottom:0px;
-	margin-left:0px;
-	margin-right:0px;
-	text-align:center;
-	text-decoration:none;
-	text-indent:0px;
-}
-p.Shlok-black {
-	-epub-ruby-position:over;
-	color:black;
-	font-family:NotoSerifDevanagari, serif;
-	font-size:1.333em;
 	font-style:normal;
 	font-variant:normal;
 	font-weight:bold;
@@ -1110,22 +1096,6 @@ p.No-Paragraph-Style-8 {
 	text-decoration:none;
 	text-indent:0px;
 }
-p.Shlok-Black {
-	-epub-ruby-position:over;
-	color:black;
-	font-family:NotoSerifDevanagari, serif;
-	font-size:1.333em;
-	font-style:normal;
-	font-variant:normal;
-	font-weight:bold;
-	line-height:1.2;
-	margin-bottom:0px;
-	margin-left:0px;
-	margin-right:0px;
-	text-align:center;
-	text-decoration:none;
-	text-indent:0px;
-}
 p.First-End-Page-text-1 {
 	-epub-ruby-position:over;
 	color:red;
@@ -1647,6 +1617,7 @@ span.bold {
 }
 /* bold paragraph (was Text-Bold / TXT-bold, 2026-11-24) */
 p.bold {
+	font-size:1.333em;	/* same size as p.Normal (2026-11-28) */
 	font-weight:bold;
 }
 /* quote (was inline-5, 2026-11-24): a quoted or foreign word run inside a paragraph, set in italics at the paragraph's size */
@@ -1968,23 +1939,6 @@ p.Doha {
 	font-style:italic;
 	font-variant:normal;
 	font-weight:normal;
-	line-height:1.2;
-	margin-bottom:0px;
-	margin-left:0px;
-	margin-right:0px;
-	text-align:center;
-	text-decoration:none;
-	text-indent:0px;
-}
-p.SHLOK-Black {
-	-epub-hyphens:none;
-	-epub-ruby-position:over;
-	color:black;
-	font-family:NotoSerifDevanagari, serif;
-	font-size:1.333em;
-	font-style:normal;
-	font-variant:normal;
-	font-weight:bold;
 	line-height:1.2;
 	margin-bottom:0px;
 	margin-left:0px;
@@ -4967,6 +4921,7 @@ p.Gadya {
 	margin-bottom:0px;
 	margin-left:0px;
 	margin-right:0px;
+	overflow-wrap:break-word;	/* a very long compound word breaks instead of running off a phone screen */
 	text-align:justify;
 	text-decoration:none;
 	text-indent:18px;
@@ -5136,23 +5091,6 @@ p.Sub-Heading- {
 	font-weight:bold;
 	line-height:1.2;
 	margin-bottom:7px;
-	margin-left:0px;
-	margin-right:0px;
-	text-align:center;
-	text-decoration:none;
-	text-indent:0px;
-}
-p.Sholk-Black {
-	-epub-hyphens:none;
-	-epub-ruby-position:over;
-	color:black;
-	font-family:NotoSerifDevanagari, serif;
-	font-size:1.333em;
-	font-style:normal;
-	font-variant:normal;
-	font-weight:bold;
-	line-height:1.2;
-	margin-bottom:0px;
 	margin-left:0px;
 	margin-right:0px;
 	text-align:center;
@@ -5335,57 +5273,6 @@ p.No-paragraph-style {
 	margin-left:0px;
 	margin-right:0px;
 	text-align:left;
-	text-decoration:none;
-	text-indent:0px;
-}
-p.Shlok-Black-1 {
-	-epub-hyphens:none;
-	-epub-ruby-position:over;
-	color:black;
-	font-family:NotoSerifDevanagari, serif;
-	font-size:1.333em;
-	font-style:normal;
-	font-variant:normal;
-	font-weight:bold;
-	line-height:1.2;
-	margin-bottom:0px;
-	margin-left:0px;
-	margin-right:0px;
-	text-align:center;
-	text-decoration:none;
-	text-indent:0px;
-}
-p.Shlok-Black-2 {
-	-epub-hyphens:none;
-	-epub-ruby-position:over;
-	color:black;
-	font-family:NotoSerifDevanagari, serif;
-	font-size:1.333em;
-	font-style:normal;
-	font-variant:normal;
-	font-weight:bold;
-	line-height:1.2;
-	margin-bottom:0px;
-	margin-left:0px;
-	margin-right:0px;
-	text-align:center;
-	text-decoration:none;
-	text-indent:0px;
-}
-p.SHLOK-Black-1 {
-	-epub-hyphens:none;
-	-epub-ruby-position:over;
-	color:black;
-	font-family:NotoSerifDevanagari, serif;
-	font-size:1.333em;
-	font-style:normal;
-	font-variant:normal;
-	font-weight:bold;
-	line-height:1.2;
-	margin-bottom:0px;
-	margin-left:0px;
-	margin-right:0px;
-	text-align:center;
 	text-decoration:none;
 	text-indent:0px;
 }
@@ -5639,43 +5526,9 @@ p.Uwash {
 	text-decoration:none;
 	text-indent:0px;
 }
-p.SHLOK-Black-2 {
-	-epub-hyphens:none;
-	-epub-ruby-position:over;
-	color:black;
-	font-family:NotoSerifDevanagari, serif;
-	font-size:1.333em;
-	font-style:normal;
-	font-variant:normal;
-	font-weight:bold;
-	line-height:1.2;
-	margin-bottom:0px;
-	margin-left:0px;
-	margin-right:0px;
-	text-align:center;
-	text-decoration:none;
-	text-indent:0px;
-}
 p.Sub-Heading-1-2 {
 	-epub-ruby-position:over;
 	color:darkcyan;
-	font-family:NotoSerifDevanagari, serif;
-	font-size:1.333em;
-	font-style:normal;
-	font-variant:normal;
-	font-weight:bold;
-	line-height:1.2;
-	margin-bottom:0px;
-	margin-left:0px;
-	margin-right:0px;
-	text-align:center;
-	text-decoration:none;
-	text-indent:0px;
-}
-p.SHLOK-Black-3 {
-	-epub-hyphens:none;
-	-epub-ruby-position:over;
-	color:black;
 	font-family:NotoSerifDevanagari, serif;
 	font-size:1.333em;
 	font-style:normal;
@@ -6914,21 +6767,12 @@ p.TXT-hindi {
 	text-decoration:none;
 	text-indent:18px;
 }
-p.Chapter {
-	-epub-hyphens:none;
-	-epub-ruby-position:over;
-	color:deeppink;
-	font-family:NotoSerifDevanagari, serif;
-	font-size:1.833em;
-	font-style:normal;
-	font-variant:normal;
-	font-weight:bold;
+p.chapter { /* the "पहला अध्याय" line above a chapter heading (was Adhyay, 2026-11-28) */
+	font-size:1.333em;
+	font-style:italic;
 	line-height:1.2;
 	margin-bottom:6px;
-	margin-left:0px;
-	margin-right:0px;
 	text-align:center;
-	text-decoration:none;
 	text-indent:0px;
 }
 p.prashn {
