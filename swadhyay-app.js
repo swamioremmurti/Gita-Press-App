@@ -1587,7 +1587,7 @@
   /* The side menu, bottom bar and top-bar buttons are static markup in index.html (Hindi),
      so they are relabelled here whenever the language changes. */
   var SHELL_LABELS = {
-    home: ["होम", "Home"], granth: ["ज्ञान भंडार", "Gyan Bhandar"], library: ["ग्रंथालय", "Granthalay"], favorites: ["पसंदीदा", "Favorites"],
+    home: ["होम", "Home"], granth: ["ज्ञान भंडार", "KnowHub"], library: ["ग्रंथालय", "Granthalay"], favorites: ["पसंदीदा", "Favorites"],
     myreads: ["अध्ययन", "My Reading"], authors: ["लेखक", "Lekhak"], chat: ["प्रश्नोत्तर", "Q & A"],
     panchang: ["पंचांग", "Panchang"], admin: ["एडमिन पैनल", "Admin Panel"], settings: ["सेटिंग्स", "Settings"],
     help: ["सहायता", "Help"], feedback: ["विषय सुधार", "Feedback"],
