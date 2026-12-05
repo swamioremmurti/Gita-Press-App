@@ -1,0 +1,50 @@
+{
+  "note": "Records folded into the single Kotappakonda temple page on 2026-12-02 (the editor said the three are the same).",
+  "records": [
+    {
+      "id": "old-kotayya",
+      "god": "shiva",
+      "name": "Old Kotayya Temple / Rudra Shikharam",
+      "nameHi": "पुराना कोटय्या मंदिर — रुद्र शिखरम्",
+      "state": "Andhra Pradesh",
+      "district": "Palnadu",
+      "districtHi": "पलनाडु",
+      "place": "Kotappakonda",
+      "placeHi": "कोटप्पकोंडा",
+      "categories": [
+        "puranic_hill_kshetra",
+        "trikuta_hills"
+      ],
+      "form": "Sri Koteswara / Shiva",
+      "formHi": "श्री कोटेश्वर / शिव",
+      "latitude": 16.2115,
+      "longitude": 80.0445,
+      "description": "An old Shiva shrine on the Rudra peak of Kotappakonda; part of the three-hill pilgrimage complex of Kotappakonda.",
+      "descriptionHi": "कोटप्पकोंडा के रुद्र शिखर पर स्थित पुराना शिवस्थान; कोटप्पकोंडा के तीन-पर्वत तीर्थ-परिसर का भाग।",
+      "note": "स्थानीय स्थलपुराण और तीर्थ-परंपरा; सटीक मंदिर-इतिहास की अलग पुष्टि अपेक्षित।"
+    },
+    {
+      "id": "papanaseswara",
+      "god": "shiva",
+      "name": "Papanaseswara Swamy Temple / Vishnu Shikharam",
+      "nameHi": "पापनाशेश्वर स्वामी मंदिर — विष्णु शिखरम्",
+      "state": "Andhra Pradesh",
+      "district": "Palnadu",
+      "districtHi": "पलनाडु",
+      "place": "Kotappakonda",
+      "placeHi": "कोटप्पकोंडा",
+      "categories": [
+        "puranic_hill_kshetra",
+        "trikuta_hills",
+        "vishnu_tapasya_legend"
+      ],
+      "form": "Sri Papanaseswara Swamy",
+      "formHi": "श्री पापनाशेश्वर स्वामी",
+      "latitude": 16.218,
+      "longitude": 80.05,
+      "description": "A Shiva shrine on the Vishnu peak of Kotappakonda, linked by local belief with Vishnu's penance to Shiva.",
+      "descriptionHi": "कोटप्पकोंडा के विष्णु शिखर पर स्थित शिवस्थान; स्थानीय मान्यता में विष्णु द्वारा शिव की तपस्या से सम्बद्ध।",
+      "note": "विष्णु-तपस्या की कथा स्थलपुराण/स्थानीय परंपरा है।"
+    }
+  ]
+}

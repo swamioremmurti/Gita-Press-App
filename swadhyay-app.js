@@ -972,6 +972,8 @@
   // Gita Prakashan, Tirumala Tirupati Devasthanam, etc.) — affiliate buy buttons are
   // hidden for these since Gita Press does not sell them.
   var NON_GITA_PRESS_BOOKS = {
+    "बृहस्पतिवार व्रतकथा.html": true,
+    "प्रदोष (त्रयोदशी) व्रत कथा.html": true,
     "नृसिंह चतुर्दशी.html": true,
     "भारतीय मनोविज्ञान.html": true,
     "ब्रज का एक दिन.html": true,
@@ -1262,7 +1264,8 @@
     var publisher = (b.publisher || "").trim();
     /* `author` is the single display line used on cards/search/blurb: whoever is credited
        first, falling back to the publisher when the book names nobody. */
-    var author = authors.join(", ") || tikakars.join(", ") || translators.join(", ") || publisher || "गीता प्रेस, गोरखपुर";
+    var author = authors.join(", ") || tikakars.join(", ") || translators.join(", ") || publisher ||
+      (NON_GITA_PRESS_BOOKS[b.file] || ov.isGitaPress === false ? "" : "गीता प्रेस, गोरखपुर");   // never credit Gita Press with another's book
     var everyone = authors.concat(tikakars, translators, publisher ? [publisher] : []).join(" ");
     /* The address is the Roman form of the title (SLUG_ROMAN / SLUG_OVERRIDES win). The earlier Devanagari address,
        built from the file name, is kept as legacySlug so links shared before the change still lead here. */
@@ -1584,7 +1587,7 @@
   /* The side menu, bottom bar and top-bar buttons are static markup in index.html (Hindi),
      so they are relabelled here whenever the language changes. */
   var SHELL_LABELS = {
-    home: ["होम", "Home"], granth: ["ग्रंथ", "Granth"], library: ["ग्रंथालय", "Granthalay"], favorites: ["पसंदीदा", "Favorites"],
+    home: ["होम", "Home"], granth: ["ज्ञान भंडार", "Gyan Bhandar"], library: ["ग्रंथालय", "Granthalay"], favorites: ["पसंदीदा", "Favorites"],
     myreads: ["अध्ययन", "My Reading"], authors: ["लेखक", "Lekhak"], chat: ["प्रश्नोत्तर", "Q & A"],
     panchang: ["पंचांग", "Panchang"], admin: ["एडमिन पैनल", "Admin Panel"], settings: ["सेटिंग्स", "Settings"],
     help: ["सहायता", "Help"], feedback: ["विषय सुधार", "Feedback"],
@@ -1939,7 +1942,9 @@
   function vratPath(v) { return "/vrat/" + encodeURIComponent(v.slug); }
   /* a book written about one vrat (vrat slug -> book files): linked at the top of that vrat's page and first among its books */
   var VRAT_OWN_BOOKS = {
-    "नृसिंह-जयन्तीव्रत": ["नृसिंह चतुर्दशी.html"]
+    "नृसिंह-जयन्तीव्रत": ["नृसिंह चतुर्दशी.html"],
+    "brihaspativar-vrat": ["बृहस्पतिवार व्रतकथा.html"],
+    "pradosh-vrat": ["प्रदोष (त्रयोदशी) व्रत कथा.html"]
   };
   function vratOwnBooks(v) { return (VRAT_OWN_BOOKS[v.slug] || []).map(findByFile).filter(Boolean); }
   /* the books shown beside a vrat: its own books, the व्रत परिचय book, then books whose title has one of the vrat's keywords */
@@ -2786,7 +2791,7 @@
       ? "गीता प्रेस की प्रामाणिक शैली में प्रकाशित"
       : "सुधी पाठकों के लिए सुलभ कराया गया";
     return "इस ग्रंथ का विषय — " + meta.hi + " — सनातन धर्म की समृद्ध परम्परा का अंग है। " +
-      esc(book.author) + " द्वारा प्रस्तुत, " + source + " यह संस्करण सरल एवं सुगम पठन के लिए तैयार किया गया है।";
+      (book.author ? esc(book.author) + " द्वारा प्रस्तुत, " : "") + source + " यह संस्करण सरल एवं सुगम पठन के लिए तैयार किया गया है।";
   }
 
   /* ---------------- table of contents ----------------

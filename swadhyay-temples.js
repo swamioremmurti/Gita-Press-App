@@ -38,13 +38,19 @@
   var RADII = ["50", "100", "250", "500"];
 
   function data() { return window.SwadhyayTempleData || { deities: [], statesHi: {}, temples: [] }; }
-  function deity(key) { return data().deities.filter(function (d) { return d.key === key; })[0] || null; }
+  // "all" is the page of every deity on one map; it is not a deity of the directory
+  var ALL = { key: "all", hi: "सभी देवता", en: "All deities", aboutHi: "सभी देवताओं के मन्दिर — एक मानचित्र पर", aboutEn: "Temples of every deity on one map" };
+  function deity(key) { return key === "all" ? ALL : data().deities.filter(function (d) { return d.key === key; })[0] || null; }
   /* the groups a temple belongs to, as names in the visitor's language */
   function categoryNames(ctx, t) {
     var all = data().categories || {};
     return (t.categories || []).map(function (k) { return all[k] ? ctx.tx(all[k].hi, all[k].en) : ""; }).filter(Boolean);
   }
-  function ofDeity(key) { return data().temples.filter(function (t) { return !key || t.god === key; }); }
+  /* a deity may belong to another (Narasimha to Vishnu): the parent's page holds its temples too */
+  function inDeity(t, key) { return !key || key === "all" || t.god === key || ((deity(t.god) || {}).parent === key); }
+  function topDeities() { return data().deities.filter(function (d) { return !d.parent; }); }
+  function groupHas(t, g) { return g.by === "god" ? t.god === g.key : (t.categories || []).indexOf(g.key) !== -1; }
+  function ofDeity(key) { return data().temples.filter(function (t) { return inDeity(t, key); }); }
   function stateName(ctx, s) { return ctx.tx(data().statesHi[s] || s, s); }
   /* a temple's text in the visitor's language: name -> nameHi in Hindi. (Not ctx.tx: an empty English field must stay empty.) */
   function field(ctx, t, key) { return ctx.tx("hi", "en") === "hi" ? t[key + "Hi"] || t[key] || "" : t[key] || ""; }
@@ -60,13 +66,17 @@
   function temple(key, id) { return ofDeity(key).filter(function (t) { return t.god === key && t.id === id; })[0] || null; }
 
   /* straight-line (great-circle) distance in km from a point { lat, lon } to a temple */
+  // a temple whose coordinates have not been added yet has no point on any map
+  function hasPoint(t) { return typeof t.latitude === "number" && typeof t.longitude === "number" && isFinite(t.latitude) && isFinite(t.longitude); }
   function kmBetween(from, t) {
+    if (!hasPoint(t)) return 1e9;
     var rad = Math.PI / 180, dLat = (t.latitude - from.lat) * rad, dLon = (t.longitude - from.lon) * rad;
     var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(from.lat * rad) * Math.cos(t.latitude * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
     return 12742 * Math.asin(Math.min(1, Math.sqrt(a)));
   }
   function distance(t) { return kmBetween(here, t); }       // from the visitor
   function kmText(ctx, km) {
+    if (km >= 1e8) return "";
     if (km < 1) return ctx.tx("१ कि.मी. से कम दूर", "less than 1 km away");
     var n = km < 10 ? km.toFixed(1) : String(Math.round(km));
     return ctx.tx("लगभग " + n + " कि.मी. दूर", "about " + n + " km away");
@@ -79,13 +89,17 @@
       '<span class="tm-near-msg" id="tmNearMsg" role="status"></span></div>';
   }
 
-  function matches(t, q, state, god) {
+  function matches(t, q, state, god, group) {
     if (state && t.state !== state) return false;
-    if (god && t.god !== god) return false;
+    if (!inDeity(t, god)) return false;
+    if (group) {
+      var def = (deity(god) || {}).groups, g = (def || []).filter(function (x) { return x.key === group; })[0];
+      if (g && !groupHas(t, g)) return false;
+    }
     if (!q) return true;
-    var d = deity(t.god) || {}, groups = [];
+    var d = deity(t.god) || {}, groups = [], up = d.parent ? deity(d.parent) || {} : {};
     (t.categories || []).forEach(function (k) { var c = (data().categories || {})[k]; if (c) groups.push(c.hi, c.en); });
-    var hay = [t.name, t.nameHi, t.localName, t.state, data().statesHi[t.state], t.place, t.placeHi, t.district, t.districtHi, t.form, t.formHi, t.period, t.periodHi, d.hi, d.en].concat(groups).filter(Boolean).join(" ").toLocaleLowerCase();
+    var hay = [t.name, t.nameHi, t.localName, t.state, data().statesHi[t.state], t.place, t.placeHi, t.district, t.districtHi, t.form, t.formHi, t.period, t.periodHi, d.hi, d.en, up.hi, up.en].concat(groups).filter(Boolean).join(" ").toLocaleLowerCase();
     return q.toLocaleLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
   }
 
@@ -102,8 +116,10 @@
     var states = ofDeity(key).map(function (t) { return t.state; }).filter(function (s, i, a) { return a.indexOf(s) === i; }).sort();
     return '<div class="tm-filters">' +
       '<input id="tmSearch" class="tm-input" type="search" autocomplete="off" aria-label="' + ctx.esc(ctx.tx("मन्दिर खोजें", "Search temples")) + '" placeholder="' + ctx.esc(ctx.tx("मन्दिर, स्वरूप या ज़िला खोजें…", "Search temple, form or district…")) + '">' +
-      (key ? "" : '<select id="tmGod" class="tm-input" aria-label="' + ctx.esc(ctx.tx("देवता", "Deity")) + '">' +
-        options(data().deities.map(function (d) { return [ctx.esc(d.key), ctx.esc(ctx.tx(d.hi, d.en))]; }), ctx.esc(ctx.tx("सभी देवता", "All deities"))) + '</select>') +
+      (key && key !== "all" ? "" : '<select id="tmGod" class="tm-input" aria-label="' + ctx.esc(ctx.tx("देवता", "Deity")) + '">' +
+        options(topDeities().map(function (d) { return [ctx.esc(d.key), ctx.esc(ctx.tx(d.hi, d.en))]; }), ctx.esc(ctx.tx("सभी देवता", "All deities"))) + '</select>') +
+      (key && (deity(key) || {}).groups ? '<select id="tmGroup" class="tm-input" aria-label="' + ctx.esc(ctx.tx("स्वरूप", "Form")) + '">' +
+        options(deity(key).groups.map(function (g) { return [ctx.esc(g.key), ctx.esc(ctx.tx(g.hi, g.en))]; }), ctx.esc(ctx.tx("सभी स्वरूप", "All forms"))) + '</select>' : "") +
       '<select id="tmState" class="tm-input" aria-label="' + ctx.esc(ctx.tx("राज्य", "State")) + '">' +
         options(states.map(function (s) { return [ctx.esc(s), ctx.esc(stateName(ctx, s))]; }), ctx.esc(ctx.tx("सभी राज्य", "All states"))) + '</select>' +
       '<span class="tm-count" id="tmCount" role="status"></span></div>';
@@ -147,7 +163,7 @@
   }
 
   function masterHtml(ctx) {
-    var tiles = data().deities.map(function (d) {
+    var tiles = topDeities().map(function (d) {
       var n = ofDeity(d.key).length;
       return '<a class="tm-god" href="' + pagePath(d.key) + '"><span class="tm-om" aria-hidden="true">' + icon(ctx, d) + '</span><span class="tm-god-t">' +
         '<b>' + ctx.esc(ctx.tx(d.hi, d.en)) + '</b><small>' + ctx.esc(ctx.tx(d.aboutHi, d.aboutEn)) + '</small>' +
@@ -191,12 +207,14 @@
 
   /* ---------------- one deity ---------------- */
   function deityHtml(ctx, d) {
-    var tabs = data().deities.map(function (x) {
-      return '<a class="tm-tab' + (x.key === d.key ? " active" : "") + '" href="' + pagePath(x.key) + '">' + ctx.esc(ctx.tx(x.hi, x.en)) + '</a>';
+    var all = '<a class="tm-tab' + (d.key === "all" ? " active" : "") + '" href="' + pagePath("all") + '">' + ctx.esc(ctx.tx("सभी देवता", "All deities")) + '</a>';
+    var tabs = all + topDeities().map(function (x) {
+      return '<a class="tm-tab' + (x.key === d.key || x.key === d.parent ? " active" : "") + '" href="' + pagePath(x.key) + '">' + ctx.esc(ctx.tx(x.hi, x.en)) + '</a>';
     }).join("");
     return '<main class="content-pad tm-wrap"><a class="tm-back" href="/temples">← ' + ctx.esc(ctx.tx("सभी मन्दिर", "All temples")) + '</a>' +
-      '<h1 class="tm-title">' + ctx.esc(ctx.tx(d.hi + " मन्दिर", d.en + " Temples")) + '</h1>' +
+      '<h1 class="tm-title">' + ctx.esc(d.key === "all" ? ctx.tx("सभी मन्दिर", "All temples") : ctx.tx(d.hi + " मन्दिर", d.en + " Temples")) + '</h1>' +
       '<p class="tm-sub">' + ctx.esc(ctx.tx(d.aboutHi, d.aboutEn)) + '</p>' +
+      (d.parent && deity(d.parent) ? '<p class="tm-sub"><a href="' + pagePath(d.parent) + '">' + ctx.esc(ctx.tx("यह " + deity(d.parent).hi + " मन्दिरों का एक भाग है", "Part of " + deity(d.parent).en + " temples")) + ' →</a></p>' : "") +
       '<nav class="tm-tabs" aria-label="' + ctx.esc(ctx.tx("देवता", "Deity")) + '">' + tabs + '</nav>' + nearHtml(ctx) + filtersHtml(ctx, d.key) +
       '<div class="tm-explore"><div class="tm-side" id="tmList"></div>' +
       '<div class="tm-main"><div class="tm-mapbox"><div id="tmMap" class="tm-map"></div>' +
@@ -213,8 +231,9 @@
 
   /* ---------------- one temple ---------------- */
   function nearestTo(t, count) {
+    if (!hasPoint(t)) return [];
     var from = { lat: t.latitude, lon: t.longitude };
-    return data().temples.filter(function (x) { return x !== t; })
+    return data().temples.filter(function (x) { return x !== t && hasPoint(x); })
       .map(function (x) { return { t: x, km: kmBetween(from, x) }; })
       .sort(function (a, b) { return a.km - b.km; }).slice(0, count);
   }
@@ -338,9 +357,13 @@
   var FOLD = { history: 4, festivals: 4 };    // how many items show before "show more"
 
   function guideHtml(ctx, t, keys) {
+    var cards = guideCards(ctx, t, keys);
+    return cards ? '<div class="tg">' + cards + '</div>' : "";
+  }
+  function guideCards(ctx, t, keys) {
     var g = guideOf(t);
     if (!g) return "";
-    var cards = keys.map(function (key) {
+    return keys.map(function (key) {
       var k = GUIDE.filter(function (x) { return x[0] === key; })[0];
       var sec = g.sections[key];
       // the record's own timings, shown in the strip above, come before the researched ones
@@ -365,7 +388,6 @@
         (sec.draft ? '<p class="tg-draft">' + ctx.esc(ctx.tx("प्रारूप: जाँच बाकी (केवल इस कम्प्यूटर पर)", "Draft, not yet reviewed (shown on this computer only)")) + '</p>' : "") +
         (dated ? '<p class="tg-asof">' + ctx.esc(ctx.tx("जानकारी एकत्र: ", "Gathered: ") + g.checkedOn) + '</p>' : "") + list + (gap ? '<p class="tg-gap">' + ctx.esc(gap) + '</p>' : "") + '</section>';
     }).join("");
-    return cards ? '<div class="tg">' + cards + '</div>' : "";
   }
   /* ---------------- saved temples (on this device only) ---------------- */
   var SAVED_KEY = "swadhyay_saved_temples_v1";
@@ -436,7 +458,7 @@
     function row(label, value) { return value ? '<div><dt>' + ctx.esc(label) + '</dt><dd>' + ctx.esc(value) + '</dd></div>' : ""; }
     function crumb(href, text) { return '<li><a href="' + ctx.esc(href) + '">' + ctx.esc(text) + '</a></li>'; }
     var gps = "";
-    if (isFinite(t.latitude) && isFinite(t.longitude)) gps = ctx.tx("लगभग ", "approx. ") + t.latitude.toFixed(2) + "° N, " + t.longitude.toFixed(2) + "° E";
+    if (hasPoint(t)) gps = ctx.tx("लगभग ", "approx. ") + t.latitude.toFixed(2) + "° N, " + t.longitude.toFixed(2) + "° E";
     if (gps && t.areaPin) gps += ctx.tx(" — केवल क्षेत्र का चिह्न; सटीक स्थान सत्यापित नहीं", " — marks the area only; the exact spot is not verified");
 
     var crumbs = '<nav class="tp-crumbs" aria-label="' + ctx.esc(ctx.tx("पथ", "Breadcrumb")) + '"><ol>' +
@@ -453,8 +475,8 @@
       (other ? '<p class="tp-other" lang="' + (isHi ? "en" : "hi") + '">' + ctx.esc(other) + '</p>' : "") +
       (t.localName ? '<p class="tp-local" lang="' + ctx.esc(t.localLang || "") + '">' + ctx.esc(t.localName) + '</p>' : "") +
       '<div class="tp-rule" aria-hidden="true"><span>ॐ</span></div>' +
-      '<div class="tp-chips"><a class="tp-chip" href="' + pagePath(d.key) + '">' + svg("deity") + ctx.esc(ctx.tx(d.hi, d.en)) + '</a>' + chip("lamp", tradition) + categoryNames(ctx, t).map(function (c) { return chip("star", c); }).join("") + chip("temple", form) + '</div>' +
-      '<p class="tp-where">' + svg("pin") + '<span>' + ctx.esc([spot, district && ctx.tx(district + " ज़िला", district + " district"), state, t.abroad ? "" : ctx.tx("भारत", "India")].filter(Boolean).join(", ")) + '</span></p>' + actionsHtml(ctx, t) +
+      '<div class="tp-chips">' + (d.parent && deity(d.parent) ? '<a class="tp-chip" href="' + pagePath(d.parent) + '">' + svg("deity") + ctx.esc(ctx.tx(deity(d.parent).hi, deity(d.parent).en)) + '</a>' : "") + '<a class="tp-chip" href="' + pagePath(d.key) + '">' + svg("deity") + ctx.esc(ctx.tx(d.hi, d.en)) + '</a>' + chip("lamp", tradition) + categoryNames(ctx, t).map(function (c) { return chip("star", c); }).join("") + chip("temple", form) + '</div>' +
+      '<p class="tp-where">' + svg("pin") + '<span>' + ctx.esc([spot, district && ctx.tx(district + " ज़िला", district + " district"), state === stateName(ctx, "India") ? "" : state, t.abroad ? "" : ctx.tx("भारत", "India")].filter(Boolean).join(", ")) + '</span></p>' + actionsHtml(ctx, t) +
       (here ? '<p class="tp-from">' + ctx.esc(ctx.tx("आपसे ", "From you: ") + kmText(ctx, distance(t))) + '</p>' : "") +
       // the badge is earned, record by record: "verified: true" once someone has checked it
       (t.verified === true ? '<p class="tp-verified">' + svg("check") + ctx.esc(ctx.tx("प्रमाणित जानकारी", "Verified information")) + '</p>' : "") +
@@ -478,9 +500,10 @@
       row(ctx.tx("मुख्य देवता", "Deity"), ctx.tx(d.hi, d.en)) + row(ctx.tx("स्वरूप", "Form"), form) + row(ctx.tx("श्रेणी", "Category"), categoryNames(ctx, t).join(", ")) +
       row(ctx.tx("मन्दिर प्रकार", "Tradition"), tradition) + row(t.abroad ? ctx.tx("देश", "Country") : ctx.tx("राज्य", "State"), state) + row(ctx.tx("ज़िला", "District"), district) +
       row(ctx.tx("स्थान", "Place"), spot) + row(ctx.tx("तीर्थ क्षेत्र", "Sacred area"), field(ctx, t, "area")) + row(ctx.tx("पिन कोड", "PIN code"), t.pin) + (features && features.length ? row(ctx.tx("काल", "Period"), period) : "") + (gps ? '<div><dt>' + ctx.esc(ctx.tx("समन्वय (GPS)", "GPS")) + '</dt><dd><a class="tp-gps" href="' + ctx.esc(pointUrl(t)) + '" target="_blank" rel="noopener">' + ctx.esc(gps) + '</a> <button type="button" class="tp-copy" id="tpCopy"><span>' + ctx.esc(ctx.tx("कॉपी", "Copy")) + '</span></button></dd></div>' : "") + '</dl>' +
-      '<div class="tm-mapbox tp-map"><div id="tmMap" class="tm-map"></div>' +
+      (hasPoint(t) ? '<div class="tm-mapbox tp-map"><div id="tmMap" class="tm-map"></div>' +
       '<p class="tm-map-msg" id="tmMapMsg">' + ctx.esc(ctx.tx("मानचित्र लोड हो रहा है…", "Loading the map…")) + '</p>' +
-      '<a class="tp-mapbtn" href="' + pagePath(d.key, t.id) + '">' + svg("map") + ctx.esc(ctx.tx("मानचित्र देखें", "View map")) + '</a></div></section>';
+      '<a class="tp-mapbtn" href="' + pagePath(d.key, t.id) + '">' + svg("map") + ctx.esc(ctx.tx("मानचित्र देखें", "View map")) + '</a></div>'
+        : '<p class="tp-none">' + ctx.esc(ctx.tx("सटीक स्थान अभी जोड़ा नहीं गया", "Exact location not yet added")) + '</p>') + '</section>';
 
     var purana = field(ctx, t, "purana"), significance = field(ctx, t, "significance");
     var remark = field(ctx, t, "puranaNote"), region = field(ctx, t, "kshetra");
@@ -532,9 +555,11 @@
     }).join("");
 
     var nearby = others ? '<h3 class="tm-h">' + ctx.esc(ctx.tx("निकट के अन्य मन्दिर (सीधी दूरी)", "Other temples nearby (straight-line distance)")) + '</h3><div class="tm-cards">' + others + '</div>' : "";
-    var before = { spirit: '<div class="tp-row">' + deityCard + intro + info + '</div>' + story, travel: reach }, after = { nearby: nearby };
+    // the deities of the temple stand in the first row, beside the murti and the key information
+    var deitiesCard = guideCards(ctx, t, ["deities"]);
+    var before = { spirit: '<div class="tp-row">' + deityCard + intro + info + deitiesCard + '</div>' + story, travel: reach }, after = { nearby: nearby };
     var parts = PARTS.map(function (p) {
-      var body = (before[p[0]] || "") + guideHtml(ctx, t, p[3]) + (after[p[0]] || "");
+      var body = (before[p[0]] || "") + guideHtml(ctx, t, deitiesCard ? p[3].filter(function (k) { return k !== "deities"; }) : p[3]) + (after[p[0]] || "");
       return body ? { id: "tp-" + p[0], label: ctx.tx(p[1], p[2]), body: body } : null;
     }).filter(Boolean);
     // buttons, not "#" links: the app's router owns the address
@@ -621,7 +646,7 @@
     document.querySelectorAll(".tp-arrow").forEach(function (b) {
       b.addEventListener("click", function () { shots.scrollBy({ left: Number(b.getAttribute("data-step")) * shots.clientWidth * 0.8, behavior: "smooth" }); });
     });
-    openMap(ctx, mine, { center: [t.longitude, t.latitude], zoom: 10.5, interactive: false }).then(function (gl) {
+    if (hasPoint(t)) openMap(ctx, mine, { center: [t.longitude, t.latitude], zoom: 10.5, interactive: false }).then(function (gl) {
       if (!gl) return;
       new gl.Marker({ color: "#c4161c" }).setLngLat([t.longitude, t.latitude]).addTo(map);
     });
@@ -663,16 +688,17 @@
     var list = document.getElementById("tmList");
     if (!list) return;
     var mine = alive, d = ctx.sub ? deity(ctx.sub) : null, key = d ? d.key : "";
-    var search = document.getElementById("tmSearch"), stateSel = document.getElementById("tmState"), godSel = document.getElementById("tmGod");
+    var search = document.getElementById("tmSearch"), stateSel = document.getElementById("tmState"), godSel = document.getElementById("tmGod"), groupSel = document.getElementById("tmGroup");
     var all = ofDeity(key), shown = all, selected = null;
 
     var nearBtn = document.getElementById("tmNear"), radiusSel = document.getElementById("tmRadius");
 
     /* everything shown; or, with the visitor's position known, that position and the three nearest */
     function fit(animate) {
-      if (!map || !shown.length) return;
+      var pinned = shown.filter(hasPoint);
+      if (!map || !pinned.length) return;
       var box = new window.maplibregl.LngLatBounds();
-      (here ? shown.slice(0, 3) : shown).forEach(function (t) { box.extend([t.longitude, t.latitude]); });
+      (here ? pinned.slice(0, 3) : pinned).forEach(function (t) { box.extend([t.longitude, t.latitude]); });
       if (here) box.extend([here.lon, here.lat]);
       map.fitBounds(box, { padding: 40, maxZoom: here ? 11 : 9, duration: animate ? 800 : 0 });
     }
@@ -720,7 +746,7 @@
     }
 
     function fly(t) {
-      if (!map || !t) return;
+      if (!map || !t || !hasPoint(t)) return;
       map.flyTo({ center: [t.longitude, t.latitude], zoom: 10, speed: 1.2 });
       Object.keys(markers).forEach(function (id) {
         var open = markers[id].getPopup().isOpen();
@@ -741,8 +767,8 @@
     }
 
     function draw() {
-      var q = search ? search.value.trim() : "", state = stateSel ? stateSel.value : "", god = godSel ? godSel.value : "";
-      shown = all.filter(function (t) { return matches(t, q, state, god); });
+      var q = search ? search.value.trim() : "", state = stateSel ? stateSel.value : "", god = godSel ? godSel.value : key, group = groupSel ? groupSel.value : "";
+      shown = all.filter(function (t) { return matches(t, q, state, god, group); });
       var tooFar = null;
       if (here) {
         shown.sort(function (a, b) { return distance(a) - distance(b); });
@@ -763,7 +789,7 @@
       }
     }
 
-    [search, stateSel, godSel].forEach(function (el) {
+    [search, stateSel, godSel, groupSel].forEach(function (el) {
       if (el) el.addEventListener(el === search ? "input" : "change", function () { draw(); if (d && !selected) fit(true); });
     });
     if (nearBtn) nearBtn.addEventListener("click", function () {
@@ -806,7 +832,7 @@
         var sel = all.filter(function (t) { return t.id === selected; })[0];
         if (sel) fly(sel); else fit(false);
       });
-      all.forEach(function (t) {
+      all.filter(hasPoint).forEach(function (t) {
         var node = document.createElement("button");
         node.type = "button"; node.className = "tm-marker"; node.innerHTML = icon(ctx, deity(t.god));
         node.title = field(ctx, t, "name");

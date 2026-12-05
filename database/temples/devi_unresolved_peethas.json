@@ -1,0 +1,1977 @@
+{
+ "source": "swadhyay_devi_temples.json (Devi Bhagavata Purana 7.30)",
+ "note": "Textual peethas with no identifiable place; not shown on /temples until a location is found.",
+ "peethas": [
+  {
+   "temple_id": "SHP004",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 4,
+   "name_en": "Kamuki Peetha",
+   "devi_name": "Kamuki",
+   "source_place_name": "Gandhamadana",
+   "location_en": "Unresolved traditional location: Gandhamadana",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Gandhamadana"
+  },
+  {
+   "temple_id": "SHP005",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 5,
+   "name_en": "Kumuda Peetha",
+   "devi_name": "Kumuda",
+   "source_place_name": "South of Lake Manasa",
+   "location_en": "Unresolved traditional location: South of Lake Manasa",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20South%20of%20Lake%20Manasa"
+  },
+  {
+   "temple_id": "SHP006",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 6,
+   "name_en": "Vishvakamaa Peetha",
+   "devi_name": "Vishvakamaa",
+   "source_place_name": "North of Lake Manasa",
+   "location_en": "Unresolved traditional location: North of Lake Manasa",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20North%20of%20Lake%20Manasa"
+  },
+  {
+   "temple_id": "SHP007",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 7,
+   "name_en": "Gomati Peetha",
+   "devi_name": "Gomati",
+   "source_place_name": "Gomanta",
+   "location_en": "Unresolved traditional location: Gomanta",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Gomanta"
+  },
+  {
+   "temple_id": "SHP009",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 9,
+   "name_en": "Madotkata Peetha",
+   "devi_name": "Madotkata",
+   "source_place_name": "Chaitraratha",
+   "location_en": "Unresolved traditional location: Chaitraratha",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Chaitraratha"
+  },
+  {
+   "temple_id": "SHP012",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 12,
+   "name_en": "Rambhaa Peetha",
+   "devi_name": "Rambhaa",
+   "source_place_name": "Mount Malaya",
+   "location_en": "Unresolved traditional location: Mount Malaya",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Mount%20Malaya"
+  },
+  {
+   "temple_id": "SHP014",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 14,
+   "name_en": "Vishveshvari Peetha",
+   "devi_name": "Vishveshvari",
+   "source_place_name": "Vishva",
+   "location_en": "Unresolved traditional location: Vishva",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Vishva"
+  },
+  {
+   "temple_id": "SHP017",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 17,
+   "name_en": "Mandaa Peetha",
+   "devi_name": "Mandaa",
+   "source_place_name": "Slopes of Himalaya",
+   "location_en": "Unresolved traditional location: Slopes of Himalaya",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Slopes%20of%20Himalaya"
+  },
+  {
+   "temple_id": "SHP020",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 20,
+   "name_en": "Bilvapatrikaa Peetha",
+   "devi_name": "Bilvapatrikaa",
+   "source_place_name": "Bilvaka",
+   "location_en": "Unresolved traditional location: Bilvaka",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Bilvaka"
+  },
+  {
+   "temple_id": "SHP022",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 22,
+   "name_en": "Bhadraa Peetha",
+   "devi_name": "Bhadraa",
+   "source_place_name": "Bhadreshvara",
+   "location_en": "Unresolved traditional location: Bhadreshvara",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Bhadreshvara"
+  },
+  {
+   "temple_id": "SHP023",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 23,
+   "name_en": "Jayaa Peetha",
+   "devi_name": "Jayaa",
+   "source_place_name": "Mount Varaha",
+   "location_en": "Unresolved traditional location: Mount Varaha",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Mount%20Varaha"
+  },
+  {
+   "temple_id": "SHP024",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 24,
+   "name_en": "Kamalaa Peetha",
+   "devi_name": "Kamalaa",
+   "source_place_name": "Kamalalaya",
+   "location_en": "Unresolved traditional location: Kamalalaya",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Kamalalaya"
+  },
+  {
+   "temple_id": "SHP025",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 25,
+   "name_en": "Rudrani Peetha",
+   "devi_name": "Rudrani",
+   "source_place_name": "Rudrakoti",
+   "location_en": "Unresolved traditional location: Rudrakoti",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Rudrakoti"
+  },
+  {
+   "temple_id": "SHP028",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 28,
+   "name_en": "Jalapriyaa Peetha",
+   "devi_name": "Jalapriyaa",
+   "source_place_name": "Shivalinga",
+   "location_en": "Unresolved traditional location: Shivalinga",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Shivalinga"
+  },
+  {
+   "temple_id": "SHP029",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 29,
+   "name_en": "Kapilaa Peetha",
+   "devi_name": "Kapilaa",
+   "source_place_name": "Mahalinga",
+   "location_en": "Unresolved traditional location: Mahalinga",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Mahalinga"
+  },
+  {
+   "temple_id": "SHP030",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 30,
+   "name_en": "Mukuteshvari Peetha",
+   "devi_name": "Mukuteshvari",
+   "source_place_name": "Makota",
+   "location_en": "Unresolved traditional location: Makota",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Makota"
+  },
+  {
+   "temple_id": "SHP032",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 32,
+   "name_en": "Lalitambikaa Peetha",
+   "devi_name": "Lalitambikaa",
+   "source_place_name": "Santana",
+   "location_en": "Unresolved traditional location: Santana",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Santana"
+  },
+  {
+   "temple_id": "SHP035",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 35,
+   "name_en": "Utpalakshi Peetha",
+   "devi_name": "Utpalakshi",
+   "source_place_name": "Sahasraksha",
+   "location_en": "Unresolved traditional location: Sahasraksha",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Sahasraksha"
+  },
+  {
+   "temple_id": "SHP036",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 36,
+   "name_en": "Mahotpalaa Peetha",
+   "devi_name": "Mahotpalaa",
+   "source_place_name": "Hiranyaksha",
+   "location_en": "Unresolved traditional location: Hiranyaksha",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Hiranyaksha"
+  },
+  {
+   "temple_id": "SHP037",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 37,
+   "name_en": "Amogakshi Peetha",
+   "devi_name": "Amogakshi",
+   "source_place_name": "Vipasha",
+   "location_en": "Unresolved traditional location: Vipasha",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Vipasha"
+  },
+  {
+   "temple_id": "SHP038",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 38,
+   "name_en": "Padalaa Peetha",
+   "devi_name": "Padalaa",
+   "source_place_name": "Pundravardhana",
+   "location_en": "Unresolved traditional location: Pundravardhana",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Pundravardhana"
+  },
+  {
+   "temple_id": "SHP039",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 39,
+   "name_en": "Narayani Peetha",
+   "devi_name": "Narayani",
+   "source_place_name": "Suparsha",
+   "location_en": "Unresolved traditional location: Suparsha",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Suparsha"
+  },
+  {
+   "temple_id": "SHP040",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 40,
+   "name_en": "Rudrasundari Peetha",
+   "devi_name": "Rudrasundari",
+   "source_place_name": "Trikuta",
+   "location_en": "Unresolved traditional location: Trikuta",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Trikuta"
+  },
+  {
+   "temple_id": "SHP041",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 41,
+   "name_en": "Vipulaa Peetha",
+   "devi_name": "Vipulaa",
+   "source_place_name": "Vipula",
+   "location_en": "Unresolved traditional location: Vipula",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Vipula"
+  },
+  {
+   "temple_id": "SHP042",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 42,
+   "name_en": "Kalyani Peetha",
+   "devi_name": "Kalyani",
+   "source_place_name": "Mount Malaya",
+   "location_en": "Unresolved traditional location: Mount Malaya",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Mount%20Malaya"
+  },
+  {
+   "temple_id": "SHP043",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 43,
+   "name_en": "Ekavira Peetha",
+   "devi_name": "Ekavira",
+   "source_place_name": "Sahyadri",
+   "location_en": "Unresolved traditional location: Sahyadri",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Sahyadri"
+  },
+  {
+   "temple_id": "SHP044",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 44,
+   "name_en": "Chandrikaa Peetha",
+   "devi_name": "Chandrikaa",
+   "source_place_name": "Harishchandra",
+   "location_en": "Unresolved traditional location: Harishchandra",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Harishchandra"
+  },
+  {
+   "temple_id": "SHP045",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 45,
+   "name_en": "Ramanaa Peetha",
+   "devi_name": "Ramanaa",
+   "source_place_name": "Ramatirtha",
+   "location_en": "Unresolved traditional location: Ramatirtha",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Ramatirtha"
+  },
+  {
+   "temple_id": "SHP046",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 46,
+   "name_en": "Mrigavati Peetha",
+   "devi_name": "Mrigavati",
+   "source_place_name": "Yamuna",
+   "location_en": "Unresolved traditional location: Yamuna",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Yamuna"
+  },
+  {
+   "temple_id": "SHP047",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 47,
+   "name_en": "Kotavi Peetha",
+   "devi_name": "Kotavi",
+   "source_place_name": "Kotatirtha",
+   "location_en": "Unresolved traditional location: Kotatirtha",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Kotatirtha"
+  },
+  {
+   "temple_id": "SHP048",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 48,
+   "name_en": "Sugandhaa Peetha",
+   "devi_name": "Sugandhaa",
+   "source_place_name": "Madhava-vana",
+   "location_en": "Unresolved traditional location: Madhava-vana",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Madhava-vana"
+  },
+  {
+   "temple_id": "SHP051",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 51,
+   "name_en": "Shubhanandaa Peetha",
+   "devi_name": "Shubhanandaa",
+   "source_place_name": "Shivakunda",
+   "location_en": "Unresolved traditional location: Shivakunda",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Shivakunda"
+  },
+  {
+   "temple_id": "SHP052",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 52,
+   "name_en": "Nandini Peetha",
+   "devi_name": "Nandini",
+   "source_place_name": "Devikatata",
+   "location_en": "Unresolved traditional location: Devikatata",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Devikatata"
+  },
+  {
+   "temple_id": "SHP056",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 56,
+   "name_en": "Parameshvari Peetha",
+   "devi_name": "Parameshvari",
+   "source_place_name": "Patala",
+   "location_en": "Unresolved traditional location: Patala",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Patala"
+  },
+  {
+   "temple_id": "SHP060",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 60,
+   "name_en": "Uma Peetha",
+   "devi_name": "Uma",
+   "source_place_name": "Vinayaka",
+   "location_en": "Unresolved traditional location: Vinayaka",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Vinayaka"
+  },
+  {
+   "temple_id": "SHP063",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 63,
+   "name_en": "Abhayaa Peetha",
+   "devi_name": "Abhayaa",
+   "source_place_name": "Ushnatirtha",
+   "location_en": "Unresolved traditional location: Ushnatirtha",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Ushnatirtha"
+  },
+  {
+   "temple_id": "SHP064",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 64,
+   "name_en": "Nitambaa Peetha",
+   "devi_name": "Nitambaa",
+   "source_place_name": "Mount Vindhya",
+   "location_en": "Unresolved traditional location: Mount Vindhya",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Mount%20Vindhya"
+  },
+  {
+   "temple_id": "SHP065",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 65,
+   "name_en": "Mandavi Peetha",
+   "devi_name": "Mandavi",
+   "source_place_name": "Mandavya",
+   "location_en": "Unresolved traditional location: Mandavya",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Mandavya"
+  },
+  {
+   "temple_id": "SHP066",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 66,
+   "name_en": "Svahaa Peetha",
+   "devi_name": "Svahaa",
+   "source_place_name": "Maheshvaripura",
+   "location_en": "Unresolved traditional location: Maheshvaripura",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Maheshvaripura"
+  },
+  {
+   "temple_id": "SHP067",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 67,
+   "name_en": "Prachandaa Peetha",
+   "devi_name": "Prachandaa",
+   "source_place_name": "Chhaglanda",
+   "location_en": "Unresolved traditional location: Chhaglanda",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Chhaglanda"
+  },
+  {
+   "temple_id": "SHP069",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 69,
+   "name_en": "Vararohaa Peetha",
+   "devi_name": "Vararohaa",
+   "source_place_name": "Someshvara",
+   "location_en": "Unresolved traditional location: Someshvara",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Someshvara"
+  },
+  {
+   "temple_id": "SHP071",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 71,
+   "name_en": "Devamata Peetha",
+   "devi_name": "Devamata",
+   "source_place_name": "Sarasvati Tirtha",
+   "location_en": "Unresolved traditional location: Sarasvati Tirtha",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Sarasvati%20Tirtha"
+  },
+  {
+   "temple_id": "SHP072",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 72,
+   "name_en": "Paravaraa Peetha",
+   "devi_name": "Paravaraa",
+   "source_place_name": "Seashore",
+   "location_en": "Unresolved traditional location: Seashore",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Seashore"
+  },
+  {
+   "temple_id": "SHP073",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 73,
+   "name_en": "Mahabhagaa Peetha",
+   "devi_name": "Mahabhagaa",
+   "source_place_name": "Mahalaya",
+   "location_en": "Unresolved traditional location: Mahalaya",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Mahalaya"
+  },
+  {
+   "temple_id": "SHP074",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 74,
+   "name_en": "Pingaleshvari Peetha",
+   "devi_name": "Pingaleshvari",
+   "source_place_name": "Payoshni",
+   "location_en": "Unresolved traditional location: Payoshni",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Payoshni"
+  },
+  {
+   "temple_id": "SHP075",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 75,
+   "name_en": "Kritashaucha Peetha",
+   "devi_name": "Kritashaucha",
+   "source_place_name": "Simhika",
+   "location_en": "Unresolved traditional location: Simhika",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Simhika"
+  },
+  {
+   "temple_id": "SHP076",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 76,
+   "name_en": "Atishankari Peetha",
+   "devi_name": "Atishankari",
+   "source_place_name": "Kartika",
+   "location_en": "Unresolved traditional location: Kartika",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Kartika"
+  },
+  {
+   "temple_id": "SHP077",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 77,
+   "name_en": "Lolaa Peetha",
+   "devi_name": "Lolaa",
+   "source_place_name": "Utpalavartaka",
+   "location_en": "Unresolved traditional location: Utpalavartaka",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Utpalavartaka"
+  },
+  {
+   "temple_id": "SHP078",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 78,
+   "name_en": "Subhadraa Peetha",
+   "devi_name": "Subhadraa",
+   "source_place_name": "Confluence of Shona",
+   "location_en": "Unresolved traditional location: Confluence of Shona",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Confluence%20of%20Shona"
+  },
+  {
+   "temple_id": "SHP079",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 79,
+   "name_en": "Lakshmi Mata Peetha",
+   "devi_name": "Lakshmi Mata",
+   "source_place_name": "Siddhavana",
+   "location_en": "Unresolved traditional location: Siddhavana",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Siddhavana"
+  },
+  {
+   "temple_id": "SHP080",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 80,
+   "name_en": "Anangaa Peetha",
+   "devi_name": "Anangaa",
+   "source_place_name": "Bharatashrama",
+   "location_en": "Unresolved traditional location: Bharatashrama",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Bharatashrama"
+  },
+  {
+   "temple_id": "SHP083",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 83,
+   "name_en": "Pushti Peetha",
+   "devi_name": "Pushti",
+   "source_place_name": "Devadaru-vana",
+   "location_en": "Unresolved traditional location: Devadaru-vana",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Devadaru-vana"
+  },
+  {
+   "temple_id": "SHP085",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 85,
+   "name_en": "Bhimaa Devi Peetha",
+   "devi_name": "Bhimaa Devi",
+   "source_place_name": "Himadri",
+   "location_en": "Unresolved traditional location: Himadri",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Himadri"
+  },
+  {
+   "temple_id": "SHP086",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 86,
+   "name_en": "Tushti Peetha",
+   "devi_name": "Tushti",
+   "source_place_name": "Vishveshvara",
+   "location_en": "Unresolved traditional location: Vishveshvara",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Vishveshvara"
+  },
+  {
+   "temple_id": "SHP087",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 87,
+   "name_en": "Shuddhi Peetha",
+   "devi_name": "Shuddhi",
+   "source_place_name": "Kapalamochana",
+   "location_en": "Unresolved traditional location: Kapalamochana",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Kapalamochana"
+  },
+  {
+   "temple_id": "SHP089",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 89,
+   "name_en": "Dharaa Peetha",
+   "devi_name": "Dharaa",
+   "source_place_name": "Shankhaddhara",
+   "location_en": "Unresolved traditional location: Shankhaddhara",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Shankhaddhara"
+  },
+  {
+   "temple_id": "SHP091",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 91,
+   "name_en": "Kalaa Peetha",
+   "devi_name": "Kalaa",
+   "source_place_name": "Chandrabhaga riverbank",
+   "location_en": "Unresolved traditional location: Chandrabhaga riverbank",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Chandrabhaga%20riverbank"
+  },
+  {
+   "temple_id": "SHP092",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 92,
+   "name_en": "Shivadharini Peetha",
+   "devi_name": "Shivadharini",
+   "source_place_name": "Acchoda",
+   "location_en": "Unresolved traditional location: Acchoda",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Acchoda"
+  },
+  {
+   "temple_id": "SHP093",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 93,
+   "name_en": "Amritaa Peetha",
+   "devi_name": "Amritaa",
+   "source_place_name": "Vena riverbank",
+   "location_en": "Unresolved traditional location: Vena riverbank",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Vena%20riverbank"
+  },
+  {
+   "temple_id": "SHP095",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 95,
+   "name_en": "Aushadhi Peetha",
+   "devi_name": "Aushadhi",
+   "source_place_name": "Uttarakuru",
+   "location_en": "Unresolved traditional location: Uttarakuru",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Uttarakuru"
+  },
+  {
+   "temple_id": "SHP096",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 96,
+   "name_en": "Kushodakaa Peetha",
+   "devi_name": "Kushodakaa",
+   "source_place_name": "Kushadvipa",
+   "location_en": "Unresolved traditional location: Kushadvipa",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Kushadvipa"
+  },
+  {
+   "temple_id": "SHP097",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 97,
+   "name_en": "Manmathaa Peetha",
+   "devi_name": "Manmathaa",
+   "source_place_name": "Hemakuta",
+   "location_en": "Unresolved traditional location: Hemakuta",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Hemakuta"
+  },
+  {
+   "temple_id": "SHP098",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 98,
+   "name_en": "Satyavadini Peetha",
+   "devi_name": "Satyavadini",
+   "source_place_name": "Kumuda-vana",
+   "location_en": "Unresolved traditional location: Kumuda-vana",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Kumuda-vana"
+  },
+  {
+   "temple_id": "SHP099",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 99,
+   "name_en": "Vandaniyaa Peetha",
+   "devi_name": "Vandaniyaa",
+   "source_place_name": "Ashvattha",
+   "location_en": "Unresolved traditional location: Ashvattha",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Ashvattha"
+  },
+  {
+   "temple_id": "SHP100",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 100,
+   "name_en": "Nidhi Peetha",
+   "devi_name": "Nidhi",
+   "source_place_name": "Vaishravanalaya",
+   "location_en": "Unresolved traditional location: Vaishravanalaya",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Vaishravanalaya"
+  },
+  {
+   "temple_id": "SHP101",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 101,
+   "name_en": "Gayatri Peetha",
+   "devi_name": "Gayatri",
+   "source_place_name": "Vedavadana",
+   "location_en": "Unresolved traditional location: Vedavadana",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Vedavadana"
+  },
+  {
+   "temple_id": "SHP102",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 102,
+   "name_en": "Parvati Peetha",
+   "devi_name": "Parvati",
+   "source_place_name": "Shiva's presence",
+   "location_en": "Unresolved traditional location: Shiva's presence",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Shiva%27s%20presence"
+  },
+  {
+   "temple_id": "SHP103",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 103,
+   "name_en": "Indrani Peetha",
+   "devi_name": "Indrani",
+   "source_place_name": "Devaloka",
+   "location_en": "Unresolved traditional location: Devaloka",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Devaloka"
+  },
+  {
+   "temple_id": "SHP104",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 104,
+   "name_en": "Sarasvati Peetha",
+   "devi_name": "Sarasvati",
+   "source_place_name": "Brahma's mouth",
+   "location_en": "Unresolved traditional location: Brahma's mouth",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Brahma%27s%20mouth"
+  },
+  {
+   "temple_id": "SHP105",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 105,
+   "name_en": "Prabhaa Peetha",
+   "devi_name": "Prabhaa",
+   "source_place_name": "Solar disc",
+   "location_en": "Unresolved traditional location: Solar disc",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Solar%20disc"
+  },
+  {
+   "temple_id": "SHP106",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 106,
+   "name_en": "Vaishnavi Peetha",
+   "devi_name": "Vaishnavi",
+   "source_place_name": "Among Matrikas",
+   "location_en": "Unresolved traditional location: Among Matrikas",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Among%20Matrikas"
+  },
+  {
+   "temple_id": "SHP107",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 107,
+   "name_en": "Arundhati Peetha",
+   "devi_name": "Arundhati",
+   "source_place_name": "Among Satis",
+   "location_en": "Unresolved traditional location: Among Satis",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Among%20Satis"
+  },
+  {
+   "temple_id": "SHP108",
+   "record_type": "textual_peetha",
+   "collection": "devi_bhagavata_108",
+   "sequence": 108,
+   "name_en": "Tilottamaa Peetha",
+   "devi_name": "Tilottamaa",
+   "source_place_name": "Among celestial nymphs",
+   "location_en": "Unresolved traditional location: Among celestial nymphs",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_status": "not_geocoded",
+   "coordinate_source": null,
+   "coordinate_precision": null,
+   "coordinate_verified_at": null,
+   "identification_confidence": "low",
+   "classification": [
+    "shakti_peetha_tradition",
+    "devi_bhagavata_purana_7_30"
+   ],
+   "source_refs": [
+    "DBP7.30",
+    "Debroy2022"
+   ],
+   "verification_note": "Textual place-name; modern shrine identification and exact coordinate require independent verification.",
+   "map_search_url": "https://www.google.com/maps/search/?api=1&query=Unresolved%20traditional%20location%3A%20Among%20celestial%20nymphs"
+  }
+ ]
+}

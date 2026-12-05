@@ -4105,6 +4105,9 @@ a.tp-chip:hover { box-shadow: inset 0 0 0 1px var(--tp-gold); }
 .tp-row:has(.tg-intro-h) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tp-row > .tp-intro:has(.tg-intro-h) { grid-column: 1 / -1; order: -1; }
 .tp-row:has(.tg-intro-h) > .tp-info { grid-column: auto; }
+/* murti, key information and the deities side by side under the introduction */
+.tp-row:has(.tg-sec-deities) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .tp-row:has(.tg-sec-deities) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tp-row > .tg-sec-deities { grid-column: 1 / -1; } }
 @media (max-width: 720px) { .tp-row:has(.tg-intro-h) { grid-template-columns: minmax(0, 1fr); } }
 
 /* temple page: the four parts and their sticky buttons */
@@ -4142,7 +4145,8 @@ a.tp-chip:hover { box-shadow: inset 0 0 0 1px var(--tp-gold); }
 .tp-up[hidden] { display: none; }
 
 /* the deities of a temple: presiding deity, goddess, subsidiary deities */
-.tg-sec-deities ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: .9rem; }
-.tg-sec-deities li { border: 1px solid var(--tp-line); border-radius: 12px; padding: .6rem; }
+.tg-sec-deities ul { margin: 0; padding: 0; list-style: none; }
+.tg-sec-deities li { padding: .55rem 0; }
 .tg-sec-deities li + li { border-top: 1px solid var(--tp-line); }
+.tg-sec-deities .tg-pic { display: block; width: 64px; height: 64px; margin: 0 0 .35rem; border-radius: 8px; object-fit: cover; }
 .tg-role { display: block; margin-bottom: .35rem; color: var(--muted); font-size: .76rem; font-weight: 700; }

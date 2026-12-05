@@ -8,7 +8,7 @@ build_nrisimha_chaturdashi.py -- import "नृसिंह चतुर्द�
   heading 1 + the first heading 2        -> one two-line Heading
   heading 2                              -> Heading (a reader chapter); "प्रतिवर्ष सङ्कल्प" -> Sub-Heading
   Shlok style / "ShlokChar" lines        -> Shlok, one paragraph a line;  shloka-end between two verses
-  long mantras, viniyoga, the माला मन्त्र -> Gadya
+  long mantras, viniyoga, the माला मन्त्र -> Shlok (worked out as Gadya first, so broken lines can be joined)
   "… उवाच / ऊचुः", short mantra labels    -> Uvaacha
   right-aligned lines and "(source)"     -> Shlok-Right
   "इति … सम्पूर्णम् / समाप्तः"               -> Chapter-End-Text
@@ -198,6 +198,8 @@ def main():
             # a mantra the Word file breaks in mid sentence is one paragraph again
             if prev[0] == "Gadya" and (not re.search(r"[।॥]$", prev[1]) or body.startswith("ॐ दामोदराय")):
                 prev[1] += " " + body
+            elif body.startswith("अस्य श्रीलक्ष्मीनृसिंहद्वादशनाम"):
+                add("Shlok", body)      # the user wants this viniyoga set as a verse (2026-12-01)
             else:
                 add("Gadya", body)
             del gadya[:]
@@ -228,6 +230,12 @@ def main():
             else:
                 add("Normal", rich(line))
         flush()
+
+    # the user wants every prose mantra / viniyoga set as a verse too (2026-12-02): Gadya is only a working label above
+    for ch in chapters:
+        for item in ch:
+            if item[0] == "Gadya":
+                item[0] = "Shlok"
 
     # a little room between one verse and the next, and before the text that follows a verse
     for ch in chapters:

@@ -761,5 +761,191 @@ window.SwadhyayTempleGuide = {
     "gapNoteHi": "इस मंदिर में ठगी या दलाली का कोई विश्वसनीय समाचार हमें नहीं मिला। इसका अर्थ यह नहीं कि कोई जोखिम नहीं है।"
    }
   }
+ },
+ "thirukkarambanoor": {
+  "checkedOn": "2026-12-02",
+  "sections": {
+   "intro": {
+    "items": [
+     {
+      "title": "Introduction",
+      "titleHi": "परिचय",
+      "text": "Uthamar Koil, also called Thirukkarambanoor or Bhikshandar Koil, is a Vishnu temple on the northern outskirts of Tiruchirappalli. Vishnu is worshipped here as Purushottama Perumal with Poornavalli Thayar, and the temple is counted among the 108 Divya Desams. Shrines of Brahma and Shiva also stand within the same complex, which is considered rare. One source says it is administered by the Tamil Nadu Hindu Religious and Endowments department.",
+      "textHi": "उत्तमर कोइल, जिसे तिरुक्करम्बनूर या भिक्षांडार कोइल भी कहते हैं, तिरुचिरापल्ली के उत्तरी छोर पर स्थित विष्णु मंदिर है। यहाँ भगवान विष्णु पुरुषोत्तम पेरुमाल के रूप में पूर्णवल्ली थायार के साथ पूजे जाते हैं और यह 108 दिव्य देशों में गिना जाता है। इसी परिसर में ब्रह्मा और शिव के मंदिर भी हैं, जो दुर्लभ माना जाता है। एक स्रोत के अनुसार इसका संचालन तमिलनाडु का हिन्दू धार्मिक एवं धर्मादाय विभाग करता है।",
+      "status": "reported"
+     },
+     {
+      "title": "Sthala Purana",
+      "titleHi": "स्थलपुराण",
+      "text": "It is said that when Shiva carried Brahma's skull stuck to his hand as a curse, he went begging from place to place, and here Lakshmi filled his bowl with alms, freeing him from the burden. For this she is called Poornavalli. Another tradition says Vishnu stood here as a kadamba tree to teach Brahma humility, and that the temple tank, Kadamba Theertham, was formed from the water of Brahma's worship. Some accounts also credit King Janaka with building the temple. No Purana text itself could be seen, and the accounts differ in detail.",
+      "textHi": "कहा जाता है कि जब शाप से ब्रह्मा का कपाल शिव के हाथ में चिपक गया था, तब वे जगह-जगह भिक्षा माँगते फिरे और यहाँ लक्ष्मी ने उनका पात्र भिक्षा से भर दिया, जिससे वे उस बोझ से मुक्त हुए। इसी कारण देवी पूर्णवल्ली कहलाती हैं। एक अन्य मान्यता है कि ब्रह्मा को विनम्रता सिखाने के लिए विष्णु यहाँ कदम्ब वृक्ष के रूप में प्रकट हुए और ब्रह्मा की पूजा के जल से मंदिर का सरोवर, कदम्ब तीर्थ, बना। कुछ वर्णन राजा जनक को मंदिर का निर्माता भी बताते हैं। किसी पुराण का मूल पाठ नहीं देखा जा सका, और विवरणों में भेद हैं।",
+      "status": "tradition"
+     },
+     {
+      "title": "Temple Mahima",
+      "titleHi": "मंदिर महिमा",
+      "text": "It is believed that worship of Brahma here can rewrite a devotee's fate. The temple is also called a Guru sthalam, where seven gurus are said to be honoured. Devotees say that offering Nagalinga flowers to Shiva here removes life's troubles. Thirumangai Alvar is credited with a hymn on this temple.",
+      "textHi": "मान्यता है कि यहाँ ब्रह्मा की उपासना से भक्त का भाग्य बदल सकता है। इसे गुरु स्थल भी कहा जाता है, जहाँ सात गुरुओं का पूजन बताया जाता है। भक्त मानते हैं कि यहाँ शिव को नागलिंग पुष्प चढ़ाने से जीवन के कष्ट दूर होते हैं। तिरुमंगै आळ्वार द्वारा इस मंदिर पर एक पासुर गाया गया माना जाता है।",
+      "status": "tradition"
+     }
+    ]
+   },
+   "deities": {
+    "items": [
+     {
+      "role": "devata",
+      "title": "Purushottama Perumal",
+      "titleHi": "पुरुषोत्तम पेरुमाल",
+      "text": "Vishnu is the presiding deity of the main shrine.",
+      "textHi": "मुख्य गर्भगृह के प्रधान देवता भगवान विष्णु हैं।",
+      "status": "agreed"
+     },
+     {
+      "role": "devi",
+      "title": "Poornavalli Thayar",
+      "titleHi": "पूर्णवल्ली थायार",
+      "text": "The goddess Lakshmi is worshipped as Poornavalli Thayar.",
+      "textHi": "देवी लक्ष्मी की पूजा पूर्णवल्ली थायार के रूप में होती है।",
+      "status": "agreed"
+     },
+     {
+      "role": "upa",
+      "title": "Shiva as Bhikshatanar",
+      "titleHi": "भिक्षाटनर रूप में शिव",
+      "text": "A separate shrine of Shiva as Bhikshatanar, in lingam form, is described behind the Perumal shrine.",
+      "textHi": "पेरुमाल सन्निधि के पीछे शिव का भिक्षाटनर रूप में, लिंग स्वरूप का अलग मंदिर बताया गया है।",
+      "status": "reported"
+     },
+     {
+      "role": "upa",
+      "title": "Brahma",
+      "titleHi": "ब्रह्मा",
+      "text": "Brahma has his own shrine in the complex, which is uncommon among temples.",
+      "textHi": "परिसर में ब्रह्मा का अपना अलग मंदिर है, जो मंदिरों में कम ही मिलता है।",
+      "status": "reported"
+     },
+     {
+      "role": "upa",
+      "title": "Saraswati",
+      "titleHi": "सरस्वती",
+      "text": "A shrine of Saraswati is listed alongside Brahma.",
+      "textHi": "ब्रह्मा के साथ सरस्वती की सन्निधि का उल्लेख है।",
+      "status": "reported"
+     }
+    ]
+   },
+   "scripture": {
+    "items": [
+     {
+      "title": "Nalayira Divya Prabandham",
+      "titleHi": "नालायिर दिव्य प्रबन्धम्",
+      "text": "The temple is praised in the Divya Prabandham; one source says Thirumangai Alvar sang one hymn on it. No page opened gives the decad or verse number.",
+      "textHi": "इस मंदिर की स्तुति दिव्य प्रबन्धम् में है; एक स्रोत के अनुसार तिरुमंगै आळ्वार ने इस पर एक पासुर गाया। खोले गए किसी पृष्ठ में दशक या पद संख्या नहीं मिली।",
+      "status": "agreed"
+     }
+    ],
+    "gapNote": "No Purana or verse numbers found.",
+    "gapNoteHi": "कोई पुराण संदर्भ या पद संख्या नहीं मिली।"
+   },
+   "history": {
+    "items": [
+     {
+      "kind": "founded",
+      "title": "Attributed to the medieval Cholas",
+      "titleHi": "मध्यकालीन चोलों को श्रेय",
+      "when": "late 8th century CE (by tradition)",
+      "whenHi": "8वीं शताब्दी का उत्तरार्ध (परम्परानुसार)",
+      "text": "Sources say the medieval Cholas built the temple in the late 8th century CE, with later additions by the Vijayanagara kings and the Madurai Nayaks. No inscription is cited.",
+      "textHi": "स्रोत बताते हैं कि मध्यकालीन चोलों ने 8वीं शताब्दी के उत्तरार्ध में मंदिर बनवाया, और बाद में विजयनगर राजाओं तथा मदुरै के नायकों ने इसमें वृद्धि की। किसी शिलालेख का हवाला नहीं मिलता।",
+      "status": "agreed"
+     },
+     {
+      "kind": "legend",
+      "title": "King Janaka as builder",
+      "titleHi": "राजा जनक द्वारा निर्माण",
+      "text": "A tradition holds that King Janaka built the temple; this is legend, not recorded history.",
+      "textHi": "एक परम्परा के अनुसार राजा जनक ने मंदिर बनवाया; यह कथा है, अभिलेखित इतिहास नहीं।",
+      "status": "tradition"
+     },
+     {
+      "kind": "gift",
+      "title": "Shelter for troops, 1751",
+      "titleHi": "सेनाओं का आश्रय, 1751",
+      "when": "1751",
+      "whenHi": "1751 ई.",
+      "text": "During the British-French war of the mid-18th century, the temple is said to have housed troops of both sides and to have come to no harm.",
+      "textHi": "18वीं शताब्दी के मध्य के ब्रिटिश-फ्रांसीसी युद्ध के समय कहा जाता है कि मंदिर में दोनों पक्षों की सेनाएँ ठहरीं और उसे कोई क्षति नहीं हुई।",
+      "status": "agreed"
+     }
+    ],
+    "gapNote": "No inscription or dated renovation record was found.",
+    "gapNoteHi": "कोई शिलालेख या तिथियुक्त जीर्णोद्धार का अभिलेख नहीं मिला।"
+   },
+   "architecture": {
+    "items": [
+     {
+      "title": "Dravidian style, enclosing wall and tank",
+      "titleHi": "द्रविड़ शैली, प्राकार और सरोवर",
+      "text": "The temple is in Dravidian style, with a granite wall around the shrines and the tank outside the main gateway. The sanctum roof is called Uthyanga Vimanam.",
+      "textHi": "मंदिर द्रविड़ शैली का है; ग्रेनाइट की दीवार सभी मंदिरों को घेरती है और सरोवर मुख्य द्वार के बाहर है। गर्भगृह के ऊपर के विमान को उत्थ्यंग विमानम् कहा जाता है।",
+      "status": "reported"
+     }
+    ]
+   },
+   "timings": {
+    "items": [
+     {
+      "title": "Daily darshan",
+      "titleHi": "दैनिक दर्शन",
+      "text": "One source gives 6:30 am to 12:00 noon and 4:30 pm to 8:00 pm; another gives the morning opening as 6:00 am. Timings change, so confirm locally before travelling.",
+      "textHi": "एक स्रोत में प्रातः 6:30 से दोपहर 12:00 और सायं 4:30 से रात 8:00 बजे का समय है; दूसरे में प्रातः खुलने का समय 6:00 बजे है। समय बदलते रहते हैं, यात्रा से पहले स्थानीय रूप से पुष्टि कर लें।",
+      "status": "reported"
+     }
+    ]
+   },
+   "festivals": {
+    "items": [
+     {
+      "title": "Brahmotsavam and utsavams",
+      "titleHi": "ब्रह्मोत्सव और उत्सव",
+      "text": "One guide names a Brahmotsavam in the Tamil month of Karthigai as the main festival, while another says grand utsavams are held in Aavani and Chithirai. These differ, and exact dates were not found.",
+      "textHi": "एक मार्गदर्शिका कार्तिकै माह के ब्रह्मोत्सव को मुख्य उत्सव बताती है, जबकि दूसरी के अनुसार आवणि और चित्तिरै में बड़े उत्सव होते हैं। इनमें भेद है और सटीक तिथियाँ नहीं मिलीं।",
+      "status": "reported"
+     }
+    ]
+   },
+   "bestTime": {
+    "items": [
+     {
+      "title": "Cooler months",
+      "titleHi": "ठंडे महीने",
+      "text": "One travel guide suggests October to March for pleasant weather and advises avoiding summer heat.",
+      "textHi": "एक यात्रा-मार्गदर्शिका सुखद मौसम के लिए अक्टूबर से मार्च बताती है और गर्मी में जाने से बचने को कहती है।",
+      "status": "reported"
+     }
+    ]
+   },
+   "tips": {
+    "items": [
+     {
+      "title": "Dress and entry",
+      "titleHi": "वस्त्र और प्रवेश",
+      "text": "A travel guide advises modest dress covering shoulders and legs, and says general entry is free.",
+      "textHi": "एक यात्रा-मार्गदर्शिका कंधे और पैर ढके शालीन वस्त्र पहनने की सलाह देती है और सामान्य प्रवेश निःशुल्क बताती है।",
+      "status": "reported"
+     }
+    ]
+   },
+   "stays": {
+    "items": [],
+    "gapNote": "No temple or government guest house near Uthamar Koil was found in the pages opened.",
+    "gapNoteHi": "खोले गए पृष्ठों में उत्तमर कोइल के पास मंदिर या सरकारी अतिथिगृह नहीं मिला।"
+   },
+   "cautions": {
+    "items": [],
+    "gapNote": "No reliable report specific to this temple was found. This is not proof of safety.",
+    "gapNoteHi": "इस मंदिर से जुड़ी कोई विश्वसनीय रिपोर्ट नहीं मिली। यह सुरक्षित होने का प्रमाण नहीं है।"
+   }
+  }
  }
 };

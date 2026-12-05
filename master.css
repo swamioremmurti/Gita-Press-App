@@ -7008,6 +7008,10 @@ p.Normal.center {
 	text-align:center;
 	text-indent:0px;
 }
+/* p.Normal (above) also comes after p.Italik and was overriding its italics: a "Normal Italik" line is italic (2026-12-03) */
+p.Normal.Italik {
+	font-style:italic;
+}
 p.Normal em {
 	color:#8a7f6a;
 	font-size:0.85em;
@@ -7509,4 +7513,12 @@ summary.filler-sum:hover {
 span.ved-anu {
 	font-family:NotoSerifDevanagari, serif;
 	font-weight: inherit;
+}
+
+/* para-style-override-3 is centred and bold in every book, whatever other class the paragraph carries (2026-12-01).
+   The class is named twice so it outranks the other class; keep this at the end of the file. */
+p.para-style-override-3.para-style-override-3 {
+	text-align:center;
+	font-weight:bold;
+	text-indent:0px;
 }

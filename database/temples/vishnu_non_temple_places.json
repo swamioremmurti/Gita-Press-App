@@ -1,0 +1,56 @@
+{
+ "previous": {
+  "note": "Sacred regions, rivers, hills and textual site groups taken out of the temple list on 2026-12-02 because they are not temples. Kept here so nothing is lost.",
+  "places": [
+   {
+    "id": "setubandha",
+    "god": "vishnu",
+    "name": "Setubandha / Rameshwaram region",
+    "state": "Tamil Nadu",
+    "place": "Rameswaram",
+    "district": "Ramanathapuram",
+    "categories": [
+     "puranic_sacred_region"
+    ],
+    "form": "Vishnu / Narayana / Krishna",
+    "formHi": "विष्णु / नारायण / कृष्ण",
+    "latitude": 9.288,
+    "longitude": 79.312,
+    "areaPin": true,
+    "description": "Rama-related sacred geography; not a claim that the Rameswaram Shiva temple is a Vishnu temple.",
+    "note": "Pin is approximate and to be updated by the editor. Source: Bhagavata Purana 7.14.30–33."
+   },
+   {
+    "id": "sarasvati-bank-tirthas-11-named-sites",
+    "god": "vishnu",
+    "name": "Sarasvati-bank Tirthas (11 named sites)",
+    "state": "India",
+    "place": "Sarasvati river traditional course, Haryana / Rajasthan",
+    "categories": [
+     "textual_site_area"
+    ],
+    "form": "Vishnu / Narayana / Krishna",
+    "formHi": "विष्णु / नारायण / कृष्ण",
+    "latitude": 29,
+    "longitude": 76,
+    "areaPin": true,
+    "description": "Eleven tirthas are named along Sarasvati; exact modern sites are not individually resolved from the verse.",
+    "note": "Pin is approximate and to be updated by the editor. Source: Bhagavata Purana 3.1.22–23."
+   }
+  ]
+ },
+ "removed2026_12_02": [
+  "{ id: \"vrindavan-krishna-kshetra\",\n      god: \"vishnu\",\n      name: \"Vrindavan Krishna Kshetra\",\n      state: \"Uttar Pradesh\",\n      place: \"Vrindavan\",\n      district: \"Mathura\",\n      categories: [\"puranic_sacred_region\"],\n      form: \"Vishnu / Narayana / Krishna\",\n      formHi: \"विष्णु / नारायण / कृष्ण\",\n      latitude: 27.581,\n      longitude: 77.7,\n      areaPin: true,\n      description: \"Sacred Braj region associated with Krishna; multiple temples and sacred groves, not one single Puranic temple pin.\",\n      note: \"Pin is approximate and to be updated by the editor. Source: Harivamsha Vishnu Parva; Bhagavata Purana Krishna narratives.\" }",
+  "{ id: \"govardhana-hill\",\n      god: \"vishnu\",\n      name: \"Govardhana Hill\",\n      state: \"Uttar Pradesh\",\n      place: \"Govardhan\",\n      district: \"Mathura\",\n      categories: [\"puranic_sacred_region\"],\n      form: \"Vishnu / Narayana / Krishna\",\n      formHi: \"विष्णु / नारायण / कृष्ण\",\n      latitude: 27.496,\n      longitude: 77.463,\n      areaPin: true,\n      description: \"Sacred hill and pilgrimage circuit; map pin represents the hill area.\",\n      note: \"Pin is approximate and to be updated by the editor. Source: Harivamsha Vishnu Parva chapters on Govardhana worship; Bhagavata Purana 10.25.\" }",
+  "{ id: \"barsana-brahma-hill\",\n      god: \"vishnu\",\n      name: \"Barsana (Brahma Hill / Radha Kshetra)\",\n      state: \"Uttar Pradesh\",\n      place: \"Barsana\",\n      district: \"Mathura\",\n      categories: [\"vaishnava_sacred_region\"],\n      form: \"Vishnu / Narayana / Krishna\",\n      formHi: \"विष्णु / नारायण / कृष्ण\",\n      latitude: 27.648,\n      longitude: 77.376,\n      areaPin: true,\n      description: \"Included as a devotional-region point, not a direct named temple attestation in the three texts.\",\n      note: \"Pin is approximate and to be updated by the editor. Source: Braj tradition; associated Krishna/Radha sacred geography.\" }",
+  "{ id: \"nandgaon-krishna-kshetra\",\n      god: \"vishnu\",\n      name: \"Nandgaon Krishna Kshetra\",\n      state: \"Uttar Pradesh\",\n      place: \"Nandgaon\",\n      district: \"Mathura\",\n      categories: [\"puranic_sacred_region\"],\n      form: \"Vishnu / Narayana / Krishna\",\n      formHi: \"विष्णु / नारायण / कृष्ण\",\n      latitude: 27.711,\n      longitude: 77.382,\n      areaPin: true,\n      description: \"Traditional Nanda settlement in Braj; regional identification.\",\n      note: \"Pin is approximate and to be updated by the editor. Source: Harivamsha Vishnu Parva; Bhagavata Purana Canto 10.\" }",
+  "{ id: \"bhandiravana\",\n      god: \"vishnu\",\n      name: \"Bhandiravana\",\n      state: \"Uttar Pradesh\",\n      place: \"Bhandirvan\",\n      district: \"Mathura\",\n      categories: [\"puranic_sacred_region\"],\n      form: \"Vishnu / Narayana / Krishna\",\n      formHi: \"विष्णु / नारायण / कृष्ण\",\n      latitude: 27.5,\n      longitude: 77.65,\n      areaPin: true,\n      description: \"Sacred grove named in Krishna traditions; exact historical identification varies.\",\n      note: \"Pin is approximate and to be updated by the editor. Source: Harivamsha Vishnu Parva; Bhagavata Purana Braj narratives.\" }",
+  "{ id: \"gomanta-mountain-identification-uncertain\",\n      god: \"vishnu\",\n      name: \"Gomanta Mountain (identification uncertain)\",\n      state: \"India\",\n      place: \"Western India; traditional identification varies\",\n      categories: [\"textual_site_area\"],\n      form: \"Vishnu / Narayana / Krishna\",\n      formHi: \"विष्णु / नारायण / कृष्ण\",\n      latitude: 22.5,\n      longitude: 73,\n      areaPin: true,\n      description: \"Textual mountain/region; coordinates are intentionally broad and must not be used as a temple location.\",\n      note: \"Pin is approximate and to be updated by the editor. Source: Harivamsha / Vishnu Purana Krishna narrative cycle.\" }",
+  "{ id: \"pampa-kshetra\",\n      god: \"vishnu\",\n      name: \"Pampa Kshetra\",\n      state: \"Karnataka\",\n      place: \"Hampi region\",\n      categories: [\"puranic_tirtha\"],\n      form: \"Vishnu / Narayana / Krishna\",\n      formHi: \"विष्णु / नारायण / कृष्ण\",\n      latitude: 15.335,\n      longitude: 76.46,\n      areaPin: true,\n      description: \"A sacred landscape, not a single temple coordinate.\",\n      note: \"Pin is approximate and to be updated by the editor. Source: Bhagavata Purana 7.14.30–33.\" }",
+  "{ id: \"chitrakuta-rama-kshetra\",\n      god: \"vishnu\",\n      name: \"Chitrakuta Rama Kshetra\",\n      state: \"India\",\n      place: \"Chitrakoot, Madhya Pradesh / Uttar Pradesh\",\n      categories: [\"puranic_sacred_region\"],\n      form: \"Vishnu / Narayana / Krishna\",\n      formHi: \"विष्णु / नारायण / कृष्ण\",\n      latitude: 25.2,\n      longitude: 80.9,\n      areaPin: true,\n      description: \"Rama-Sita sacred landscape; included in Vaishnava pilgrimage geography, not as a single Vishnu temple.\",\n      note: \"Pin is approximate and to be updated by the editor. Source: Bhagavata Purana 7.14.30–33.\" }",
+  "{ id: \"mahendra-mountain-sacred-region\",\n      god: \"vishnu\",\n      name: \"Mahendra Mountain sacred region\",\n      state: \"Odisha\",\n      place: \"Mahendragiri region\",\n      categories: [\"puranic_sacred_region\"],\n      form: \"Vishnu / Narayana / Krishna\",\n      formHi: \"विष्णु / नारायण / कृष्ण\",\n      latitude: 18.95,\n      longitude: 84.35,\n      areaPin: true,\n      description: \"Mountain region named in the Bhagavata sacred geography list.\",\n      note: \"Pin is approximate and to be updated by the editor. Source: Bhagavata Purana 7.14.30–33.\" }",
+  "{ id: \"malaya-mountain-sacred-region\",\n      god: \"vishnu\",\n      name: \"Malaya Mountain sacred region\",\n      state: \"India\",\n      place: \"Western Ghats / Malaya traditional region\",\n      categories: [\"textual_site_area\"],\n      form: \"Vishnu / Narayana / Krishna\",\n      formHi: \"विष्णु / नारायण / कृष्ण\",\n      latitude: 10,\n      longitude: 76.5,\n      areaPin: true,\n      description: \"Broad classical geographic term; modern boundaries vary.\",\n      note: \"Pin is approximate and to be updated by the editor. Source: Bhagavata Purana 7.14.30–33.\" }",
+  "{ id: \"pulaha-ashrama\",\n      god: \"vishnu\",\n      name: \"Pulaha Ashrama\",\n      state: \"Uttarakhand\",\n      place: \"Haridwar / Shivalik region; exact identification varies\",\n      categories: [\"textual_site_area\"],\n      form: \"Vishnu / Narayana / Krishna\",\n      formHi: \"विष्णु / नारायण / कृष्ण\",\n      latitude: 29.95,\n      longitude: 78.16,\n      areaPin: true,\n      description: \"Named as a sage hermitage; exact modern location uncertain.\",\n      note: \"Pin is approximate and to be updated by the editor. Source: Bhagavata Purana 7.14.30–33.\" }",
+  "{ id: \"nanda-river-sacred-region\",\n      god: \"vishnu\",\n      name: \"Nanda River sacred region\",\n      state: \"India\",\n      place: \"Himalayan region; exact identification uncertain\",\n      categories: [\"textual_site_area\"],\n      form: \"Vishnu / Narayana / Krishna\",\n      formHi: \"विष्णु / नारायण / कृष्ण\",\n      latitude: 30,\n      longitude: 79,\n      areaPin: true,\n      description: \"The verse names the Nanda river/region; modern identification is uncertain.\",\n      note: \"Pin is approximate and to be updated by the editor. Source: Bhagavata Purana 7.14.30–33.\" }"
+ ]
+}

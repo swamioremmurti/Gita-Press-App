@@ -5751,5 +5751,23 @@ var SWADHYAY_BOOKS_RAW = [
         "translator":  "",
         "publisher":  "कल्याण सेवा ट्रस्ट",
         "sizeKB":  96.8
+    },
+    {
+        "file":  "बृहस्पतिवार व्रतकथा.html",
+        "category":  "Nitya Puja evam Karmakand",
+        "author":  "",
+        "tikakar":  "",
+        "translator":  "",
+        "publisher":  "",
+        "sizeKB":  48.5
+    },
+    {
+        "file":  "प्रदोष (त्रयोदशी) व्रत कथा.html",
+        "category":  "Nitya Puja evam Karmakand",
+        "author":  "पं. ज्वाला प्रसाद चतुर्वेदी",
+        "tikakar":  "",
+        "translator":  "",
+        "publisher":  "",
+        "sizeKB":  67.0
     }
 ];
