@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 440" width="700" height="440">
+  <defs>
+    <style>
+      .label {
+        font-family: 'Noto Sans Devanagari', 'Mangal', 'Nirmala UI', sans-serif;
+        font-size: 22px;
+        font-weight: 500;
+        fill: #111111;
+        text-anchor: middle;
+        dominant-baseline: central;
+      }
+      .num {
+        font-family: 'Noto Sans Devanagari', 'Mangal', 'Nirmala UI', sans-serif;
+        font-size: 21px;
+        font-weight: 500;
+        fill: #111111;
+        text-anchor: middle;
+        dominant-baseline: central;
+      }
+      .border {
+        stroke: #111111;
+        stroke-width: 2.5;
+        fill: none;
+        stroke-linecap: square;
+      }
+    </style>
+  </defs>
+
+  
+  <rect width="700" height="440" fill="#ffffff" />
+
+  
+  <path d="M 265 20 L 265 115 L 80 115 L 80 385 L 605 385 L 605 115 L 455 115 L 455 20" class="border" />
+
+  
+  <text x="175" y="38" class="label">अग्निस्थान</text>
+  <text x="360" y="38" class="label">पूर्व</text>
+  <text x="545" y="38" class="label">अन्नपात्र</text>
+
+  
+  <text x="365" y="72" class="num">७</text>
+  <text x="335" y="108" class="num">२</text>
+  <text x="365" y="108" class="num">३</text>
+  <text x="395" y="108" class="num">१</text>
+
+  
+  <text x="45" y="250" class="label">उत्तर</text>
+  <text x="645" y="250" class="label">दक्षिण</text>
+  <text x="365" y="412" class="label">पश्चिम</text>
+
+  
+  
+  <text x="115" y="145" class="num">२०</text>
+  <text x="115" y="205" class="num">१०</text>
+  <text x="115" y="285" class="num">६</text>
+  <text x="115" y="355" class="num">१९</text>
+
+  
+  <text x="200" y="205" class="num">१७</text>
+  <text x="200" y="285" class="num">१६</text>
+
+  
+  <text x="290" y="205" class="num">१५</text>
+  <text x="290" y="285" class="num">१४</text>
+
+  
+  <text x="395" y="165" class="num">१३</text>
+  <text x="395" y="205" class="num">१२</text>
+  <text x="395" y="285" class="num">११</text>
+  <text x="395" y="322" class="num">९</text>
+  <text x="395" y="355" class="num">५</text>
+
+  
+  <text x="490" y="245" class="num">१८</text>
+  <text x="580" y="245" class="num">८</text>
+  <text x="580" y="285" class="num">४</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 400" width="260" height="400">
+  <defs>
+    <style>
+      .label {
+        font-family: 'Noto Sans Devanagari', 'Mangal', 'Nirmala UI', sans-serif;
+        font-size: 28px;
+        font-weight: 500;
+        fill: #111111;
+        dominant-baseline: central;
+      }
+      .border {
+        stroke: #111111;
+        stroke-width: 3;
+        fill: none;
+      }
+    </style>
+  </defs>
+
+  
+  <rect width="260" height="400" fill="#ffffff" />
+
+  
+  <rect x="20" y="20" width="220" height="360" class="border" />
+
+  
+  <text x="55" y="75" class="label" text-anchor="middle">१</text>
+  <text x="180" y="75" class="label" text-anchor="middle">२</text>
+
+  
+  <text x="55" y="200" class="label" text-anchor="middle">५</text>
+  <text x="180" y="200" class="label" text-anchor="middle">अग्नि</text>
+
+  
+  <text x="55" y="325" class="label" text-anchor="middle">४</text>
+  <text x="180" y="325" class="label" text-anchor="middle">३</text>
+</svg>

@@ -1633,6 +1633,12 @@ span.quote {
 span.Shlok {
 	font-size:1em;
 }
+/* a quoted verse inside a running paragraph (was `quote`, 2026-12-16): verse colour, bold italic, paragraph's size */
+span.Shlok.Italik {
+	color:#c10202;
+	font-weight:bold;
+	overflow-wrap:anywhere;	/* some quoted compounds are longer than a phone line */
+}
 span.strong {
 	font-size:1em;
 	font-style:normal;
@@ -1805,6 +1811,10 @@ img.frame-1 {
 }
 img.frame-2 {
 	width:100%;
+}
+/* a diagram with small lettering: not held to the 300px cap on pictures (2026-12-16) */
+img.frame-2.chart-wide {
+	max-width:600px;
 }
 img.frame-3 {
 	width:64%;
@@ -7525,4 +7535,8 @@ p.para-style-override-3.para-style-override-3 {
 	text-align:center;
 	font-weight:bold;
 	text-indent:0px;
+}
+/* p.Right comes after p.Italik and was overriding its italics: a "Right Italik" line is italic (2026-12-16) */
+p.Right.Italik {
+	font-style:italic;
 }
