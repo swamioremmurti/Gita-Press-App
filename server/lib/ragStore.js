@@ -28,7 +28,20 @@ function load() {
     if (text[i] === 10) { offsets[row++] = start; start = i + 1; }
   }
   offsets[meta.count] = text.length;
-  cache = { meta, vectors, text, offsets };
+  // which book each row belongs to (read from the start of each chunk line), so a search can be limited to chosen books
+  const rowBook = new Int32Array(meta.count).fill(-1);
+  const bookMap = new Map();
+  for (let r = 0; r < meta.count; r++) {
+    const head = text.toString('utf8', offsets[r], Math.min(offsets[r + 1], offsets[r] + 700));
+    const m = /"bookId":(\d+)/.exec(head);
+    if (!m) continue;
+    const id = +m[1]; rowBook[r] = id;
+    if (!bookMap.has(id)) {
+      const t = /"title":"((?:[^"\\]|\\.)*)"/.exec(head);
+      bookMap.set(id, { bookId: id, title: t ? JSON.parse('"' + t[1] + '"') : String(id) });
+    }
+  }
+  cache = { meta, vectors, text, offsets, rowBook, books: [...bookMap.values()] };
   return cache;
 }
 
@@ -59,14 +72,15 @@ async function embedQuery(q) {
     { model: meta.model.replace(/^voyage\//, ''), input: [q], input_type: 'query' });
 }
 
-function topK(queryVec, k) {
-  const { meta, vectors } = load();
+function topK(queryVec, k, allowed) {
+  const { meta, vectors, rowBook } = load();
   const d = meta.dims;
   let n = 0; for (let i = 0; i < d; i++) n += queryVec[i] * queryVec[i];
   n = Math.sqrt(n) || 1;
   const qv = new Float32Array(d); for (let i = 0; i < d; i++) qv[i] = queryVec[i] / n;
   let top = [];
   for (let r = 0; r < meta.count; r++) {
+    if (allowed && !allowed.has(rowBook[r])) continue;
     let dot = 0; const base = r * d;
     for (let i = 0; i < d; i++) dot += vectors[base + i] * qv[i];
     dot /= 127;
@@ -78,12 +92,13 @@ function topK(queryVec, k) {
 }
 
 // onUsage({ model, tokens }) reports what the question's embedding cost.
-async function search(query, k, onUsage) {
+async function search(query, k, onUsage, allowed) {
   const e = await embedQuery(query);
   if (onUsage) onUsage({ model: load().meta.model, tokens: e.tokens });
-  return topK(e.vector, k);
+  return topK(e.vector, k, allowed);
 }
 
 function info() { return available() ? load().meta : null; }
+function books() { return available() ? load().books : []; }
 
-module.exports = { available, search, info };
+module.exports = { available, search, info, books };

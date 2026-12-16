@@ -118,6 +118,10 @@ p.Tab {
 	text-decoration:none;
 	text-indent:0px;
 }
+/* the word-meaning list of साधक संजीवनी: 10px of room below (2026-12-06) */
+p.Tab.word-meaning {
+	margin-bottom:10px;
+}
 p.Sub-heading {
 	-epub-ruby-position:over;
 	color:blue;

@@ -3,7 +3,7 @@
 // (free-tier testing). Set ANTHROPIC_API_KEY (or ANTHROPIC_MODEL) later to switch back to Claude.
 const MODEL = process.env.ANTHROPIC_MODEL ||
   (!process.env.ANTHROPIC_API_KEY && process.env.AI_GATEWAY_API_KEY ? 'google/gemini-2.5-flash' : 'claude-sonnet-5');
-const MAX_TOKENS = parseInt(process.env.ANTHROPIC_MAX_TOKENS || '4000', 10);   // Hindi is token-heavy
+const MAX_TOKENS = parseInt(process.env.ANTHROPIC_MAX_TOKENS || '8000', 10);   // Hindi is token-heavy
 
 // Non-Anthropic models (e.g. ANTHROPIC_MODEL=google/gemini-2.5-flash) go through the gateway's
 // OpenAI-compatible endpoint; handy for free-tier testing.

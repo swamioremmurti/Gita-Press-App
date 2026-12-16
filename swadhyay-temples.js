@@ -421,7 +421,37 @@
     navigator.clipboard.writeText(text).then(function () { say("कॉपी हो गया", "Copied"); }, function () { say("कॉपी नहीं हुआ", "Could not copy"); });
   }
   var onScroll = null;
+  /* ---------------- a temple's own scripture text (record field `mahatmya`, a JSON file under assets/temples/) ----------------
+     All of it sits, folded, at the foot of the sthala purana card: verses with meanings and the visiting notes. */
+  function mahatmyaSlot(t) {
+    return /^assets\/temples\/[a-z0-9-]+\/[a-z0-9-]+\.json$/.test(t.mahatmya || "") ? '<div class="tm-mahatmya" data-mahatmya></div>' : "";
+  }
+  function mountMahatmya(ctx, t) {
+    var slot = document.querySelector("[data-mahatmya]");
+    if (!slot) return;
+    var mine = alive;
+    function p(text, cls) { return text ? '<p' + (cls ? ' class="' + cls + '"' : "") + ' lang="hi">' + ctx.esc(text) + '</p>' : ""; }
+    function part(hi, en, body) { return '<section><h3>' + ctx.esc(ctx.tx(hi, en)) + '</h3>' + body + '</section>'; }
+    function fold(title, body, cls) { return '<details class="tg-more' + (cls ? " " + cls : "") + '"><summary lang="hi">' + ctx.esc(title) + '</summary>' + body + '</details>'; }
+    fetch("/" + t.mahatmya).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (m) {
+      if (mine !== alive) return;
+      var verses = '<section>' + (
+        m.groups.map(function (g) {
+          return fold(g.title, g.verses.map(function (v) {
+            return '<div class="tm-verse"><p class="tm-shlok" lang="sa">' + v.lines.map(ctx.esc).join("<br>") + '</p>' + p(v.meaning) + '</div>';
+          }).join(""), "tm-verses");
+        }).join("") + p(m.colophon, "tm-shlok tm-colophon")) + '</section>';
+      var travel = part("योगनरसिंह मंदिर की यात्रा-विधि", "How to visit the Yoga Narasimha temple",
+        p(m.travelIntro) + '<ul>' + m.travel.map(function (s) { return '<li>' + p(s) + '</li>'; }).join("") + '</ul>');
+      slot.innerHTML = '<details class="tm-whole"><summary><b lang="hi">' + ctx.esc(m.title) + '</b>' + m.subtitle.map(function (s) { return '<small lang="hi">' + ctx.esc(s) + '</small>'; }).join("") +
+        '</summary><div class="tg-card tm-text">' + verses + travel + '</div></details>';
+    }).catch(function () {
+      slot.innerHTML = '<p class="tp-none">' + ctx.esc(ctx.tx("माहात्म्य का पाठ नहीं खुल सका।", "The scripture text could not be loaded.")) + '</p>';
+    });
+  }
+
   function mountActions(ctx, t) {
+    mountMahatmya(ctx, t);
     var save = document.getElementById("tpSave"), share = document.getElementById("tpShare"), copy = document.getElementById("tpCopy"), up = document.getElementById("tpUp");
     if (save) save.addEventListener("click", function () {
       var on = toggleSaved(t.id);
@@ -515,7 +545,7 @@
       }).join("") + '</ul>';
     }
     var tale = purana ? '<section class="tp-card tp-purana">' + head(ctx, "book", "स्थलपुराण", "Sthala Purana") + paras(purana) +
-      (remark ? '<p class="tp-purana-note">' + ctx.esc(remark) + '</p>' : "") + '</section>' : "";
+      (remark ? '<p class="tp-purana-note">' + ctx.esc(remark) + '</p>' : "") + mahatmyaSlot(t) + '</section>' : "";
     var lists = (significance ? '<section class="tp-card tp-significance">' + head(ctx, "star", "धार्मिक महत्त्व", "Religious significance") + points(significance) + '</section>' : "") +
       (region ? '<section class="tp-card tp-region">' + head(ctx, "pin", "क्षेत्र का विशेष महत्त्व", "Significance of the kshetra") + named(region) + '</section>' : "");
     var story = tale + (lists ? '<div class="tp-lists">' + lists + '</div>' : "");

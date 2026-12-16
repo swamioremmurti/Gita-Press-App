@@ -98,6 +98,7 @@ const server = http.createServer(async (req, res) => {
   }
   const pathname = requestPathname(req);
   if (req.method === 'POST' && pathname === '/api/chat') { chat.handleChat(req, res); return; }
+  if (req.method === 'GET' && pathname === '/api/chat/books') { chat.handleBooks(req, res); return; }
   if (req.method === 'GET' && pathname === '/api/health') { chat.handleHealth(req, res); return; }
   if (req.method === 'GET' && pathname === '/api/quote-of-the-day') { quotes.handle(req, res); return; }
   if (pathname.startsWith('/api/')) {

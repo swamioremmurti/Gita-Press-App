@@ -5,7 +5,7 @@ const db = require('./db');
 
 const TTL_MS = (parseFloat(process.env.CHAT_CACHE_DAYS) || 30) * 86400000;
 // Bump when the prompt or the way answers are built changes, so old cached answers stop being served.
-const PROMPT_VERSION = '1';
+const PROMPT_VERSION = '3';
 
 /** Same question written with different spacing, case or punctuation gets the same key. */
 function normalize(q) {

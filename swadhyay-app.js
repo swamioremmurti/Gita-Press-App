@@ -2512,7 +2512,49 @@
   var PAGE_SIZE = 40;
   var libraryState = { page: 1 };
   var panchangState = { dayOffset: 0 };
-  var chatState = { history: [], busy: false, turns: [], pendingInput: "" };
+  var chatState = { history: [], busy: false, turns: [], pendingInput: "", books: null, off: null, pickerOpen: false };
+
+  /* Book picker: every book is selected by default; the unselected ids are remembered in this browser. */
+  function chatOffSet() {
+    if (!chatState.off) {
+      var o = [];
+      try { o = JSON.parse(localStorage.getItem("chatBooksOff") || "[]"); } catch (e) {}
+      chatState.off = {};
+      (Array.isArray(o) ? o : []).forEach(function (id) { chatState.off[id] = 1; });
+    }
+    return chatState.off;
+  }
+  function chatSelectedIds() {
+    var off = chatOffSet();
+    return (chatState.books || []).filter(function (b) { return !off[b.bookId]; }).map(function (b) { return b.bookId; });
+  }
+  function chatSaveOff() { try { localStorage.setItem("chatBooksOff", JSON.stringify(Object.keys(chatOffSet()).map(Number))); } catch (e) {} }
+  function chatLoadBooks() {
+    if (chatState.books || chatState.booksLoading) return;
+    chatState.booksLoading = true;
+    fetch("/api/chat/books").then(function (r) { return r.json(); }).then(function (j) {
+      chatState.books = (j && j.books) || [];
+      chatState.booksLoading = false;
+      if (!chatState.busy) rerenderChat();
+    }).catch(function () { chatState.booksLoading = false; });
+  }
+  var CHAT_ICON_GEAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 13.5c.1-.5.1-1 .1-1.5s0-1-.1-1.5l2-1.6-2-3.4-2.4 1a7.600 7.600 0 0 0-2.600-1.500L14 3.500h-4l-.4 2.500a7.600 7.600 0 0 0-2.600 1.500l-2.400-1-2 3.400 2 1.600c-.1.500-.1 1-.1 1.500s0 1 .1 1.500l-2 1.600 2 3.400 2.400-1a7.600 7.600 0 0 0 2.600 1.500l.4 2.500h4l.4-2.500a7.600 7.600 0 0 0 2.600-1.500l2.400 1 2-3.400z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  function chatPickerHtml() {
+    var books = chatState.books;
+    if (!books || books.length < 2) return "";
+    var off = chatOffSet(), n = chatSelectedIds().length;
+    var fab = '<button type="button" class="chat-settings-fab" id="chatBooksToggle" aria-expanded="' + (chatState.pickerOpen ? "true" : "false") +
+      '" title="' + esc("सेटिंग्स — पुस्तकें चुनें") + '">' + CHAT_ICON_GEAR + (n < books.length ? "<b>" + n + "</b>" : "") + "</button>";
+    if (!chatState.pickerOpen) return '<div class="chat-settings">' + fab + "</div>";
+    var items = books.map(function (b) {
+      return '<label class="chat-book-opt"><input type="checkbox" data-book="' + b.bookId + '"' + (off[b.bookId] ? "" : " checked") + "><span>" + esc(b.title) + "</span></label>";
+    }).join("");
+    return '<div class="chat-settings">' + fab + '<div class="chat-books-panel"><div class="chat-settings-title">' + bilingual("सेटिंग्स") + " · " + bilingual("पुस्तकें चुनें") +
+      " (" + n + "/" + books.length + ')</div><div class="chat-books-actions">' +
+      '<button type="button" id="chatBooksAll">' + bilingual("सभी चुनें") + '</button><button type="button" id="chatBooksNone">' + bilingual("सभी हटाएँ") + "</button></div>" +
+      '<div class="chat-books-list">' + items + "</div>" +
+      (n === 0 ? '<p class="chat-books-warn">' + bilingual("कम से कम एक पुस्तक चुनें।") + "</p>" : "") + "</div></div>";
+  }
 
   function viewLibrary(params) {
     if (params.get("layout") === "new") return viewLibraryNew(params);          // preview of the new layout
@@ -5091,7 +5133,10 @@
       if (!line.trim()) { closeList(); return; }
       var m = /^\s*([0-9०-९]+)\s*[.)]\s+(.*)$/.exec(line), b = /^\s*[-•]\s+(.*)$/.exec(line);
       if (m || b) {
-        (list = list || []).push('<li><span class="chat-num">' + (m ? m[1] : "•") + "</span><span>" + cites(esc(m ? m[2] : b[1])) + "</span></li>");
+        // a "-" line under a numbered point (or indented in the answer) is a second-level point
+        var sub = !!b && !m && (/^\s{2,}\S/.test(line) || (list && list.hasNumbered));
+        if (m) (list = list || []).hasNumbered = true;
+        (list = list || []).push('<li' + (sub ? ' class="chat-li-sub"' : "") + '><span class="chat-num">' + (m ? m[1] : "•") + "</span><span>" + cites(esc(m ? m[2] : b[1])) + "</span></li>");
       } else {
         closeList();
         var lead = !out.length && /[:：—-]\s*$/.test(line.trim());
@@ -5112,6 +5157,13 @@
     var cost = u.usd != null ? ' · <b class="chat-cost">' + bilingual("अनुमानित लागत") + " ≈ " + rupees(u.inr) + "</b>" : "";
     return '<div class="chat-tokens" title="' + esc(u.model || "") + '"><b>' + bilingual("टोकन खर्च") + ":</b> " + n(u.total) + " " + bilingual("कुल") +
       " <span>· " + bilingual("इनपुट") + " " + n(u.input) + " · " + bilingual("आउटपुट") + " " + n(u.output) + (u.embed ? " · " + bilingual("खोज") + " " + n(u.embed) : "") + "</span>" + cost + "</div>";
+  }
+  /* Left of the gear in the bar: which books the answers come from. */
+  function chatScopeHtml() {
+    var b = chatState.books;
+    if (!b || b.length < 2) return "<div></div>";
+    var n = chatSelectedIds().length;
+    return '<div class="chat-scope">' + CHAT_ICON_BOOK + "<span>" + (n === b.length ? bilingual("सभी पुस्तकें") : n + "/" + b.length + " " + bilingual("पुस्तकें चुनी गई")) + "</span></div>";
   }
 
   function chatBubbleInner(t) {
@@ -5143,10 +5195,10 @@
     return '<main class="content-pad chat-page"><div class="chat-head"><div class="chat-title">' + CHAT_FLOURISH + "<h1>" + bilingual("प्रश्नोत्तर") + "</h1>" + CHAT_FLOURISH + "</div>" +
       '<p class="chat-sub"><i></i>' + bilingual("शास्त्रों और ग्रंथों से उत्तर खोजें") + "<i></i></p></div>" +
       '<div class="chat-shell"><div class="chat-messages" id="chatMessages">' + (turnsHtml || intro) + "</div>" +
-      '<form class="chat-input-row" id="chatForm"><label class="chat-input-wrap"><span class="chat-pen">' + CHAT_ICON_PEN + "</span>" +
+      '<div class="chat-composer"><div class="chat-composer-top">' + chatScopeHtml() + chatPickerHtml() + "</div>" + '<form class="chat-input-row" id="chatForm"><label class="chat-input-wrap"><span class="chat-pen">' + CHAT_ICON_PEN + "</span>" +
       '<input type="text" id="chatInput" placeholder="' + bilingual("अपना प्रश्न लिखें...") + '" autocomplete="off"></label>' +
       '<button type="submit" class="chat-send" id="chatSendBtn">' + CHAT_ICON_SEND + "<span>" + bilingual("भेजें") + "</span></button>" +
-      "</form></div></main>";
+      "</form></div></div></main>";
   }
 
   function scrollChatToBottom() {
@@ -5157,6 +5209,24 @@
   function wireChatView() {
     scrollChatToBottom();
     focusChatInput();
+    chatLoadBooks();
+    var tg = document.getElementById("chatBooksToggle");
+    if (tg) tg.addEventListener("click", function () { chatState.pickerOpen = !chatState.pickerOpen; rerenderChat(); });
+    var setAll = function (on) {
+      var off = chatOffSet();
+      (chatState.books || []).forEach(function (b) { if (on) delete off[b.bookId]; else off[b.bookId] = 1; });
+      chatSaveOff(); rerenderChat();
+    };
+    var aBtn = document.getElementById("chatBooksAll"), nBtn = document.getElementById("chatBooksNone");
+    if (aBtn) aBtn.addEventListener("click", function () { setAll(true); });
+    if (nBtn) nBtn.addEventListener("click", function () { setAll(false); });
+    Array.prototype.forEach.call(document.querySelectorAll(".chat-book-opt input"), function (cb) {
+      cb.addEventListener("change", function () {
+        var id = +cb.getAttribute("data-book"), off = chatOffSet();
+        if (cb.checked) delete off[id]; else off[id] = 1;
+        chatSaveOff(); rerenderChat();
+      });
+    });
     var form = document.getElementById("chatForm");
     if (!form || form.dataset.wired) return;
     form.dataset.wired = "1";
@@ -5166,6 +5236,7 @@
       var input = document.getElementById("chatInput");
       var q = (input.value || "").trim();
       if (!q) return;
+      if (chatState.books && chatSelectedIds().length === 0) { chatState.pickerOpen = true; rerenderChat(); return; }
       input.value = "";
       sendChatMessage(q);
     });
@@ -5174,7 +5245,10 @@
   function rerenderChat() {
     var root = document.getElementById("viewRoot");
     if (!root || location.pathname.replace(/^\/+/, "").split("/")[0] !== "chat") return;
+    var cur = document.getElementById("chatInput"), typed = cur ? cur.value : "";
     root.innerHTML = viewChat();
+    var inp = document.getElementById("chatInput");
+    if (inp && typed) inp.value = typed;
     scrollChatToBottom();
     wireChatView();
   }
@@ -5193,7 +5267,11 @@
       var res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: q, history: chatState.history })
+        body: JSON.stringify((function () {
+          var sel = chatSelectedIds(), body = { message: q, history: chatState.history };
+          if (chatState.books && sel.length < chatState.books.length) body.books = sel;     // all selected = no filter
+          return body;
+        })())
       });
       if (!res.ok || !res.body) throw new Error("सर्वर त्रुटि (" + res.status + ")");
 

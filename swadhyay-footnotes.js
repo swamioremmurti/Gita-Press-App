@@ -36,7 +36,7 @@
   function markerOf(p) {
     var t = (p.textContent || "").replace(/ /g, " ");
     var m = MARK_RE.exec(t);
-    if (!m) return null;
+    if (!m) return plainNumberMarker(p, t);
     if (m[1].charAt(0) === "*") return { key: m[1], stars: m[1].length, passes: ["star"] };
     /* a note numbered "१-" is cited by a raised digit (a <sup>, or a span holding only the digit), else by a digit stuck to a
        word; a digit after a danda is a verse number in these books, so it is never taken */
@@ -44,6 +44,16 @@
     var d = m[2] || m[3] || m[4], bracketed = !!(m[2] || m[3]);
     // a note numbered "१." is cited by a raised digit; one numbered "(१)" / "[१]" by that mark in the text -- each falls back to the other
     return { key: "n" + num(d), n: num(d), passes: bracketed ? ["bracket", "digit"] : ["digit", "bracket"] };
+  }
+
+  /* a note numbered with no dot or bracket, "1 यहाँ...", its number alone in a leading <span class="strong"> and a space after it
+     (तर्पण विधि). Cited like a "१-" note; the mark may also follow an abbreviation sign ("वैष्णव्यौ०2"). */
+  function plainNumberMarker(p, text) {
+    var first = p.firstElementChild;
+    if (!first || first.tagName !== "SPAN" || !first.classList.contains("strong")) return null;
+    var digits = first.textContent.trim(), t = text.replace(/^\s+/, "");
+    if (!/^[०-९0-9]{1,2}$/.test(digits) || t.indexOf(digits) !== 0 || !/^\s/.test(t.slice(digits.length))) return null;
+    return { key: "n" + num(digits), n: num(digits), hyphen: true, afterAbbrev: true, passes: ["raised", "stuck"] };
   }
 
   function textNodes(root) {
@@ -101,7 +111,7 @@
         var before = sp.previousSibling;
         var tail = before ? (before.nodeType === 3 ? before.nodeValue : before.nodeType === 1 ? before.textContent : "") : "";
         if (pass === "raised") tail = tail.replace(/\s+$/, "");        // "सुनायीं <span>१</span>": a space before the number
-        if (!/[ऀ-ॣ॰-ॿ।॥’”;,:?!)\]]$/.test(tail)) continue;          // (a closing quote or a mark of punctuation may stand between the word and the number: "है;१")
+        if (!/[ऀ-ॣ॰-ॿ।॥’”;,:?!)\]]$/.test(tail) && !(mk.afterAbbrev && /[ऀ-ॣ]०$/.test(tail))) continue;          // (a closing quote or a mark of punctuation may stand between the word and the number: "है;१")
         if (doc.defaultView.getComputedStyle(sp).verticalAlign !== "super") sp.classList.add("fn-sup");
         return sp;
       }

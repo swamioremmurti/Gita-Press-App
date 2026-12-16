@@ -24,6 +24,7 @@ module.exports = async (req, res) => {
   const pathname = new URL(req.url.replace(/^\/+/, '/'), 'http://localhost').pathname;
 
   if (req.method === 'POST' && pathname === '/api/chat') { await chat.handleChat(req, res); return; }
+  if (req.method === 'GET' && pathname === '/api/chat/books') { chat.handleBooks(req, res); return; }
   if (req.method === 'GET' && pathname === '/api/health') { chat.handleHealth(req, res); return; }
   if (req.method === 'GET' && pathname === '/api/quote-of-the-day') { quotes.handle(req, res); return; }
 
