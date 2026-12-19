@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Yadavachala Mahatmya — mapped modern place references</name><description>Modern map reference points, not proof of historical or Puranic event locations. City/region pins are approximate reference points.</description><Placemark><name>मेलुकोटे — योगनरसिंह मंदिर</name><description>उच्च: आधुनिक मंदिर
+Text verses: २२, ३११–३२९
+Source: https://mapcarta.com/W545005253
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=12.666390%2C76.652040</description><Point><coordinates>76.652040,12.666390,0</coordinates></Point></Placemark><Placemark><name>मेलुकोटे — कल्याणी जलाशय</name><description>उच्च: आधुनिक जलाशय
+Text verses: २२०–२२३, २९०–३०६
+Source: https://voicereport.in/or/entity/melukote-kalyani
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=12.659800%2C76.648000</description><Point><coordinates>76.648000,12.659800,0</coordinates></Point></Placemark><Placemark><name>मेलुकोटे — धनुष्कोटि</name><description>मध्यम: स्थानीय स्थल-पिन
+Text verses: २३०–२३२
+Source: https://loqah.com/stamps/karnataka/dhanushkoti-melukote/
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=12.643600%2C76.647500</description><Point><coordinates>76.647500,12.643600,0</coordinates></Point></Placemark><Placemark><name>पुष्कर सरोवर</name><description>उच्च: आधुनिक सरोवर
+Text verses: १९, ६९, ८०
+Source: https://www.tourism.rajasthan.gov.in/content/rajasthan-tourism/en/tourist-destinations/pushkar-lake.html
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=26.487220%2C74.554170</description><Point><coordinates>74.554170,26.487220,0</coordinates></Point></Placemark><Placemark><name>श्रीरंगम् — रंगनाथस्वामी मंदिर</name><description>उच्च: UNESCO निर्देशांक
+Text verses: २०, ११२, २३८–२४०
+Source: https://whc.unesco.org/en/tentativelists/5894
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=10.862500%2C78.689720</description><Point><coordinates>78.689720,10.862500,0</coordinates></Point></Placemark><Placemark><name>नैमिषारण्य — नगर संदर्भ-बिंदु</name><description>मध्यम: सरकारी क्षेत्रीय निर्देशांक; कोई एक मंदिर नहीं
+Text verses: २०, ६५
+Source: https://sd2.tourism.gov.in/DocumentRepoFiles/MasterPlan/MP7932f86a-0e0f-4130-ba2d-51986a67c21a.pdf
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=27.350000%2C80.500000</description><Point><coordinates>80.500000,27.350000,0</coordinates></Point></Placemark><Placemark><name>कुरुक्षेत्र — ब्रह्मसरोवर</name><description>मध्यम: कुरुक्षेत्र का प्रतिनिधि स्थल
+Text verses: २१, ४१, ५२
+Source: https://kurukshetra.gov.in/brahmasarovar/
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=29.962000%2C76.827200</description><Point><coordinates>76.827200,29.962000,0</coordinates></Point></Placemark><Placemark><name>वेङ्कटाद्रि — तिरुमला श्रीवेंकटेश्वर मंदिर</name><description>उच्च: आधुनिक मंदिर
+Text verses: २२, ११२
+Source: https://www.tirumala.org/
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=13.683250%2C79.347194</description><Point><coordinates>79.347194,13.683250,0</coordinates></Point></Placemark><Placemark><name>वृन्दावन — नगर संदर्भ-बिंदु</name><description>मध्यम: नगर बिंदु, किसी विशिष्ट मंदिर का नहीं
+Text verses: २३
+Source: https://bvml.org/places/pilgrimage-atlas/
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=27.572800%2C77.693300</description><Point><coordinates>77.693300,27.572800,0</coordinates></Point></Placemark><Placemark><name>विष्णुपद मंदिर, गया</name><description>उच्च: OpenStreetMap मंदिर फीचर
+Text verses: २४
+Source: https://mapcarta.com/W313423568
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=24.777330%2C85.009350</description><Point><coordinates>85.009350,24.777330,0</coordinates></Point></Placemark><Placemark><name>मन्दर पर्वत, बिहार</name><description>मध्यम: पर्वत-शिखर; पुराण का प्रत्येक मन्दर इसी से सिद्ध नहीं
+Text verses: २४, ५९–६१
+Source: https://tourism.bihar.gov.in/en/destinations/banka/mandar-hill
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=24.841165%2C87.035391</description><Point><coordinates>87.035391,24.841165,0</coordinates></Point></Placemark><Placemark><name>सिंहाद्रि — सिंहाचलम् मंदिर, विशाखापत्तनम्</name><description>संभावित पहचान: पाठ का सिंहाद्रि इसी स्थल से मेल खा सकता है
+Text verses: २६, ३८
+Source: https://teluguhistory.org/en/places/simhachalam/
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=17.766400%2C83.250500</description><Point><coordinates>83.250500,17.766400,0</coordinates></Point></Placemark><Placemark><name>रैवतक — गिरनार पर्वत</name><description>उच्च: गुजरात जिला प्रशासन रैवतक = गिरनार बताता है
+Text verses: ३०
+Source: https://junagadh.nic.in/tourist-place/girnar/
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=21.527540%2C70.533260</description><Point><coordinates>70.533260,21.527540,0</coordinates></Point></Placemark><Placemark><name>उज्जयिनी — नगर संदर्भ-बिंदु</name><description>मध्यम: नगर बिंदु; पाठ का विशिष्ट मंदिर अनिर्दिष्ट
+Text verses: ३८, ७९
+Source: https://mapcarta.com/Ujjain
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=23.188500%2C75.771700</description><Point><coordinates>75.771700,23.188500,0</coordinates></Point></Placemark><Placemark><name>चित्रकूट धाम — नगर संदर्भ-बिंदु</name><description>मध्यम: नगर बिंदु; पाठ का पर्वत/आश्रम-स्थल निश्चित नहीं
+Text verses: ४३
+Source: https://www.geonames.org/1267629/chitrakoot-dham.html
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=25.214730%2C80.916450</description><Point><coordinates>80.916450,25.214730,0</coordinates></Point></Placemark><Placemark><name>द्वारका — द्वारकाधीश मंदिर</name><description>उच्च: आधुनिक मंदिर
+Text verses: ४५
+Source: https://en.wikipedia.org/wiki/Dwarkadhish_Temple
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=22.237886%2C68.967561</description><Point><coordinates>68.967561,22.237886,0</coordinates></Point></Placemark><Placemark><name>गोवर्धन पर्वत</name><description>मध्यम: स्थल लंबा है; यह एक मार्ग-बिंदु है
+Text verses: ४९
+Source: https://bvml.org/places/pilgrimage-atlas/
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=27.473000%2C77.444000</description><Point><coordinates>77.444000,27.473000,0</coordinates></Point></Placemark><Placemark><name>पिण्डारक — पिण्डारा मंदिर-समूह, गुजरात</name><description>संभावित आधुनिक पहचान: पिण्डारक/पिण्डारा नाम-साम्य
+Text verses: ५२, ८२
+Source: https://mapcarta.com/W558572518
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=22.264500%2C69.252740</description><Point><coordinates>69.252740,22.264500,0</coordinates></Point></Placemark><Placemark><name>प्रयाग — त्रिवेणी संगम</name><description>मध्यम: नदी-प्रवाह से वास्तविक संगम/घाट बदल सकता है
+Text verses: ५६–५८
+Source: https://sd2.tourism.gov.in/DocumentRepoFiles/MasterPlan/MPf78e6c61-eb8f-4e32-8683-aa5a89dbcc93.pdf
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=25.434314%2C81.879455</description><Point><coordinates>81.879455,25.434314,0</coordinates></Point></Placemark><Placemark><name>गंगाद्वार — हर की पौड़ी, हरिद्वार</name><description>मध्यम: गंगाद्वार = हरिद्वार परंपरा; यह प्रतिनिधि घाट है
+Text verses: ८१
+Source: https://haridwar.nic.in/tourist-place/har-ki-pauri/
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=29.956859%2C78.171570</description><Point><coordinates>78.171570,29.956859,0</coordinates></Point></Placemark><Placemark><name>प्राग्ज्योतिषपुर — गुवाहाटी नगर संदर्भ-बिंदु</name><description>संभावित ऐतिहासिक पहचान: पुराना नगर-क्षेत्र आधुनिक गुवाहाटी में
+Text verses: ८२
+Source: https://kamrup.assam.gov.in/sites/default/files/public_utility/Census-2011-District_Census_Handbook_Part-XII-B.pdf
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=26.180600%2C91.753900</description><Point><coordinates>91.753900,26.180600,0</coordinates></Point></Placemark><Placemark><name>हस्तिशैल — वरदराज पेरुमल मंदिर, काञ्चीपुरम्</name><description>संभावित पहचान: हस्तिगिरि/हस्तिशैल परंपरा
+Text verses: ११२
+Source: https://whc.unesco.org/fr/listesindicatives/6528
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=12.819167%2C79.725278</description><Point><coordinates>79.725278,12.819167,0</coordinates></Point></Placemark><Placemark><name>मथुरा / मधुरा — नगर संदर्भ-बिंदु</name><description>मध्यम: नगर बिंदु; पाठ का विशिष्ट मंदिर अनिर्दिष्ट
+Text verses: २४४–२४६, २७९–२८१
+Source: https://en.wikipedia.org/wiki/Mathura
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=27.492500%2C77.673610</description><Point><coordinates>77.673610,27.492500,0</coordinates></Point></Placemark><Placemark><name>अयोध्या / साकेत — नगर संदर्भ-बिंदु</name><description>मध्यम: नगर बिंदु; पाठ का विशिष्ट गृह-मंदिर अनिर्दिष्ट
+Text verses: २३६–२४१
+Source: https://www.geonames.org/1278094/ayodhya.html
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=26.799090%2C82.204700</description><Point><coordinates>82.204700,26.799090,0</coordinates></Point></Placemark></Document></kml>

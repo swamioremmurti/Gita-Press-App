@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Book viewer test lab — page flip</title>
+<style>
+@font-face { font-family: 'NotoSerifDevanagari'; src: url('../fonts/NotoSerifDevanagari-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; size-adjust: 110%; ascent-override: 90%; descent-override: 32%; line-gap-override: 0%; }
+@font-face { font-family: 'NotoSerifDevanagari'; src: url('../fonts/NotoSerifDevanagari-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; size-adjust: 110%; ascent-override: 90%; descent-override: 32%; line-gap-override: 0%; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; background: radial-gradient(ellipse at 50% 40%, #4a3322, #1f140c 75%); color: #e9dcc6; font: 14px/1.4 system-ui, sans-serif; overflow: hidden; }
+header { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 16px; background: rgba(0,0,0,.35); }
+header h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: .02em; }
+header .sp { flex: 1; }
+button, select { font: inherit; color: #2b1d0f; background: #e9d3a4; border: 0; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+button:disabled { opacity: .4; cursor: default; }
+label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; opacity: .9; }
+input[type=range] { width: 90px; accent-color: #e9b45a; }
+#pos { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font-size: 12px; opacity: .75; pointer-events: none; font-variant-numeric: tabular-nums; }
+#stage { flex: 1; min-height: 0; }
+
+/* ---- sample page styling (what a real book page would look like) ---- */
+.cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #f3d9a0;
+  background: radial-gradient(ellipse at 40% 30%, #8a2a1c, #4d1109 80%); }
+.cover::before { content: ''; position: absolute; inset: 5%; border: 2px solid #d9a94e; outline: 1px solid #d9a94e; outline-offset: 5px; }
+.cover .om { font-size: calc(var(--u) * 14); line-height: 1; margin-bottom: calc(var(--u) * 4); }
+.cover h2 { margin: 0; font-size: calc(var(--u) * 8.5); font-weight: 700; }
+.cover p { margin: calc(var(--u) * 3) 0 0; font-size: calc(var(--u) * 4); opacity: .85; }
+.back-cover { background: radial-gradient(ellipse at 60% 30%, #8a2a1c, #4d1109 80%); }
+.back-cover::before { content: ''; position: absolute; inset: 5%; border: 2px solid #d9a94e; }
+.plain { padding: 14% 12%; }
+.endpaper { background: #e9d9b4; }
+.title { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10%; }
+.title h2 { font-size: calc(var(--u) * 8); margin: 0 0 calc(var(--u) * 3); color: #7a1f12; }
+.title p { margin: 0; font-size: calc(var(--u) * 4.2); }
+.title hr { width: 30%; border: 0; border-top: 1px solid #b98a3c; margin: calc(var(--u) * 4) 0; }
+.leafpg { padding: 12% 11% 10%; display: flex; flex-direction: column; height: 100%; }
+.leafpg h3 { margin: 0 0 calc(var(--u) * 4); font-size: calc(var(--u) * 3.6); letter-spacing: .04em; color: #8a5a1c; text-align: center; font-weight: 400; }
+.v { text-align: center; margin: 0 0 calc(var(--u) * 6); font-size: calc(var(--u) * 5); line-height: 1.7; }
+.v .nm { color: #8a2a1c; }
+.pn { margin-top: auto; text-align: center; font-size: calc(var(--u) * 3.4); color: #8a6a3c; }
+.note { text-align: center; font-family: system-ui, sans-serif; font-size: calc(var(--u) * 3.6); color: #6a5a44; padding: 30% 12% 0; line-height: 1.6; }
+</style>
+<link rel="stylesheet" href="pageflip.css">
+</head>
+<body>
+<header>
+  <h1>Book viewer test lab — page flip</h1>
+  <button id="prev">&larr; Prev</button>
+  <button id="next">Next &rarr;</button>
+  <span class="sp"></span>
+  <label>Layout <select id="mode"><option value="auto">Auto</option><option value="double">Two-page</option><option value="single">One-page</option></select></label>
+  <label>Curl <input id="curl" type="range" min="0" max="110" value="46"></label>
+  <label>Speed <input id="spd" type="range" min="400" max="2200" step="50" value="900"></label>
+  <label>Shadow <input id="shd" type="range" min="0" max="150" value="100"></label>
+</header>
+<div id="stage"><span id="pos"></span></div>
+
+<script src="pageflip.js"></script>
+<script>
+const DEV = '०१२३४५६७८९';
+const dev = n => String(n).replace(/\d/g, d => DEV[d]);
+
+// Gita 1.1–1.10 — sample text only, for the test lab
+const verses = [
+  ['धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः।', 'मामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय॥'],
+  ['दृष्ट्वा तु पाण्डवानीकं व्यूढं दुर्योधनस्तदा।', 'आचार्यमुपसङ्गम्य राजा वचनमब्रवीत्॥'],
+  ['पश्यैतां पाण्डुपुत्राणामाचार्य महतीं चमूम्।', 'व्यूढां द्रुपदपुत्रेण तव शिष्येण धीमता॥'],
+  ['अत्र शूरा महेष्वासा भीमार्जुनसमा युधि।', 'युयुधानो विराटश्च द्रुपदश्च महारथः॥'],
+  ['धृष्टकेतुश्चेकितानः काशिराजश्च वीर्यवान्।', 'पुरुजित्कुन्तिभोजश्च शैब्यश्च नरपुङ्गवः॥'],
+  ['युधामन्युश्च विक्रान्त उत्तमौजाश्च वीर्यवान्।', 'सौभद्रो द्रौपदेयाश्च सर्व एव महारथाः॥'],
+  ['अस्माकं तु विशिष्टा ये तान्निबोध द्विजोत्तम।', 'नायका मम सैन्यस्य संज्ञार्थं तान्ब्रवीमि ते॥'],
+  ['भवान्भीष्मश्च कर्णश्च कृपश्च समितिञ्जयः।', 'अश्वत्थामा विकर्णश्च सौमदत्तिस्तथैव च॥'],
+  ['अन्ये च बहवः शूरा मदर्थे त्यक्तजीविताः।', 'नानाशस्त्रप्रहरणाः सर्वे युद्धविशारदाः॥'],
+  ['अपर्याप्तं तदस्माकं बलं भीष्माभिरक्षितम्।', 'पर्याप्तं त्विदमेतेषां बलं भीमाभिरक्षितम्॥']
+];
+const verse = (i) => `<p class="v">${verses[i][0]}<br>${verses[i][1]} <span class="nm">॥${dev(i + 1)}॥</span></p>`;
+const versePage = (a, pn) => `<div class="leafpg"><h3>अध्याय १ · अर्जुनविषादयोग</h3>${verse(a)}${verse(a + 1)}<div class="pn">${dev(pn)}</div></div>`;
+
+const pages = [
+  `<div class="cover"><div class="om">ॐ</div><h2>श्रीमद्भगवद्गीता</h2><p>पृष्ठ-पलट परीक्षण</p></div>`,
+  `<div class="endpaper" style="position:absolute;inset:0"></div>`,
+  `<div class="title"><h2>श्रीमद्भगवद्गीता</h2><hr><p>अध्याय १ — अर्जुनविषादयोग</p></div>`,
+  versePage(0, 4), versePage(2, 5), versePage(4, 6), versePage(6, 7), versePage(8, 8),
+  `<div class="note">Test-lab sample page.<br>Drag a page edge, click either side, or use the arrow keys.</div>`,
+  `<div class="cover back-cover"></div>`
+];
+
+const $ = id => document.getElementById(id);
+const pf = new PageFlip($('stage'), {
+  pages,
+  onchange(i) {
+    $('prev').disabled = i.cur === 0;
+    $('next').disabled = i.cur === i.last;
+    const nums = [i.left, i.right].filter(x => x !== null).map(x => x + 1);
+    $('pos').textContent = (nums.length === 2 ? 'Pages ' + nums[0] + '–' + nums[1] : 'Page ' + nums[0]) + ' of ' + i.total;
+  }
+});
+$('prev').onclick = () => pf.prev();
+$('next').onclick = () => pf.next();
+$('mode').onchange = e => pf.setOptions({ mode: e.target.value });
+$('curl').oninput = e => pf.setOptions({ curl: +e.target.value });
+$('spd').oninput = e => pf.setOptions({ duration: +e.target.value });
+$('shd').oninput = e => pf.setOptions({ shadow: +e.target.value / 100 });
+window.pf = pf;
+</script>
+</body>
+</html>

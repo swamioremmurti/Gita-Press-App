@@ -30,6 +30,11 @@ http.createServer((req, res) => {
   // WHATWG URL (url.parse is deprecated); leading slashes collapsed so "//x" stays a path.
   let p = decodeURIComponent(new URL(req.url.replace(/^\/+/, '/'), 'http://localhost').pathname);
   if (p === '/admin') { res.writeHead(302, { Location: '/admin/' }); res.end(); return; }
+  // Short test links (e.g. to type on a TV): /test1 -> flip-book viewer with Sadhak Sanjivani
+  const SHORT = {
+    '/test1': '/pageflip-lab/book.html?book=' + encodeURIComponent('श्रीमद्भगवद्गीता_साधक_संजीवनी')
+  };
+  if (SHORT[p]) { res.writeHead(302, { Location: SHORT[p] }); res.end(); return; }
   if (p.endsWith('/')) p += 'index.html';   // /, /admin/
   const filePath = path.join(ROOT, p);
   if (!filePath.startsWith(ROOT)) { res.writeHead(403); res.end('Forbidden'); return; }
@@ -51,4 +56,9 @@ http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     res.end(data);
   });
-}).listen(PORT, () => console.log('Swadhyay dev server running at http://localhost:' + PORT));
+}).listen(PORT, '0.0.0.0', () => {
+  console.log('Swadhyay dev server running at http://localhost:' + PORT);
+  const nets = require('os').networkInterfaces();
+  Object.values(nets).flat().filter(n => n.family === 'IPv4' && !n.internal)
+    .forEach(n => console.log('  on your network: http://' + n.address + ':' + PORT + '/test1'));
+});

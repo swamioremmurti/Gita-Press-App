@@ -1,0 +1,43 @@
+/* PageFlip engine styles (engine-only; sample page styling lives in index.html) */
+.pf-stage { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.pf-stage.pf-dragging { cursor: grabbing; }
+.pf-book { position: relative; flex: none; --paper: #fbf5e6; transform-style: flat; }
+.pf-book.pf-single { overflow: hidden; }
+
+.pf-page { position: absolute; top: 0; overflow: hidden; background: var(--paper); box-shadow: 0 22px 44px rgba(0,0,0,.38); }
+.pf-page.empty { background: none; box-shadow: none; }
+.pf-slot { position: absolute; inset: 0; }
+.pf-cast { position: absolute; inset: 0; pointer-events: none; }
+.pf-page.empty .pf-cast { display: none; }
+
+.pf-pagebox { position: absolute; inset: 0; overflow: hidden; background: var(--paper); }
+.pf-body { position: absolute; inset: 0; font-family: 'NotoSerifDevanagari', serif; color: #2b2118; font-size: calc(var(--u) * 4.2); line-height: 1.6; }
+.pf-gut { position: absolute; inset: 0; pointer-events: none; }
+.pf-pagebox.l .pf-gut { background: linear-gradient(to left, rgba(60,35,10,.30) 0, rgba(60,35,10,.10) 5%, rgba(60,35,10,0) 16%); }
+.pf-pagebox.r .pf-gut { background: linear-gradient(to right, rgba(60,35,10,.30) 0, rgba(60,35,10,.10) 5%, rgba(60,35,10,0) 16%); }
+
+/* turning leaf */
+.pf-leaf { position: absolute; top: 0; width: 0; transform-style: preserve-3d; transform: translateZ(1px); pointer-events: none; }
+.pf-strip { position: absolute; top: 0; left: 0; transform-style: preserve-3d; transform-origin: 0 50%; }
+.pf-face { position: absolute; top: 0; left: 0; height: 100%; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--paper); }
+.pf-back { transform: rotateY(180deg); transform-origin: 50% 50%; }
+.pf-inner { position: absolute; top: 0; }
+.pf-shade { position: absolute; inset: 0; background: #1a0f05; opacity: 0; pointer-events: none; }
+
+/* card look: rounded outer corners, hairline edge */
+.pf-page.r { border-radius: 0 10px 10px 0; box-shadow: 0 14px 34px rgba(0,0,0,.35), inset 0 0 0 1px rgba(120,90,40,.18); }
+.pf-page.l { border-radius: 10px 0 0 10px; box-shadow: 0 14px 34px rgba(0,0,0,.35), inset 0 0 0 1px rgba(120,90,40,.18); }
+.pf-single .pf-page.r { border-radius: 10px; }
+.pf-face.pf-front.pf-tip { border-radius: 0 10px 10px 0; }
+.pf-face.pf-back.pf-tip { border-radius: 10px 0 0 10px; }
+.pf-strip { will-change: transform; }
+
+/* < > buttons beside the book */
+.pf-nav { position: absolute; top: 50%; margin-top: -22px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: rgba(233,211,164,.94); color: #2b1d0f; cursor: pointer; z-index: 5; box-shadow: 0 4px 14px rgba(0,0,0,.4); transition: background .15s, opacity .15s; }
+.pf-nav:hover:not(:disabled) { background: #f6e3b8; }
+.pf-nav:disabled { opacity: .22; cursor: default; }
+
+/* text on a page can be selected */
+.pf-stage .bc, .pf-stage .bc * { user-select: text; -webkit-user-select: text; }
+.pf-stage .bc { cursor: text; }
