@@ -1816,6 +1816,11 @@ img.frame-2 {
 img.frame-2.chart-wide {
 	max-width:600px;
 }
+/* a picture on a book's title page, 350px wide (2026-12-21) */
+img.title-picture {
+	width:350px;
+	max-width:100%;
+}
 img.frame-3 {
 	width:64%;
 }

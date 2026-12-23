@@ -12,7 +12,7 @@ const vm = require('vm');
 const SwadhyayMeta = require('../../seo-meta.js'); // same file the browser loads; static require so Vercel bundles it
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const SITE = (process.env.SITE_URL || 'https://www.kalyanseva.com').replace(/\/+$/, '');
+const SITE = (process.env.SITE_URL || 'https://swadhyay.app').replace(/\/+$/, '');
 const SOURCE_FILES = ['index.html', 'swadhyay-data.js', 'swadhyay-app.js'];
 const HERO_IMAGE = SITE + '/assets/hero_banner_light.webp';
 const FALLBACK_IMAGE = SITE + '/assets/apple-touch-icon.png';

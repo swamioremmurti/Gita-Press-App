@@ -12,7 +12,7 @@ Environment (Space secrets / variables)
     MODEL_REPO       the HF repo that holds model.onnx, config.json, vocab.json   (e.g. "kalyanseva/sanskrit-asr-onnx")
     HF_TOKEN         only if that repo is private
     ASR_SHARED_SECRET  same value as the website's ASR_SHARED_SECRET
-    ALLOWED_ORIGINS  comma-separated web origins allowed to call (e.g. "https://www.kalyanseva.com,http://localhost:5174")
+    ALLOWED_ORIGINS  comma-separated web origins allowed to call (e.g. "https://swadhyay.app,http://localhost:5174")
     MODEL_DIR        optional: a local folder with the three files (skips the download; used in tests)
     ASR_STUB         optional: return this text instead of running a model (tests of the wiring only)
     MAX_SECONDS      longest clip accepted (default 75)

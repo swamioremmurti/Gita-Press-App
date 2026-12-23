@@ -5025,15 +5025,6 @@ var SWADHYAY_BOOKS_RAW = [
         "sizeKB":  1160.3
     },
     {
-        "file":  "श्रीमद्भगवद्गीता (मूल).html",
-        "category":  "Gita",
-        "author":  "",
-        "tikakar":  "",
-        "translator":  "",
-        "publisher":  "गीताप्रेस",
-        "sizeKB":  236.9
-    },
-    {
         "file":  "श्रीमद्भगवद्गीता - माहात्म्यसहित.html",
         "category":  "Gita",
         "author":  "",
@@ -5778,5 +5769,23 @@ var SWADHYAY_BOOKS_RAW = [
         "translator":  "",
         "publisher":  "",
         "sizeKB":  67.0
+    },
+    {
+        "file":  "श्रीमद्भगवद्गीता (मूल).html",
+        "category":  "Gita",
+        "author":  "",
+        "tikakar":  "",
+        "translator":  "",
+        "publisher":  "गीताप्रेस",
+        "sizeKB":  236.9
+    },
+    {
+        "file":  "श्रीरामचरितमानस (मूल).html",
+        "category":  "Itihasas",
+        "author":  "श्रीगोस्वामी तुलसीदासजी",
+        "tikakar":  "",
+        "translator":  "",
+        "publisher":  "गीताप्रेस",
+        "sizeKB":  2331.2
     }
 ];

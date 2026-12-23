@@ -9,8 +9,8 @@ const db = require('../db');
 const { sendJSON, readJSON } = require('../http');
 const { audit } = require('./common');
 
-const SITE = (process.env.SITE_URL || 'https://www.kalyanseva.com').replace(/\/+$/, '');
-const SITE_HOSTS = ['kalyanseva.com', 'www.kalyanseva.com'];
+const SITE = (process.env.SITE_URL || 'https://swadhyay.app').replace(/\/+$/, '');
+const SITE_HOSTS = ['swadhyay.app', 'www.swadhyay.app'];
 const AUDIENCES = { all: 'Everyone', test: 'Test devices' };
 const LIMITS = { title: 65, body: 240, url: 300, imageUrl: 500, imageBytes: 1024 * 1024 };   // Google advises pictures under 1 MB
 const CHANNEL = 'kalyan_default';          // created by the app (KSMessagingService.ensureChannel)
@@ -72,7 +72,7 @@ function normalizeUrl(u) {
   if (u[0] === '/' && u[1] !== '/') return SITE + u;
   let parsed;
   try { parsed = new URL(u); } catch (e) { throw httpError(400, 'The link must be a page of this site, for example /gita'); }
-  if (parsed.protocol !== 'https:' || SITE_HOSTS.indexOf(parsed.hostname) === -1) throw httpError(400, 'The link must be a page of kalyanseva.com');
+  if (parsed.protocol !== 'https:' || SITE_HOSTS.indexOf(parsed.hostname) === -1) throw httpError(400, 'The link must be a page of swadhyay.app');
   return parsed.href;
 }
 
@@ -104,7 +104,7 @@ async function checkImage(url, doFetch) {
     throw httpError(400, 'Could not reach the picture (' + (e.name === 'AbortError' ? 'it took too long' : 'connection failed') + '). Check the address.');
   } finally { clearTimeout(timer); }
   const gated = url.indexOf(SITE) === 0 && (res.status === 401 || res.status === 403);
-  if (gated) throw httpError(400, 'Phones cannot load pictures from kalyanseva.com while the pre-launch password screen is on. Use a picture link hosted elsewhere, or send without a picture for now.');
+  if (gated) throw httpError(400, 'Phones cannot load pictures from swadhyay.app while the pre-launch password screen is on. Use a picture link hosted elsewhere, or send without a picture for now.');
   if (!res.ok && res.status !== 206) throw httpError(400, 'The picture could not be loaded (HTTP ' + res.status + ').');
   const type = String((res.headers && res.headers.get && res.headers.get('content-type')) || '').split(';')[0].trim().toLowerCase();
   if (!/^image\/(png|jpe?g|webp|gif)$/.test(type)) throw httpError(400, 'That address is not a PNG, JPEG, WebP or GIF picture' + (type ? ' (it is ' + type + ')' : '') + '.');

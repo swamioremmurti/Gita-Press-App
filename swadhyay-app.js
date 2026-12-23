@@ -1177,6 +1177,7 @@
     "श्रीहनुमानचालीसा.html": "shri-hanuman-chalisa",   // श्रीहनुमानचालीसा
     "श्रीहनुमानचालीसा (लाल रंग में).html": "shri-hanuman-chalisa-lal-rang-men",   // श्रीहनुमानचालीसा (लाल रंग में)
     "श्रीरामचरितमानस.html": "shri-ramcharitmanas",   // श्रीरामचरितमानस
+    "श्रीरामचरितमानस (मूल).html": "shri-ramcharitmanas-mul",
     "श्रीमद‍्भागवतमहापुराण.html": "shrimad-bhagavat-mahapuran",   // श्रीमद‍्भागवतमहापुराण
     "श्रीमद्देवीभागवतमहापुराण.html": "shrimad-devi-bhagavat-mahapuran",   // श्रीमद्देवीभागवतमहापुराण
     "संक्षिप्त श्रीमद्देवीभागवत.html": "sankshipt-shrimad-devi-bhagavat",   // संक्षिप्त श्रीमद्देवीभागवत
