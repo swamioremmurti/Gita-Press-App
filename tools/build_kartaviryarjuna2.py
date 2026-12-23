@@ -2,13 +2,13 @@
 # -*- coding: utf-8 -*-
 """
 build_kartaviryarjuna2.py -- import "श्री कार्तवीर्यार्जुन मन्त्र 2" (भाग - २: विनियोग, करन्यास, अङ्गन्यास, अक्षरन्यास, ध्यान एवं मालामन्त्र, हिन्दी भावार्थ सहित) from
-"Kartaviryarjuna_Mantra_Part_2_Hindi_Meaning.docx" into the library as a कल्याण सेवा ट्रस्ट book (category स्तोत्र एवं नामावली), the companion of
+"Kartaviryarjuna_Mantra_Part_2_Hindi_Meaning.docx" into the library as a स्वाध्याय book (category स्तोत्र एवं नामावली), the companion of
 "श्री कार्तवीर्यार्जुन मन्त्र 1" (tools/build_kartaviryarjuna.py).
 
 The docx has no Word styles, only tables and plain paragraphs.  Each block is a one-row table of two cells: the first has a "❖ label" line and the Sanskrit lines,
 the second "हिन्दी भावार्थ एवं विधान:" and the Hindi lines (some are "• ..." or "१. ..." lists).  Mapping (master.css classes only):
 
-    title page    cover-Book-Name / cover-subtitle ("(भाग - २)" and the contents line), the trust's logo (image/kartaviryarjuna-2.png), cover-Publisher-Note
+    title page    cover-Book-Name / cover-subtitle ("(भाग - २)" and the contents line), the Swadhyay logo (image/kartaviryarjuna-2.png), cover-Publisher-Note
     intro box     Heading "माहात्म्य एवं विधान" + Normal
     "॥ N. ... ॥"   Heading (id Chapter_N, one reader page each) + Sub-Heading (the "— ... —" line without the dashes)
     "❖ label"     TXT-Bold (the "❖" dropped; a trailing "(श्लोक N)" dropped, as in भाग १; a label that repeats the one before it is left out)
@@ -27,9 +27,9 @@ import build_lomashi_shiksha as L  # noqa: E402  (its reader for paragraphs and 
 
 NAME = "श्री कार्तवीर्यार्जुन मन्त्र 2"
 OUT = b.BOOKS / (NAME + ".html")
-PUBLISHER = "कल्याण सेवा ट्रस्ट"
+PUBLISHER = "स्वाध्याय"
 LOGO = "kartaviryarjuna-2.png"
-LOGO_SRC = "neetishatakn-1.png"
+LOGO_SRC = "swadhyay-logo.webp"
 HEAD = b.HEAD.replace("<title>%s</title>" % b.NAME, "<title>%s</title>" % "श्री कार्तवीर्यार्जुन मन्त्र (भाग २)")
 MEAN = "हिन्दी भावार्थ एवं विधान:"
 

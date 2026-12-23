@@ -1,4 +1,4 @@
-/* Kalyan — app shell logic. Vanilla JS, hash-router, localStorage-backed. */
+/* Swadhyay — app shell logic. Vanilla JS, hash-router, localStorage-backed. */
 (function () {
   "use strict";
 
@@ -416,7 +416,7 @@
   }
 
   var COVER_OVERRIDES = {
-    "नृसिंह चतुर्दशी.html": "assets/covers/nrisinh-chaturdashee.webp",
+    "नृसिंह चतुर्दशी.html": "assets/covers/nrisinh-chaturdashee-swadhyay.webp",
     "सुन्दरकाण्ड (सटीक).html": "assets/covers/sundarakand-satik.webp",
     "श्रीकृष्णांक.html": "assets/covers/shreekrishnaank.webp",
     "भारतीय मनोविज्ञान.html": "assets/covers/bhaarateey-manovijnyaan.webp",
@@ -424,17 +424,17 @@
     "कल्कि अवतार.html": "assets/covers/kalki-avataar.webp",
     "जीवन-निर्माण.html": "assets/covers/jeevan-nirmaan.webp",
     "संक्षिप्त कूर्मपुराण.html": "assets/covers/snkshipt-koormapuraan.webp",
-    "जगदम्बा अपराधक्षमापण स्तोत्रम्.html": "assets/covers/jagadambaa-aparaadhakshamaapan-stotram.webp",
-    "श्री अन्नपूर्णाकवचम्.html": "assets/covers/shree-annapoornaakavacham.webp",
-    "श्री गुर्वष्टकम्.html": "assets/covers/shree-gurvashtakam.webp",
-    "आत्मोपनिषद्.html": "assets/covers/aatmopanishad.webp",
-    "श्रीललितात्रिपुरसुन्दरी-अपराधक्षमापणस्तोत्रम्.html": "assets/covers/shreelalitaatripurasundaree-aparaadhakshamaapanastotram.webp",
-    "श्रीगणेशापराधक्षमापणस्तोत्रम्.html": "assets/covers/shreeganeshaaparaadhakshamaapanastotram.webp",
-    "श्रीदत्तात्रेयापराधक्षमापणस्तोत्रम् २.html": "assets/covers/shreedattaatreyaaparaadhakshamaapanastotram-2.webp",
-    "श्रीगणेशभुजङ्गप्रयातस्तोत्रम्.html": "assets/covers/shreeganeshabhujanggaprayaatastotram.webp",
-    "श्रीअष्टलक्ष्मीमहामन्त्रम्.html": "assets/covers/shreeashtalakshmeemahaamantram.webp",
-    "श्री कार्तवीर्यार्जुन मन्त्र.html": "assets/covers/shree-kartaviryarjun-mantra.webp",
-    "सामवेदीया लोमशी शिक्षा.html": "assets/covers/saamavedeeyaa-lomashee-shikshaa.webp",
+    "जगदम्बा अपराधक्षमापण स्तोत्रम्.html": "assets/covers/jagadambaa-aparaadhakshamaapan-stotram-swadhyay.webp",
+    "श्री अन्नपूर्णाकवचम्.html": "assets/covers/shree-annapoornaakavacham-swadhyay.webp",
+    "श्री गुर्वष्टकम्.html": "assets/covers/shree-gurvashtakam-swadhyay.webp",
+    "आत्मोपनिषद्.html": "assets/covers/aatmopanishad-swadhyay.webp",
+    "श्रीललितात्रिपुरसुन्दरी-अपराधक्षमापणस्तोत्रम्.html": "assets/covers/shreelalitaatripurasundaree-aparaadhakshamaapanastotram-swadhyay.webp",
+    "श्रीगणेशापराधक्षमापणस्तोत्रम्.html": "assets/covers/shreeganeshaaparaadhakshamaapanastotram-swadhyay.webp",
+    "श्रीदत्तात्रेयापराधक्षमापणस्तोत्रम् २.html": "assets/covers/shreedattaatreyaaparaadhakshamaapanastotram-2-swadhyay.webp",
+    "श्रीगणेशभुजङ्गप्रयातस्तोत्रम्.html": "assets/covers/shreeganeshabhujanggaprayaatastotram-swadhyay.webp",
+    "श्रीअष्टलक्ष्मीमहामन्त्रम्.html": "assets/covers/shreeashtalakshmeemahaamantram-swadhyay.webp",
+    "श्री कार्तवीर्यार्जुन मन्त्र.html": "assets/covers/shree-kartaviryarjun-mantra-swadhyay.webp",
+    "सामवेदीया लोमशी शिक्षा.html": "assets/covers/saamavedeeyaa-lomashee-shikshaa-swadhyay.webp",
     "नारदीयशिक्षा.html": "assets/covers/naaradeeyashikshaa.webp",
     "पाणिनीयशिक्षा.html": "assets/covers/paanineeyashikshaa.webp",
     "कौषीतकिब्राह्मणोपनिषत्.html": "assets/covers/kausheetakibraahmanopanishat.webp",
@@ -446,7 +446,7 @@
     "प्रेम और प्रेमी.html": "assets/covers/prem-aur-premee.webp",
     "सुखी होनेके उपाय.html": "assets/covers/sukhee-honeke-upaay.webp",
     "कालियनागपर कृपा.html": "assets/covers/kaaliyanaagapar-kripaa.webp",
-    "भागवत नवनीत.html": "assets/covers/bhaagavat-navaneet.webp",
+    "भागवत नवनीत.html": "assets/covers/bhagavat-navaneet-2009.webp",
     "भजन-संग्रह.html": "assets/covers/bhajan-sngrah.webp",
     "भगवत्प्राप्तिमें भावकी प्रधानता.html": "assets/covers/bhagavatpraaptimen-bhaavakee-pradhaanataa.webp",
     "भगवत्प्राप्ति की युक्तियाँ.html": "assets/covers/bhagavatpraapti-kee-yuktiyaan.webp",
@@ -861,6 +861,9 @@
     "ईश्वर दयालु और न्यायकारी है और अवतार का सिद्धान्त.html": "assets/covers/ishwar-dayalu-avatar-siddhant.webp",
     "अमृत वचन.html": "assets/covers/amrit-vachan.webp",
     "अयोध्या-दर्शन.html": "assets/covers/ayodhya-darshan.webp",
+    "काशी-दर्शन.html": "assets/covers/kashi-darshan.webp",
+    "पंचांग-पूजन-पद्धति.html": "assets/covers/panchang-pujan-paddhati.webp",
+    "श्रीशिवमहापुराण.html": "assets/covers/shiv-mahapuran-full.webp",
     "गीता बाल प्रश्नोत्तरी.html": "assets/covers/gita-bal-prashnottari.webp",
     "गीता ज्ञान प्रवेशिका.html": "assets/covers/gita-gyan-praveshika.webp",
     "गीता दर्पण.html": "assets/covers/gita-darpan.webp",
@@ -875,10 +878,10 @@
     "अनुस्मृति.html": "assets/covers/anusmriti.webp",
     "आदित्यहृदयस्तोत्रम्.html": "assets/covers/aadityahridayastotram.webp",
     "अमोघ शिवकवच.html": "assets/covers/amogh-shivakavach.webp",
-    "अथर्वशिखोपनिषत्.html": "assets/covers/atharvashikhopanishat.webp",
+    "अथर्वशिखोपनिषत्.html": "assets/covers/atharvashikhopanishat-swadhyay.webp",
     "गणेशस्तोत्ररत्नाकर.html": "assets/covers/ganeshastotraratnaakar.webp",
-    "चाणक्य नीति.html": "assets/covers/chaanaky-neeti.webp",
-    "नीतिशतकं.html": "assets/covers/neetishatakn.webp",
+    "चाणक्य नीति.html": "assets/covers/chaanaky-neeti-swadhyay.webp",
+    "नीतिशतकं.html": "assets/covers/neetishatakn-swadhyay.webp",
     "प्रेमयोग.html": "assets/covers/premyog.jpg",
     "श्रीमद्भगवद्गीता शांकरभाष्य.html": "assets/covers/gita-shankarbhashya.webp",
     "श्रीमद्भगवद्गीता श्रीरामानुज भाष्य.html": "assets/covers/gita-ramanujbhashya.webp",
@@ -1178,6 +1181,9 @@
     "श्रीहनुमानचालीसा (लाल रंग में).html": "shri-hanuman-chalisa-lal-rang-men",   // श्रीहनुमानचालीसा (लाल रंग में)
     "श्रीरामचरितमानस.html": "shri-ramcharitmanas",   // श्रीरामचरितमानस
     "श्रीरामचरितमानस (मूल).html": "shri-ramcharitmanas-mul",
+    "काशी-दर्शन.html": "kashi-darshan",
+    "श्रीशिवमहापुराण.html": "shiv-mahapuran",
+    "पंचांग-पूजन-पद्धति.html": "panchang-pujan-paddhati",
     "श्रीमद‍्भागवतमहापुराण.html": "shrimad-bhagavat-mahapuran",   // श्रीमद‍्भागवतमहापुराण
     "श्रीमद्देवीभागवतमहापुराण.html": "shrimad-devi-bhagavat-mahapuran",   // श्रीमद्देवीभागवतमहापुराण
     "संक्षिप्त श्रीमद्देवीभागवत.html": "sankshipt-shrimad-devi-bhagavat",   // संक्षिप्त श्रीमद्देवीभागवत
@@ -1205,7 +1211,7 @@
     "श्रीमुनिलाल गुप्त": "munilal-gupta",
     "जगद्गुरु आदि शंकराचार्य": "jagadguru-adi-shankaracharya",
     "पं० श्रीरामकृष्णजी शास्त्री": "ramkrishna-ji-shastri",
-    "कल्याण सेवा ट्रस्ट": "kalyan-seva-trust",
+    "स्वाध्याय": "swadhyay",
     "रामकृष्ण मठ": "ramakrishna-math",
     "कौटिल्य विष्णुगुप्त (चाणक्य)": "kautilya-vishnugupta-chanakya",
     "तिरुमल तिरुपति देवस्थानम्, तिरुपति": "tirumala-tirupati-devasthanam-tirupati",
@@ -2243,7 +2249,7 @@
   function aiAskCard() {
     return '<div class="ai-ask-card">' +
       '<div class="ai-head"><img class="ai-head-icon-badge" src="assets/om-medallion-s.webp" alt="ॐ"><h3>' + bilingual("ग्रंथों से पूछें") + '</h3><span class="ai-badge">AI</span></div>' +
-      '<p class="ai-sub">' + bilingual("कल्याण के ग्रंथों के आधार पर संदर्भ सहित उत्तर प्राप्त करें") + '</p>' +
+      '<p class="ai-sub">' + bilingual("स्वाध्याय के ग्रंथों के आधार पर संदर्भ सहित उत्तर प्राप्त करें") + '</p>' +
       '<form class="ai-ask-form" id="homeAiForm">' +
       '<span class="ai-ask-search-ic">🔍</span>' +
       '<input type="text" id="homeAiInput" placeholder="आप क्या जानना चाहते हैं?">' +
@@ -5403,7 +5409,7 @@
 
   /* ---------------- सहायता ---------------- */
   var HELP_FAQS = [
-    ["कल्याण क्या है?", "कल्याण गीता प्रेस की पुस्तकों का एक डिजिटल पुस्तकालय है, जहाँ आप सैकड़ों धार्मिक ग्रंथ निःशुल्क पढ़ सकते हैं।"],
+    ["स्वाध्याय क्या है?", "स्वाध्याय गीता प्रेस की पुस्तकों का एक डिजिटल पुस्तकालय है, जहाँ आप सैकड़ों धार्मिक ग्रंथ निःशुल्क पढ़ सकते हैं।"],
     ["क्या मुझे पढ़ने के लिए खाता बनाना ज़रूरी है?", "नहीं, आप बिना खाता बनाये भी सभी ग्रंथ पढ़ सकते हैं। आपकी पठन-प्रगति और पसंदीदा सूची इसी ब्राउज़र में सुरक्षित रहती है।"],
     ["मैं अपनी पठन-स्थिति कैसे जारी रखूँ?", "\"अध्ययन\" अनुभागमें आपको वे सभी ग्रंथ मिलेंगे जो आपने पहले पढ़ने शुरू किये हैं — जहाँसे छोड़ा था, वहींसे आगे पढ़ सकते हैं।"],
     ["पंचांग की जानकारी कितनी सटीक है?", "यहाँ दिखाया गया पंचांग खगोलीय सन्निकटन पर आधारित एक अनुमान है — यह सामान्य जानकारी के लिए उपयोगी है, परन्तु महत्वपूर्ण मुहूर्तों हेतु प्रामाणिक पंचांग से पुष्टि करें।"],
@@ -5891,7 +5897,7 @@
       var host = document.getElementById("vratBody");
       if (!host || host.getAttribute("data-slug") !== slug) return;
       host.innerHTML = vratDetailHtml(v);
-      setMeta(v.name + " — व्रत एवं पर्व | कल्याण", String(v.intro || "").slice(0, 160), vratPath(v));
+      setMeta(v.name + " — व्रत एवं पर्व | स्वाध्याय", String(v.intro || "").slice(0, 160), vratPath(v));
     }
     if (VRAT_DETAIL[slug]) { show(VRAT_DETAIL[slug]); return; }
     apiGet("/api/vrats/" + encodeURIComponent(slug)).then(function (d) { VRAT_DETAIL[slug] = d.vrat; show(d.vrat); }).catch(function () {
@@ -6253,7 +6259,7 @@
 
   /* ---------------- per-page <title> / meta ----------------
      The static index.html carries the site-wide title and meta tags; a book page replaces
-     them with "Kalyan | कल्याण — <book> | <publisher> | <author>" (publisher/author
+     them with "Swadhyay | स्वाध्याय — <book> | <publisher> | <author>" (publisher/author
      parts are left out when the book doesn't name one) and every other page restores the
      defaults captured on first use. */
   var DEFAULT_META = null;
@@ -6333,13 +6339,13 @@
     if (seg[0] === "stotra" && seg[1] !== undefined) {
       var stb = resolveBookParam(seg[1]);
       if (stb && (stb.stotra || stb.stview)) {
-        setMeta("Kalyan | कल्याण — " + stb.title + " | " + (stb.stotra ? "स्तोत्र पाठ एवं अर्थ | " + (stb.author || "Stotra") : "पाठ एवं अर्थ | " + (stb.author || "Upanishad")),
+        setMeta("Swadhyay | स्वाध्याय — " + stb.title + " | " + (stb.stotra ? "स्तोत्र पाठ एवं अर्थ | " + (stb.author || "Stotra") : "पाठ एवं अर्थ | " + (stb.author || "Upanishad")),
           stb.title + " — मूल पाठ, पद-विच्छेद एवं शब्दार्थ और भावार्थ सहित। " + stb.title + " with word-by-word meaning and translation.", "/stotra/" + encodeURIComponent(stb.slug));
         return;
       }
     }
     if (seg[0] === "vangmay" && seg[1] === "advaita") {
-      setMeta("Kalyan | कल्याण — आदि शंकराचार्य की रचनाएँ | Advaita Vedanta: works attributed to Adi Shankaracharya",
+      setMeta("Swadhyay | स्वाध्याय — आदि शंकराचार्य की रचनाएँ | Advaita Vedanta: works attributed to Adi Shankaracharya",
         "आदि शंकराचार्य के भाष्य, प्रकरण-ग्रन्थ और स्तोत्र — सूची और पुस्तकालय में उपलब्ध ग्रंथों के सीधे लिंक। The works attributed to Adi Shankaracharya (bhashyas, prakarana texts, stotras), with direct links to the books in the library.",
         "/vangmay/advaita");
       return;
@@ -6348,12 +6354,12 @@
       var god = window.SwadhyayTemples.deity(seg[1]), shrine = seg[2] ? window.SwadhyayTemples.temple(seg[1], seg[2]) : null;
       if (shrine) {
         var inTitle = function (parts) { return parts.filter(Boolean).join(", "); };   // not every temple has a district
-        setMeta("Kalyan | कल्याण — " + inTitle([shrine.nameHi || shrine.name, shrine.districtHi || shrine.placeHi]) + " | " + inTitle([shrine.name, shrine.district || shrine.place, shrine.state]),
+        setMeta("Swadhyay | स्वाध्याय — " + inTitle([shrine.nameHi || shrine.name, shrine.districtHi || shrine.placeHi]) + " | " + inTitle([shrine.name, shrine.district || shrine.place, shrine.state]),
           [shrine.descriptionHi, shrine.description].filter(Boolean).join(" "), "/temples/" + shrine.god + "/" + shrine.id);
         return;
       }
       if (god) {
-        setMeta("Kalyan | कल्याण — " + god.hi + " मन्दिर | " + god.en + " Temples", god.aboutHi + " — सूची एवं मानचित्र। " + god.aboutEn + ", with a map.", "/temples/" + god.key);
+        setMeta("Swadhyay | स्वाध्याय — " + god.hi + " मन्दिर | " + god.en + " Temples", god.aboutHi + " — सूची एवं मानचित्र। " + god.aboutEn + ", with a map.", "/temples/" + god.key);
         return;
       }
     }
@@ -6879,7 +6885,7 @@
       '<button class="modal-close" id="subscribeModalClose" aria-label="बंद करें">✕</button>' +
       '<div class="subscribe-modal-icon">🎧</div>' +
       '<h3>' + bilingual("यह सुविधा सदस्यों के लिए है", "This feature is for subscribers") + '</h3>' +
-      '<p>' + bilingual("पुस्तकें सुनने के लिए कल्याण सदस्यता लें।", "Subscribe to Kalyan to listen to books.") + '</p>' +
+      '<p>' + bilingual("पुस्तकें सुनने के लिए स्वाध्याय सदस्यता लें।", "Subscribe to Swadhyay to listen to books.") + '</p>' +
       '<a href="/subscribe" class="btn-primary" id="subscribeModalCta">' + bilingual("सदस्यता लें", "Subscribe now") + '</a>' +
       '</div>';
     document.body.appendChild(overlay);

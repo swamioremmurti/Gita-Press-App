@@ -3,11 +3,11 @@
 """
 build_navagraha_manjari.py -- import "नवग्रह-मन्त्र-मञ्जरी" (ग्रहवार सार्थ अनुष्ठान सङ्ग्रह: for each of the nine grahas the gayatri mantras, japa mantras with
 viniyoga / rishyadi nyasa / dhyana, agamokta and puranic mantras with meaning, vedokta sabija japa with dehangnyasa, samidha and the dana table; then the appendix)
-from "नवग्रह-मन्त्र-मञ्जरी (ग्रहवार सार्थ अनुष्ठान सङ्ग्रह).docx" into the library as a कल्याण सेवा ट्रस्ट book (category स्तोत्र एवं नामावली).
+from "नवग्रह-मन्त्र-मञ्जरी (ग्रहवार सार्थ अनुष्ठान सङ्ग्रह).docx" into the library as a स्वाध्याय book (category स्तोत्र एवं नामावली).
 
 The docx uses Word styles (Title / Heading1-3) plus bold for the Sanskrit text.  Mapping (master.css classes only):
 
-    title page      cover-Book-Name, cover-subtitle (the subtitle, the docx's own title and its subtitle), the trust's logo (image/navagraha-1.png), cover-Publisher-Note
+    title page      cover-Book-Name, cover-subtitle (the subtitle, the docx's own title and its subtitle), the Swadhyay logo (image/swadhyay-logo.webp), cover-Publisher-Note
     "मङ्गलाचरणम्", "भूमिका (प्रस्तावना)", "प्रथमः खण्डः — ...", "परिशिष्टम् ..."   Heading (id Chapter_N, one reader page each); a khanda's "— name" is its Sub-Heading
     Heading2 ("१. ...")  Sub-Heading-2;  Heading3 ("(क) विनियोगः")  TXT-Bold
     a bold line ending in ॥ / । (mantra, shloka, viniyoga)  Shlok;  a bold line ending in ":" ("प्रथम गायत्री:")  TXT-Bold;  any other line  Normal (bold parts span.strong)
@@ -26,9 +26,9 @@ import build_lomashi_shiksha as L  # noqa: E402  (its reader for paragraphs and 
 NAME = "नवग्रह-मन्त्र-मञ्जरी"
 SUBTITLE = "(ग्रहवार सार्थ अनुष्ठान सङ्ग्रह)"
 OUT = b.BOOKS / (NAME + ".html")
-PUBLISHER = "कल्याण सेवा ट्रस्ट"
-LOGO = "navagraha-1.png"
-LOGO_SRC = "neetishatakn-1.png"
+PUBLISHER = "स्वाध्याय"
+LOGO = "swadhyay-logo.webp"
+LOGO_SRC = "swadhyay-logo.webp"
 # mantras with a recording: the reader puts a play button on a paragraph carrying data-audio (swadhyay-app.js)
 AUDIO = {"ॐ आदित्याय विद्महे मार्तण्डाय धीमहि तन्नः सूर्यः प्रचोदयात्॥": "assets/audio/mantra/surya-gayatri.mp3"}
 HEAD = b.HEAD.replace("<title>%s</title>" % b.NAME, "<title>%s</title>" % NAME)

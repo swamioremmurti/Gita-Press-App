@@ -169,7 +169,7 @@
       A.confirm({ title: 'Clear all your CSS?', message: 'The editor is emptied. Press Save and publish to remove your styles from the site; the earlier text stays in History.', ok: 'Clear', danger: true }).then(function (y) { if (y) { code.value = ''; changed(); } });
     };
     A.q('#cdl', document).onclick = function () {
-      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([code.value], { type: 'text/css' })); a.download = 'kalyan-' + target + '-custom.css'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([code.value], { type: 'text/css' })); a.download = 'swadhyay-' + target + '-custom.css'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
     };
     A.q('#cimp', document).onchange = function (e) {
       var f = e.target.files[0]; if (!f) return;

@@ -459,7 +459,7 @@
         '<span class="st-pl-t" id="stPlD">0:00</span>' +
       '</div>' +
       '<div class="st-pl-row">' +
-        '<div class="st-pl-info"><span class="st-pl-ttl">' + esc(st.title || "") + '</span><span class="st-pl-sub" id="stPlSub">' + esc((ctx.book && ctx.book.author) || "कल्याण") + '</span></div>' +
+        '<div class="st-pl-info"><span class="st-pl-ttl">' + esc(st.title || "") + '</span><span class="st-pl-sub" id="stPlSub">' + esc((ctx.book && ctx.book.author) || "स्वाध्याय") + '</span></div>' +
         '<div class="st-pl-ctl">' +
           '<button type="button" class="st-pl-skip" data-pl="back" aria-label="' + esc(tx("१० सेकंड पीछे", "Back 10 seconds")) + '">' + IC_BACK + '</button>' +
           '<button type="button" class="st-pl-play" data-pl="play" aria-label="' + esc(tx("चलाएँ", "Play")) + '">' + IC_PLAY + '</button>' +
@@ -539,7 +539,7 @@
     });
     if (navigator.mediaSession && window.MediaMetadata) {
       try {
-        navigator.mediaSession.metadata = new MediaMetadata({ title: st.title, artist: ctx.book ? ctx.book.author : "", album: "कल्याण" });
+        navigator.mediaSession.metadata = new MediaMetadata({ title: st.title, artist: ctx.book ? ctx.book.author : "", album: "स्वाध्याय" });
         navigator.mediaSession.setActionHandler("play", function () { playBtn.click(); });
         navigator.mediaSession.setActionHandler("pause", function () { audio.pause(); });
         navigator.mediaSession.setActionHandler("seekbackward", function () { el.querySelector("[data-pl=back]").click(); });

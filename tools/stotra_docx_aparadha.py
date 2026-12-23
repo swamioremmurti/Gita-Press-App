@@ -28,7 +28,7 @@ def main():
     if len(sys.argv) < 4:
         raise SystemExit(__doc__)
     src, slug, cat = sys.argv[1:4]
-    publisher = sys.argv[4] if len(sys.argv) > 4 else "कल्याण सेवा ट्रस्ट"
+    publisher = sys.argv[4] if len(sys.argv) > 4 else "स्वाध्याय"
     author = sys.argv[5] if len(sys.argv) > 5 else ""
     items = [t for k, t in S.body_items(zipfile.ZipFile(src).read("word/document.xml").decode("utf8")) if k == "p" and t]
     st = {"slug": slug, "category": cat, "author": author, "title": items[1], "invocation": items[0], "subtitle": items[3],

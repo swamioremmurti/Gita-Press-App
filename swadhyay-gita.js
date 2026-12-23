@@ -27,7 +27,7 @@
      (GET/PUT /api/gita-lms), merged both ways: each day's "done" mark is kept by its own timestamp, so finishing
      a day on the phone shows on the laptop, and a day marked done by mistake can be undone everywhere.
 
-   Reminders: a browser notification while Kalyan is open, a calendar file (.ics) with a repeating event that works
+   Reminders: a browser notification while Swadhyay is open, a calendar file (.ics) with a repeating event that works
    on any device, and the choice of WhatsApp / e-mail recorded for when those can be sent from the server.
 
    Public API: window.SwadhyayGita.pageHtml(), .mount({ tx, toast }), .mountCard(el, { tx, toast })               */
@@ -267,7 +267,7 @@
     var body = reminderText();
     try {
       if (typeof Notification !== "undefined" && Notification.permission === "granted") {
-        var n = new Notification(T("गीता अध्ययन", "Gita study"), { body: body, tag: "swadhyay-gita-lms", icon: "/assets/images/quote/logo-mark.svg" });
+        var n = new Notification(T("गीता अध्ययन", "Gita study"), { body: body, tag: "swadhyay-gita-lms", icon: "/assets/brand/swadhyay-icon-192.png" });
         n.onclick = function () { try { window.focus(); } catch (e) {} if (app()) app().navigate("/gita?go=today"); n.close(); };
       }
     } catch (e) {}
@@ -322,10 +322,10 @@
       "DTSTART:" + start.replace(/-/g, "") + "T" + pad(+p[0]) + pad(+p[1]) + "00", "DURATION:PT20M", "RRULE:FREQ=DAILY;COUNT=" + left,
       "SUMMARY:" + icsEsc(name), "DESCRIPTION:" + icsEsc(reminderText() + " " + link), "URL:" + link,
       "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsEsc(name), "TRIGGER:PT0M", "END:VALARM", "END:VEVENT"];
-    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Kalyan//GitaLMS//HI", "CALSCALE:GREGORIAN"].concat(ev, ["END:VCALENDAR"]);
+    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Swadhyay//GitaLMS//HI", "CALSCALE:GREGORIAN"].concat(ev, ["END:VCALENDAR"]);
     var blob = new Blob([lines.map(icsFold).join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" });
     var u = URL.createObjectURL(blob), el = document.createElement("a");
-    el.href = u; el.download = "kalyan-gita-study.ics"; document.body.appendChild(el); el.click();
+    el.href = u; el.download = "swadhyay-gita-study.ics"; document.body.appendChild(el); el.click();
     setTimeout(function () { URL.revokeObjectURL(u); el.remove(); }, 500);
     toast(T("कैलेंडर फ़ाइल तैयार — इसे अपने कैलेंडर में खोलें।", "Calendar file ready — open it in your calendar."));
   }
@@ -760,10 +760,10 @@
   }
   function speakNote() {
     if (cloudOK()) {
-      return '<p class="gl-note gl-sp-note">' + esc(T("बोलकर जाँच संस्कृत के लिए बनी AI4Bharat की IndicConformer पहचान से होती है। बटन दबाकर पूरा श्लोक बोलें — बीच में रुकने पर भी वह सुनती रहेगी; 5 सेकंड चुप रहने पर परिणाम आ जाएगा। आपकी आवाज़ Kalyan की अपनी आवाज़-जाँच सेवा को भेजी जाती है, जाँच के बाद सहेजी नहीं जाती। यह अभ्यास का सहायक है, उच्चारण का निर्णायक नहीं।", "The speaking check uses AI4Bharat's IndicConformer, a recogniser built for Sanskrit. Press the button and recite the whole shloka — it keeps listening through pauses and gives the result after 5 seconds of silence. Your voice is sent to Kalyan's own speech service and is not kept after the check. It is a practice aid, not a judge of pronunciation.")) + '</p><p class="gl-sp-asr" data-asr-status></p>';
+      return '<p class="gl-note gl-sp-note">' + esc(T("बोलकर जाँच संस्कृत के लिए बनी AI4Bharat की IndicConformer पहचान से होती है। बटन दबाकर पूरा श्लोक बोलें — बीच में रुकने पर भी वह सुनती रहेगी; 5 सेकंड चुप रहने पर परिणाम आ जाएगा। आपकी आवाज़ Swadhyay की अपनी आवाज़-जाँच सेवा को भेजी जाती है, जाँच के बाद सहेजी नहीं जाती। यह अभ्यास का सहायक है, उच्चारण का निर्णायक नहीं।", "The speaking check uses AI4Bharat's IndicConformer, a recogniser built for Sanskrit. Press the button and recite the whole shloka — it keeps listening through pauses and gives the result after 5 seconds of silence. Your voice is sent to Swadhyay's own speech service and is not kept after the check. It is a practice aid, not a judge of pronunciation.")) + '</p><p class="gl-sp-asr" data-asr-status></p>';
     }
     return SR ? '<label class="gl-sp-lang">' + esc(T("पहचान की भाषा: ", "Recognition language: ")) + '<select data-gl-in="sp-lang">' + SP_LANGS.map(function (l) { return '<option value="' + l[0] + '"' + (spLang() === l[0] ? " selected" : "") + '>' + esc(tt(l[1])) + '</option>'; }).join("") + '</select></label>' +
-      '<p class="gl-note gl-sp-note">' + esc(T("बोलकर जाँच ब्राउज़र की स्पीच-पहचान से होती है (हिन्दी)। बटन दबाकर पूरा श्लोक बोलें — बीच में रुकने पर भी वह सुनता रहेगा; 5 सेकंड चुप रहने पर परिणाम आ जाएगा। आपकी आवाज़ ब्राउज़र की स्पीच सेवा तक जा सकती है; Kalyan उसे सहेजता नहीं। संस्कृत शब्द पूरी तरह सटीक नहीं पहचाने जाते — इसे अभ्यास का सहायक समझें।", "The speaking check uses your browser's speech recognition (Hindi). Press the button and recite the whole shloka — it keeps listening through pauses and gives the result after 5 seconds of silence. Your voice may go to the browser's speech service; Kalyan does not store it. Sanskrit words are not recognised perfectly — treat it as a practice aid.")) + '</p>'
+      '<p class="gl-note gl-sp-note">' + esc(T("बोलकर जाँच ब्राउज़र की स्पीच-पहचान से होती है (हिन्दी)। बटन दबाकर पूरा श्लोक बोलें — बीच में रुकने पर भी वह सुनता रहेगा; 5 सेकंड चुप रहने पर परिणाम आ जाएगा। आपकी आवाज़ ब्राउज़र की स्पीच सेवा तक जा सकती है; Swadhyay उसे सहेजता नहीं। संस्कृत शब्द पूरी तरह सटीक नहीं पहचाने जाते — इसे अभ्यास का सहायक समझें।", "The speaking check uses your browser's speech recognition (Hindi). Press the button and recite the whole shloka — it keeps listening through pauses and gives the result after 5 seconds of silence. Your voice may go to the browser's speech service; Swadhyay does not store it. Sanskrit words are not recognised perfectly — treat it as a practice aid.")) + '</p>'
       : '<p class="gl-note gl-sp-note">🎤 ' + esc(T("इस ब्राउज़र में बोलकर जाँच उपलब्ध नहीं — Chrome, Edge या Safari में आज़माएँ।", "Speaking check is not available in this browser — try Chrome, Edge or Safari.")) + '</p>';
   }
   function paintSpeak(key) {

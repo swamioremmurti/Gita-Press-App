@@ -112,12 +112,12 @@
     text.split('\n').forEach(function (ln, n) {
       if (!ln.trim()) return;
       var o;
-      try { o = JSON.parse(ln); } catch (e) { throw new Error('This is not a Kalyan sync file (line ' + (n + 1) + ' is damaged).'); }
+      try { o = JSON.parse(ln); } catch (e) { throw new Error('This is not a Swadhyay sync file (line ' + (n + 1) + ' is damaged).'); }
       if (o.t === 'head') { head = o; return; }
       if (o.t === 'item' || o.t === 'book') { recs[o.id] = Object.assign({ pages: [] }, o); order.push(o.id); return; }
       if (o.t === 'pages' && recs[o.id]) recs[o.id].pages.push(o);
     });
-    if (!head || head.format !== 'kalyan-sync') throw new Error('This is not a Kalyan sync file.');
+    if (!head || head.format !== 'kalyan-sync') throw new Error('This is not a Swadhyay sync file.');
     return { head: head, recs: order.map(function (id) { return recs[id]; }) };
   }
 

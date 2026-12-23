@@ -9,7 +9,7 @@ chanakya_niti_postprocess.py -- tidy the converter's output for "चाणक्
 
 What it fixes (re-running is safe):
   * the title page: the converter drops the two opening verses that stand before the logo in the Word file ("कौटिल्यं कुटिलं ..."); they are put back
-    after the title, with two blank lines on each side, then the author, the logo, and the publisher (कल्याण सेवा ट्रस्ट) is added under the logo;
+    after the title, with two blank lines on each side, then the author, the logo, and the publisher (स्वाध्याय) is added under the logo;
   * the logo is capped at 100px wide;
   * verse numbers: "॥ ०६-१५" (chapter-verse, the closing danda missing) -> "॥ ६-१५ ॥";
   * the lion picture of verse ६-१६ was written between the two lines of the verse -> placed after that verse's meaning;
@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BOOK = ROOT / "Gita Press Books" / "Gita Press Books" / "चाणक्य नीति.html"
-PUBLISHER = "कल्याण सेवा ट्रस्ट"
+PUBLISHER = "स्वाध्याय"
 OPENING = ["कौटिल्यं कुटिलं क्रूरं चणकात्मजमीश्वरम् ।", "नीतिशास्त्रप्रणेतारं वन्देऽहं ज्ञानसागरम् ॥"]
 D = str.maketrans("०१२३४५६७८९", "0123456789")
 DD = str.maketrans("0123456789", "०१२३४५६७८९")
@@ -36,7 +36,7 @@ def main():
         am = re.search(r'\s*<p class="cover-Author-Name">[^<]*</p>', s)
         author = am.group(0).strip()
         s = s[:am.start()] + s[am.end():]
-        i = s.index('<p class="TXT" style="text-align:center;text-indent:0;margin:1em 0"><img src="image/chaanaky-neeti-1.png"')
+        i = s.index('<p class="TXT" style="text-align:center;text-indent:0;margin:1em 0"><img src="image/swadhyay-logo.webp"')
         gap = '<p class="TXT" style="margin:0">&nbsp;</p>\n\t\t\t' * 2
         verses = gap + "".join('<p class="Shlok">%s</p>\n\t\t\t' % v for v in OPENING) + gap + author + "\n\t\t\t"
         s = s[:i] + verses + s[i:]
@@ -44,7 +44,7 @@ def main():
         s = s[:j] + '\n\t\t\t<p class="cover-Publisher-Note">%s</p>' % PUBLISHER + s[j:]
 
     # the logo on the title page is at most 100px wide
-    s = re.sub(r'(<img src="image/chaanaky-neeti-1\.png")[^>]*>', r'\1 alt="कल्याण सेवा ट्रस्ट" style="display:block;width:100px;max-width:100%;height:auto;margin:1em auto">', s)
+    s = re.sub(r'(<img src="image/chaanaky-neeti-1\.png")[^>]*>', r'\1 alt="स्वाध्याय" style="display:block;width:100px;max-width:100%;height:auto;margin:1em auto">', s)
 
     # verse numbers
     def vnum(m):

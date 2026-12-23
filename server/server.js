@@ -1,4 +1,4 @@
-// Kalyan app server: static file serving (same behavior as .claude/dev-server.js)
+// Swadhyay app server: static file serving (same behavior as .claude/dev-server.js)
 // plus a retrieval-augmented /api/chat endpoint backed by the local vector index.
 require('./lib/env').loadEnv();
 const http = require('http');
@@ -116,5 +116,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 db.init()
-  .then(() => server.listen(PORT, () => console.log('Kalyan (with AI chat + admin API) running at http://localhost:' + PORT)))
+  .then(() => server.listen(PORT, () => console.log('Swadhyay (with AI chat + admin API) running at http://localhost:' + PORT)))
   .catch((err) => { console.error('Failed to initialize database:', err); process.exit(1); });

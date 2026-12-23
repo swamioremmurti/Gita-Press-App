@@ -2,14 +2,14 @@
 # -*- coding: utf-8 -*-
 """
 build_lomashi_shiksha.py -- import "सामवेदीया लोमशी शिक्षा" (कौथुम-राणायनीयशाखीय स्वरध्वनिवैज्ञानिक शिक्षाग्रन्थ, आठ खण्ड, मूलश्लोक + पदच्छेद +
-प्रतिपदार्थ + भावार्थ) from "Samavediya_Lomashi_Shiksha_Complete.docx" into the library as a कल्याण सेवा ट्रस्ट book.
+प्रतिपदार्थ + भावार्थ) from "Samavediya_Lomashi_Shiksha_Complete.docx" into the library as a स्वाध्याय book.
 
 The docx has no Word styles, only bold / italic runs and tables: a title, an italic subtitle, a one-cell "ग्रन्थ-परिचय" box, eight "... खण्डः (खण्ड N: विषय)"
 headings, and for every verse: "श्लोक N" / a one-cell table holding the two lines of the verse / "पदच्छेदः:" paragraph / a two-column word-meaning table /
 the Hindi sense; the colophon (परिशिष्टम्) at the end has the same shape. 76 verses, 153 tables, no pictures, no footnotes. Mapping (master.css classes):
 
-    title page    cover-Book-Name / cover-subtitle (the two italic lines), then the trust's logo (image/lomashishiksha-1.png) and cover-Publisher-Note
-                  "कल्याण सेवा ट्रस्ट" (as in नारदीयशिक्षा / नीतिशतकं)
+    title page    cover-Book-Name / cover-subtitle (the two italic lines), then the Swadhyay logo (image/swadhyay-logo.webp) and cover-Publisher-Note
+                  "स्वाध्याय" (as in नारदीयशिक्षा / नीतिशतकं)
     intro box     Heading "ग्रन्थ-परिचय एवं विषय-संक्षेप" + Normal
     खण्ड heading  Heading "प्रथमः खण्डः" (id Chapter_N, one reader page each) + Sub-Heading "खण्ड १: ग्रन्थप्रतिज्ञा, ..."; परिशिष्टम् -> Heading
     "श्लोक N"      Sub-Heading-2
@@ -32,9 +32,9 @@ import build_panini_shiksha as b  # noqa: E402  (its run / paragraph helpers)
 TITLE = "सामवेदीया लोमशी शिक्षा"
 NAME = TITLE
 OUT = b.BOOKS / (NAME + ".html")
-PUBLISHER = "कल्याण सेवा ट्रस्ट"
-LOGO = "lomashishiksha-1.png"
-LOGO_SRC = "neetishatakn-1.png"                         # the trust's logo, the picture the other trust books carry on the title page
+PUBLISHER = "स्वाध्याय"
+LOGO = "swadhyay-logo.webp"
+LOGO_SRC = "swadhyay-logo.webp"                         # the Swadhyay logo, the picture the other trust books carry on the title page
 HEAD = b.HEAD.replace("<title>%s</title>" % b.NAME, "<title>%s</title>" % TITLE)
 
 

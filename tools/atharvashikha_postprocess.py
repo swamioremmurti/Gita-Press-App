@@ -9,7 +9,7 @@ atharvashikha_postprocess.py -- tidy the converter's output for "अथर्व
 
 Same treatment as neeti_shatakam_postprocess.py (re-running is safe, it is meant to run on a fresh conversion):
   * title page: the converter drops the opening verse of the Word file; the page becomes title, [2 blank lines], the verse, [2 blank lines],
-    logo (100px, centred), "कल्याण सेवा ट्रस्ट" (the book has no author);
+    logo (100px, centred), "स्वाध्याय" (the book has no author);
   * the भूमिका: the Word file has it as plain text under an empty heading that holds the logo; it becomes the chapter "भूमिका" (one reader page);
     its four numbered headings are Inner-Headings;
   * the labels of the commentary ("अन्वय:", "अन्वय एवं पदच्छेद:", "भावार्थ:") are bold lines (TXT-Bold);
@@ -23,10 +23,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BOOK = ROOT / "Gita Press Books" / "Gita Press Books" / "अथर्वशिखोपनिषत्.html"
 DATA_JS = ROOT / "swadhyay-data.js"
-PUBLISHER = "कल्याण सेवा ट्रस्ट"
+PUBLISHER = "स्वाध्याय"
 OPENING = ["ओङ्कारार्थतया भातं तुर्योङ्काराग्रभासुरम् ।", "तुर्यतुर्यंत्रिपाद्रामं स्वमात्रं कलयेऽन्वहम् ॥"]
 GAP = '<p class="TXT" style="margin:0">&nbsp;</p>\n\t\t\t' * 2
-IMG = "image/atharvashikhopanishat-1.png"
+IMG = "image/swadhyay-logo.webp"
 LOGO_P = re.compile(r'\s*<p class="TXT" style="text-align:center;[^"]*"><img src="' + re.escape(IMG) + r'"[^>]*></p>')
 LABELS = ("अन्वय:", "अन्वय एवं पदच्छेद:", "भावार्थ:")
 

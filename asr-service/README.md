@@ -1,6 +1,6 @@
-# Kalyan Sanskrit speech service
+# Swadhyay Sanskrit speech service
 
-Recognises a recited Sanskrit shloka for the Kalyan Gita LMS ("बोलकर जाँचें"), using AI4Bharat's **IndicConformer (Sanskrit)**
+Recognises a recited Sanskrit shloka for the Swadhyay Gita LMS ("बोलकर जाँचें"), using AI4Bharat's **IndicConformer (Sanskrit)**
 run as ONNX on **CPU only** (no GPU needed). `app.py` is the web service, `featurizer.py` makes the log-mel features (numpy,
 no torch). The model is baked into the container image (`model/`), so a cold start does not download anything.
 
@@ -40,7 +40,7 @@ To try it on this computer: `node tools/asr/run_local.js` -> http://localhost:51
        gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com
 
 3. **Pick a secret** -- a long random string, the same one goes into Vercel. Keep it out of files and chat logs.
-4. **Deploy** from the Kalyan repo root (`.gcloudignore` makes sure `model/` is uploaded):
+4. **Deploy** from the Swadhyay repo root (`.gcloudignore` makes sure `model/` is uploaded):
 
        gcloud run deploy kalyan-asr --source asr-service --region asia-south1 --memory 4Gi --cpu 2 --concurrency 2 --max-instances 3 --timeout 120 --allow-unauthenticated --set-env-vars ALLOWED_ORIGINS=https://www.kalyanseva.com,ASR_SHARED_SECRET=THE_SECRET
 

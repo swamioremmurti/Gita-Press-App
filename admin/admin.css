@@ -1,6 +1,6 @@
 @font-face { font-family: 'NotoSerifDevanagari'; src: url('/fonts/NotoSerifDevanagari-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; ascent-override: 90%; descent-override: 32%; line-gap-override: 0%; }
 @font-face { font-family: 'NotoSerifDevanagari'; src: url('/fonts/NotoSerifDevanagari-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; ascent-override: 90%; descent-override: 32%; line-gap-override: 0%; }
-/* Kalyan admin panel. Plain CSS, no build step. Colours are tokens on :root; dark mode redefines them. */
+/* Swadhyay admin panel. Plain CSS, no build step. Colours are tokens on :root; dark mode redefines them. */
 :root {
   --bg: #f5f3ef; --surface: #ffffff; --surface-2: #faf8f5; --line: #e6e0d8; --line-strong: #d3cabd;
   --text: #231f1c; --muted: #6b635b; --faint: #968d83;
@@ -43,7 +43,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .main { margin-left: var(--sidebar-w); flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .brand { display: flex; align-items: center; gap: 10px; padding: 16px 16px 12px; color: var(--text); }
 .brand:hover { text-decoration: none; }
-.brand-mark { width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-size: 20px; }
+.brand-mark { width: 40px; height: 36px; flex-shrink: 0; display: inline-block; background: url('/assets/brand/swadhyay-icon-192.png') no-repeat center / contain; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-text small { color: var(--muted); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
 #nav { padding: 4px 10px 10px; flex: 1; }

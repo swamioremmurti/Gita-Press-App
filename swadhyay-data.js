@@ -5147,7 +5147,7 @@ var SWADHYAY_BOOKS_RAW = [
         "author":  "कौटिल्य विष्णुगुप्त (चाणक्य)",
         "tikakar":  "",
         "translator":  "",
-        "publisher":  "कल्याण सेवा ट्रस्ट",
+        "publisher":  "स्वाध्याय",
         "sizeKB":  382.8
     },
     {
@@ -5156,7 +5156,7 @@ var SWADHYAY_BOOKS_RAW = [
         "author":  "भर्तृहरि",
         "tikakar":  "",
         "translator":  "",
-        "publisher":  "कल्याण सेवा ट्रस्ट",
+        "publisher":  "स्वाध्याय",
         "sizeKB":  176.2
     },
     {
@@ -5174,7 +5174,7 @@ var SWADHYAY_BOOKS_RAW = [
         "author":  "",
         "tikakar":  "",
         "translator":  "",
-        "publisher":  "कल्याण सेवा ट्रस्ट",
+        "publisher":  "स्वाध्याय",
         "sizeKB":  39
     },
     {
@@ -5516,7 +5516,7 @@ var SWADHYAY_BOOKS_RAW = [
         "author":  "",
         "tikakar":  "",
         "translator":  "",
-        "publisher":  "कल्याण सेवा ट्रस्ट",
+        "publisher":  "स्वाध्याय",
         "sizeKB":  487.3
     },
     {
@@ -5525,7 +5525,7 @@ var SWADHYAY_BOOKS_RAW = [
         "author":  "",
         "tikakar":  "",
         "translator":  "",
-        "publisher":  "कल्याण सेवा ट्रस्ट",
+        "publisher":  "स्वाध्याय",
         "sizeKB":  230.6
     },
     {
@@ -5543,7 +5543,7 @@ var SWADHYAY_BOOKS_RAW = [
         "author":  "",
         "tikakar":  "",
         "translator":  "",
-        "publisher":  "कल्याण सेवा ट्रस्ट",
+        "publisher":  "स्वाध्याय",
         "sizeKB":  51.8
     },
     {
@@ -5552,7 +5552,7 @@ var SWADHYAY_BOOKS_RAW = [
         "author":  "",
         "tikakar":  "",
         "translator":  "",
-        "publisher":  "कल्याण सेवा ट्रस्ट",
+        "publisher":  "स्वाध्याय",
         "sizeKB":  117.1
     },
     {
@@ -5561,7 +5561,7 @@ var SWADHYAY_BOOKS_RAW = [
         "author":  "",
         "tikakar":  "",
         "translator":  "",
-        "publisher":  "कल्याण सेवा ट्रस्ट",
+        "publisher":  "स्वाध्याय",
         "sizeKB":  81.5
     },
     {
@@ -5570,7 +5570,7 @@ var SWADHYAY_BOOKS_RAW = [
         "author":  "जगद्गुरु आदि शंकराचार्य",
         "tikakar":  "",
         "translator":  "",
-        "publisher":  "कल्याण सेवा ट्रस्ट",
+        "publisher":  "स्वाध्याय",
         "stotra":  "guru",
         "swith_arth":  "yes",
         "arth_hide":  "stotra-arth*",
@@ -5582,7 +5582,7 @@ var SWADHYAY_BOOKS_RAW = [
         "author":  "जगद्गुरु आदि शंकराचार्य",
         "tikakar":  "",
         "translator":  "",
-        "publisher":  "कल्याण सेवा ट्रस्ट",
+        "publisher":  "स्वाध्याय",
         "stotra":  "devi",
         "swith_arth":  "yes",
         "arth_hide":  "stotra-arth*",
@@ -5621,7 +5621,7 @@ var SWADHYAY_BOOKS_RAW = [
         "author":  "",
         "tikakar":  "",
         "translator":  "",
-        "publisher":  "कल्याण सेवा ट्रस्ट",
+        "publisher":  "स्वाध्याय",
         "stotra":  "devi",
         "swith_arth":  "yes",
         "arth_hide":  "stotra-arth*",
@@ -5633,7 +5633,7 @@ var SWADHYAY_BOOKS_RAW = [
         "author":  "",
         "tikakar":  "",
         "translator":  "",
-        "publisher":  "कल्याण सेवा ट्रस्ट",
+        "publisher":  "स्वाध्याय",
         "stotra":  "ganesha",
         "swith_arth":  "yes",
         "arth_hide":  "stotra-arth*",
@@ -5645,7 +5645,7 @@ var SWADHYAY_BOOKS_RAW = [
         "author":  "श्रीमद् वासुदेवानन्दसरस्वती (टेंबे स्वामी)",
         "tikakar":  "",
         "translator":  "",
-        "publisher":  "कल्याण सेवा ट्रस्ट",
+        "publisher":  "स्वाध्याय",
         "stotra":  "guru",
         "swith_arth":  "yes",
         "arth_hide":  "stotra-arth*",
@@ -5657,7 +5657,7 @@ var SWADHYAY_BOOKS_RAW = [
         "author":  "",
         "tikakar":  "",
         "translator":  "",
-        "publisher":  "कल्याण सेवा ट्रस्ट",
+        "publisher":  "स्वाध्याय",
         "stotra":  "devi",
         "swith_arth":  "yes",
         "arth_hide":  "stotra-arth*",
@@ -5669,7 +5669,7 @@ var SWADHYAY_BOOKS_RAW = [
         "author":  "आदि शंकराचार्य",
         "tikakar":  "",
         "translator":  "",
-        "publisher":  "कल्याण सेवा ट्रस्ट",
+        "publisher":  "स्वाध्याय",
         "stotra":  "ganesha",
         "swith_arth":  "yes",
         "arth_hide":  "stotra-arth*",
@@ -5681,7 +5681,7 @@ var SWADHYAY_BOOKS_RAW = [
         "author":  "",
         "tikakar":  "",
         "translator":  "",
-        "publisher":  "कल्याण सेवा ट्रस्ट",
+        "publisher":  "स्वाध्याय",
         "stview":  "yes",
         "swith_arth":  "yes",
         "arth_hide":  "stotra-arth*",
@@ -5749,7 +5749,7 @@ var SWADHYAY_BOOKS_RAW = [
         "author":  "",
         "tikakar":  "",
         "translator":  "",
-        "publisher":  "कल्याण सेवा ट्रस्ट",
+        "publisher":  "स्वाध्याय",
         "sizeKB":  96.8
     },
     {
@@ -5787,5 +5787,32 @@ var SWADHYAY_BOOKS_RAW = [
         "translator":  "",
         "publisher":  "गीताप्रेस",
         "sizeKB":  2331.2
+    },
+    {
+        "file":  "काशी-दर्शन.html",
+        "category":  "Teerth Sthal",
+        "author":  "",
+        "tikakar":  "",
+        "translator":  "",
+        "publisher":  "गीताप्रेस",
+        "sizeKB":  857.8
+    },
+    {
+        "file":  "श्रीशिवमहापुराण.html",
+        "category":  "Purans",
+        "author":  "",
+        "tikakar":  "",
+        "translator":  "",
+        "publisher":  "गीताप्रेस",
+        "sizeKB":  15361.8
+    },
+    {
+        "file":  "पंचांग-पूजन-पद्धति.html",
+        "category":  "Nitya Puja evam Karmakand",
+        "author":  "",
+        "tikakar":  "",
+        "translator":  "",
+        "publisher":  "गीताप्रेस",
+        "sizeKB":  305.7
     }
 ];

@@ -61,7 +61,7 @@ def main():
     src, slug = sys.argv[1:3]
     items = S.body_items(zipfile.ZipFile(src).read("word/document.xml").decode("utf8"))
     st = {"slug": slug, "category": "", "libraryCategory": "Upanishad", "author": "", "title": "आत्मोपनिषद्",
-          "invocation": "", "subtitle": "", "publisher": "कल्याण सेवा ट्रस्ट", "audio": "", "intro": [], "verses": [], "closing": ""}
+          "invocation": "", "subtitle": "", "publisher": "स्वाध्याय", "audio": "", "intro": [], "verses": [], "closing": ""}
     first = items[0][1].strip()
     assert first.startswith("॥") and "आत्मोपनिषत्" in first, first
     st["invocation"] = first

@@ -258,7 +258,7 @@
     A.q('#pageTitle').textContent = title;
     A.q('#pageSub').textContent = sub || '';
     A.q('#pageActions').innerHTML = render(actions || '');
-    document.title = title + ' · Kalyan Admin';
+    document.title = title + ' · Swadhyay Admin';
   };
   /* A fresh #view element per page, so listeners from the previous page cannot fire on the new one. */
   A.freshView = function (full) {
@@ -313,7 +313,7 @@
     A.q('#app').hidden = true;
     var layer = A.q('#layer');
     layer.innerHTML = render(html`<div class="login-wrap"><form class="card login-card" id="loginForm">
-      <div class="brand-mark">ॐ</div><h1 style="font-size:21px">Kalyan admin</h1>
+      <div class="brand-mark" aria-hidden="true"></div><h1 style="font-size:21px">Swadhyay admin</h1>
       <p class="muted" style="margin:4px 0 18px">Sign in with an administrator or editor account.</p>
       ${message ? html`<div class="notice bad" style="margin-bottom:12px">${message}</div>` : ''}
       <div class="field"><label for="le">Email</label><input type="text" id="le" autocomplete="username" required></div>

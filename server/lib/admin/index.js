@@ -116,7 +116,7 @@ async function backup(ctx) {
   await audit(ctx.user, 'backup.download', '', '');
   ctx.res.writeHead(200, {
     'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store',
-    'Content-Disposition': 'attachment; filename="kalyan-admin-backup-' + new Date().toISOString().slice(0, 10) + '.json"'
+    'Content-Disposition': 'attachment; filename="swadhyay-admin-backup-' + new Date().toISOString().slice(0, 10) + '.json"'
   });
   ctx.res.end(JSON.stringify(out));
 }

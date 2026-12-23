@@ -11,7 +11,7 @@ neeti_shatakam_postprocess.py -- tidy the converter's output for "नीति�
 
 What it fixes (re-running is safe, it is meant to run on a fresh conversion -- same idea as chanakya_niti_postprocess.py):
   * the title page: the converter drops the opening verse ("दिक्कालाद्य...") that stands under the title in the Word file; the page becomes
-    title, [2 blank lines], the verse, [2 blank lines], author, logo (100px, centred), "कल्याण सेवा ट्रस्ट";
+    title, [2 blank lines], the verse, [2 blank lines], author, logo (100px, centred), "स्वाध्याय";
   * the भूमिका: the Word file has it as plain text under an empty heading that holds the logo; it becomes the chapter "भूमिका" (one reader page),
     its four numbered headings are Inner-Headings (they neither split the page nor appear in the contents), the signature is right-aligned;
   * verse numbers: "॥ १॥" -> "॥ १ ॥".
@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BOOK = ROOT / "Gita Press Books" / "Gita Press Books" / "नीतिशतकं.html"
-PUBLISHER = "कल्याण सेवा ट्रस्ट"
+PUBLISHER = "स्वाध्याय"
 OPENING = ["दिक्कालाद्यनवच्छिन्नानन्तचिन्मात्रमूर्तये ।", "स्वानुभूत्येकमानाय नमः शान्ताय तेजसे ॥"]
 GAP = '<p class="TXT" style="margin:0">&nbsp;</p>\n\t\t\t' * 2
 LOGO_P = re.compile(r'\s*<p class="TXT" style="text-align:center;[^"]*"><img src="image/neetishatakn-1\.png"[^>]*></p>')
@@ -49,7 +49,7 @@ def main():
         s = s[:am.start()] + s[am.end():]
         i = s.index("</p>", s.index('class="cover-Book-Name"')) + 4
         verses = "\n\t\t\t" + GAP + "".join('<p class="Shlok">%s</p>\n\t\t\t' % v for v in OPENING) + GAP + author
-        logo = ('\n\t\t\t<p class="TXT" style="text-align:center;text-indent:0;margin:1em 0"><img src="image/neetishatakn-1.png" alt="%s" '
+        logo = ('\n\t\t\t<p class="TXT" style="text-align:center;text-indent:0;margin:1em 0"><img src="image/swadhyay-logo.webp" alt="%s" '
                 'style="display:block;width:100px;max-width:100%%;height:auto;margin:1em auto"></p>'
                 '\n\t\t\t<p class="cover-Publisher-Note">%s</p>' % (PUBLISHER, PUBLISHER))
         s = s[:i] + verses + logo + s[i:]
@@ -58,7 +58,7 @@ def main():
     s = re.sub(r"(॥ [०-९]+)॥</p>", r"\1 ॥</p>", s)
 
     BOOK.write_text(s, encoding="utf-8", newline="")
-    print("verse numbers:", len(re.findall(r"॥ [०-९]+ ॥</p>", s)), " Inner-Headings:", s.count('class="Inner-Heading"'), " logos:", s.count("neetishatakn-1.png"))
+    print("verse numbers:", len(re.findall(r"॥ [०-९]+ ॥</p>", s)), " Inner-Headings:", s.count('class="Inner-Heading"'), " logos:", s.count("swadhyay-logo.webp"))
 
 
 if __name__ == "__main__":

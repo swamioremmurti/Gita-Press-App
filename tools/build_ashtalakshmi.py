@@ -2,13 +2,13 @@
 # -*- coding: utf-8 -*-
 """
 build_ashtalakshmi.py -- import "श्रीअष्टलक्ष्मीमहामन्त्रम्" (ऋषि, छन्द, देवता, करन्यास, अङ्गन्यास, ध्यान श्लोक एवं हिन्दी अर्थ सहित; नौ खण्ड --
-श्रीलक्ष्मीनारायण और आठ लक्ष्मी) from "Shree_Ashtalakshmi_MahaMantram.docx" into the library as a कल्याण सेवा ट्रस्ट book (category स्तोत्र एवं नामावली).
+श्रीलक्ष्मीनारायण और आठ लक्ष्मी) from "Shree_Ashtalakshmi_MahaMantram.docx" into the library as a स्वाध्याय book (category स्तोत्र एवं नामावली).
 
 The docx has no real Word styles, only tables (the headings, the verses) and paragraphs, so everything is read as a stream of lines and sorted by what the
 line is.  Mapping (master.css classes only):
 
-    title page    cover-Shri-Hari (the two invocations) / cover-Book-Name / cover-subtitle, then the trust's logo (image/ashtalakshmi-1.png) and
-                  cover-Publisher-Note "कल्याण सेवा ट्रस्ट" (as in नारदीयशिक्षा)
+    title page    cover-Shri-Hari (the two invocations) / cover-Book-Name / cover-subtitle, then the Swadhyay logo (image/swadhyay-logo.webp) and
+                  cover-Publisher-Note "स्वाध्याय" (as in नारदीयशिक्षा)
     "१. श्री…"     Heading, id Chapter_N, one reader page for each of the nine deities
     "॥ विनियोगः ॥" etc.   Sub-Heading (विनियोगः / करन्यासः एवं हृदयादि अङ्गन्यासः / ध्यानम् एवं हिन्दी भावार्थ / मूलमन्त्रम्)
     the विनियोग sentence  Normal;  "करन्यासः" / "हृदयादि अङ्गन्यासः"  TXT-Bold;  each न्यास line, ध्यान line, मूलमन्त्र  Shlok
@@ -27,9 +27,9 @@ import build_lomashi_shiksha as L  # noqa: E402  (its reader for paragraphs and 
 
 NAME = "श्रीअष्टलक्ष्मीमहामन्त्रम्"
 OUT = b.BOOKS / (NAME + ".html")
-PUBLISHER = "कल्याण सेवा ट्रस्ट"
-LOGO = "ashtalakshmi-1.png"
-LOGO_SRC = "neetishatakn-1.png"
+PUBLISHER = "स्वाध्याय"
+LOGO = "swadhyay-logo.webp"
+LOGO_SRC = "swadhyay-logo.webp"
 HEAD = b.HEAD.replace("<title>%s</title>" % b.NAME, "<title>%s</title>" % NAME)
 SUBS = {"विनियोगः": "vin", "करन्यासः एवं हृदयादि अङ्गन्यासः": "nyas", "ध्यानम् एवं हिन्दी भावार्थ": "dhyan", "मूलमन्त्रम्": "mool"}
 MEANING = re.compile(r"^(हिन्दी भावार्थ:|हिन्दी अर्थ:|अर्थ:)\s*(.*)$")

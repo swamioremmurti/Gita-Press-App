@@ -97,7 +97,7 @@
         var t = val('ptitle').trim(), b = val('pbody').trim(), image = pic ? pic.url : '';
         A.q('#pprev', view).innerHTML = html`<div style="display:flex;gap:10px;align-items:flex-start">
           <span style="width:22px;height:22px;border-radius:50%;background:#a51512;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:0 0 auto">🔔</span>
-          <div style="min-width:0"><div class="small muted">Kalyan Seva · now</div>
+          <div style="min-width:0"><div class="small muted">Swadhyay · now</div>
             <div style="font-weight:600;margin-top:2px">${t || 'Title'}</div>
             <div class="small" style="margin-top:2px;white-space:pre-wrap;color:var(--muted)">${b || 'Your message appears here'}</div>
             ${image ? html`<img src="${image}" alt="" style="margin-top:8px;max-width:100%;max-height:150px;border-radius:8px;display:block">` : ''}</div></div>`.s;

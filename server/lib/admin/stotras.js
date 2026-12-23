@@ -135,7 +135,7 @@ async function create(ctx) {
   const file = books.fileNameFor(v.st.title, taken);
   const parts = F.buildHtml(v.st);
   const raw = {
-    category: F.LIBRARY_CATEGORY, author: v.author, tikakar: '', translator: '', publisher: v.st.publisher || 'कल्याण सेवा ट्रस्ट',
+    category: F.LIBRARY_CATEGORY, author: v.author, tikakar: '', translator: '', publisher: v.st.publisher || 'स्वाध्याय',
     swith_arth: 'yes', arth_hide: F.ARTH_HIDE, sizeKB: fileSize(parts.html), createdAt: Date.now()
   };
   await books.upsertState(file, { enabled: true, raw, overrides: { title: v.st.title, stotra: v.category, isGitaPress: false } });

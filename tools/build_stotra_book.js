@@ -20,7 +20,7 @@ function entryText(file, st, sizeKB) {
   const lib = st.libraryCategory || '';
   const rows = [
     ['file', file], ['category', lib || F.LIBRARY_CATEGORY], ['author', st.author || ''], ['tikakar', ''], ['translator', ''],
-    ['publisher', st.publisher || 'कल्याण सेवा ट्रस्ट'], lib ? ['stview', 'yes'] : ['stotra', st.category || 'other'], ['swith_arth', 'yes'], ['arth_hide', F.ARTH_HIDE]
+    ['publisher', st.publisher || 'स्वाध्याय'], lib ? ['stview', 'yes'] : ['stotra', st.category || 'other'], ['swith_arth', 'yes'], ['arth_hide', F.ARTH_HIDE]
   ].map(([k, v]) => '        ' + q(k) + ':  ' + q(v) + ',\n').join('');
   return '    {\n' + rows + '        "sizeKB":  ' + sizeKB + '\n    }';
 }

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-build_nrisimha_chaturdashi.py -- import "नृसिंह चतुर्दशी" (a कल्याण सेवा ट्रस्ट original) from its Word file.
+build_nrisimha_chaturdashi.py -- import "नृसिंह चतुर्दशी" (a स्वाध्याय original) from its Word file.
 
   Word                                   -> book (master.css classes only)
-  Title, picture, invocation             -> title page, closed by the trust's logo and name
+  Title, picture, invocation             -> title page, closed by the Swadhyay logo and name
   heading 1 + the first heading 2        -> one two-line Heading
   heading 2                              -> Heading (a reader chapter); "प्रतिवर्ष सङ्कल्प" -> Sub-Heading
   Shlok style / "ShlokChar" lines        -> Shlok, one paragraph a line;  shloka-end between two verses
@@ -33,8 +33,8 @@ NAME = "नृसिंह चतुर्दशी"
 BOOKS = ROOT / "Gita Press Books" / "Gita Press Books"
 OUT = BOOKS / (NAME + ".html")
 ART = "image/nrisimha-chaturdashi-1.webp"
-LOGO = "image/nrisimha-chaturdashi-logo.png"
-TRUST = "कल्याण सेवा ट्रस्ट"
+LOGO = "image/swadhyay-logo.webp"
+TRUST = "स्वाध्याय"
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
 HEAD = """<!DOCTYPE html>
@@ -271,7 +271,7 @@ def main():
         if buf.tell() <= 300 * 1024:
             break
     write(BOOKS / ART, buf.getvalue())
-    write(BOOKS / LOGO, (BOOKS / "image" / "chaanaky-neeti-1.png").read_bytes())
+    write(BOOKS / LOGO, (BOOKS / "image" / "swadhyay-logo.webp").read_bytes())
     write(OUT, out.encode("utf-8"))
     print("wrote", OUT.name, "| %.1f KB | pages %d | picture %dx%d %.0f KB" % (len(out.encode("utf-8")) / 1024, len(pages), im.width, im.height, buf.tell() / 1024))
     counts = {}

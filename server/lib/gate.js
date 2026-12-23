@@ -13,7 +13,7 @@ const gatePage = require('./gate-page');
 const COOKIE = 'kalyan_gate';
 const MAX_AGE = 60 * 60 * 24 * 30;
 // what the "coming soon" page itself needs
-const OPEN = /^\/(assets\/gate\/|fonts\/|assets\/logo-mark\.svg$|assets\/favicon-[^/]*$|assets\/apple-touch-icon\.png$)/;
+const OPEN = /^\/(assets\/gate\/|fonts\/|assets\/brand\/)/;
 
 const HEX = (buf) => Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('');
 async function token(password) {

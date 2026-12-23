@@ -2,13 +2,13 @@
 # -*- coding: utf-8 -*-
 """
 build_kartaviryarjuna.py -- import "श्री कार्तवीर्यार्जुन मन्त्र 1" (भाग - १) (संस्कृत मूल श्लोक एवं सविस्तार हिन्दी अर्थ सहित: ध्यान, विनियोग एवं न्यास, बीजमन्त्र-सहित
-मन्त्रात्मक श्लोक) from "Kartaviryarjuna_Mantra_Part_1_Hindi_Meaning.docx" into the library as a कल्याण सेवा ट्रस्ट book (category स्तोत्र एवं नामावली).
+मन्त्रात्मक श्लोक) from "Kartaviryarjuna_Mantra_Part_1_Hindi_Meaning.docx" into the library as a स्वाध्याय book (category स्तोत्र एवं नामावली).
 
 The docx has no Word styles, only tables and plain paragraphs.  Every verse is a one-row table: a cell with the line "श्लोक N" and the verse lines, and a cell with
 "हिन्दी भावार्थ: ...".  The "श्लोक N" label lines are NOT carried over (the verse's own closing number "॥ N॥" stays).  Mapping (master.css classes only):
 
-    title page    cover-Shri-Hari (invocation, one line each) / cover-Book-Name / cover-subtitle (भाग - १, what it contains), the trust's logo
-                  (image/kartaviryarjuna-1.png) and cover-Publisher-Note "कल्याण सेवा ट्रस्ट"
+    title page    cover-Shri-Hari (invocation, one line each) / cover-Book-Name / cover-subtitle (भाग - १, what it contains), the Swadhyay logo
+                  (image/swadhyay-logo.webp) and cover-Publisher-Note "स्वाध्याय"
     intro box     Heading "माहात्म्य एवं परिचय" + Normal
     "॥ अथ ... ॥"   Heading (id Chapter_N, one reader page each) + Sub-Heading (the "— ... —" line without the dashes)
     verse         Shlok, one paragraph per line;  meaning  Normal with span.strong label
@@ -26,9 +26,9 @@ import build_lomashi_shiksha as L  # noqa: E402  (its reader for paragraphs and 
 
 NAME = "श्री कार्तवीर्यार्जुन मन्त्र 1"
 OUT = b.BOOKS / (NAME + ".html")
-PUBLISHER = "कल्याण सेवा ट्रस्ट"
-LOGO = "kartaviryarjuna-1.png"
-LOGO_SRC = "neetishatakn-1.png"
+PUBLISHER = "स्वाध्याय"
+LOGO = "swadhyay-logo.webp"
+LOGO_SRC = "swadhyay-logo.webp"
 HEAD = b.HEAD.replace("<title>%s</title>" % b.NAME, "<title>%s</title>" % "श्री कार्तवीर्यार्जुन मन्त्र (भाग १)")
 
 

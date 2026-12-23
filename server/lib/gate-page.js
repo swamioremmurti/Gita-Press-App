@@ -30,9 +30,9 @@ module.exports = function gatePage({ error, next } = {}) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>कल्याण | Kalyan — जल्द ही आपके लिए</title>
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<title>स्वाध्याय | Swadhyay — जल्द ही आपके लिए</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/swadhyay-icon-32.png">
+<link rel="apple-touch-icon" href="/assets/brand/swadhyay-touch-180.png">
 <style>
 @font-face { font-family: 'NotoSerifDevanagari'; src: url('/fonts/NotoSerifDevanagari-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; size-adjust: 110%; ascent-override: 90%; descent-override: 32%; line-gap-override: 0%; } @font-face { font-family: 'NotoSerifDevanagari'; src: url('/fonts/NotoSerifDevanagari-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; size-adjust: 110%; ascent-override: 90%; descent-override: 32%; line-gap-override: 0%; }
 :root { --maroon: #8a1a14; --deep: #5a1810; --gold: #d9a441; --cream: #fbf3e4; --ink: #4a3326; }
@@ -45,8 +45,8 @@ body {
 }
 .hero { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 2rem 1.2rem 2rem; }
 .logo {
-  width: min(250px, 58vw); aspect-ratio: 358.2 / 242.36; background: var(--maroon);
-  -webkit-mask: url('/assets/gate/logo.svg') no-repeat center / contain; mask: url('/assets/gate/logo.svg') no-repeat center / contain;
+  width: min(420px, 86vw); aspect-ratio: 600 / 176;
+  background: url('/assets/brand/swadhyay-logo.webp') no-repeat center / contain;
 }
 .tagline { margin: .8rem 0 0; font-family: 'NotoSerifDevanagari', serif; color: var(--maroon); font-size: clamp(1.1rem, 2.4vw, 1.55rem); letter-spacing: .01em; }
 .orn { display: flex; align-items: center; gap: .6rem; margin: .7rem 0 1rem; color: var(--gold); }
@@ -105,7 +105,7 @@ svg .f { fill: currentColor; stroke: none; }
 </head>
 <body>
 <main class="hero">
-  <div class="logo" role="img" aria-label="कल्याण सेवा ट्रस्ट"></div>
+  <div class="logo" role="img" aria-label="स्वाध्याय"></div>
   <p class="tagline">सनातन ज्ञान, सदैव आपके साथ</p>
   <div class="orn" aria-hidden="true"><i></i></div>
   <h1>जल्द ही आपके लिए</h1>
@@ -121,7 +121,7 @@ svg .f { fill: currentColor; stroke: none; }
     <button class="go" type="submit">प्रवेश करें &nbsp;›</button>
   </form>
 </main>
-<section class="strip" aria-label="कल्याण में">
+<section class="strip" aria-label="स्वाध्याय में">
   <ul>${FEATURES.map((f) => '<li><span class="ic">' + ICON[f[0]] + '</span><b>' + f[1] + '</b><small>' + f[2] + '</small></li>').join('')}</ul>
 </section>
 <script>

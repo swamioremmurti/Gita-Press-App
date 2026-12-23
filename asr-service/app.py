@@ -1,15 +1,15 @@
-"""Kalyan Sanskrit speech service -- recognises a recited shloka with AI4Bharat's IndicConformer (Sanskrit) run as ONNX.
+"""Swadhyay Sanskrit speech service -- recognises a recited shloka with AI4Bharat's IndicConformer (Sanskrit) run as ONNX.
 
     GET  /health       { ready, loading, model }       -- cheap; the website calls it to wake the service before a learner speaks
     POST /transcribe   body = a 16-bit mono WAV, 16 kHz (the page makes it) ; header  Authorization: Bearer <token>
                        -> { text, seconds, ms }
 
-The token is minted by the Kalyan website (/api/asr-token) and checked here with a shared secret, so only the site's learners
+The token is minted by the Swadhyay website (/api/asr-token) and checked here with a shared secret, so only the site's learners
 can use the service and the site can rate-limit them. The model is downloaded from a Hugging Face model repo when the
 service starts (so waking a sleeping Space reloads it) and then kept in memory.
 
 Environment (Space secrets / variables)
-    MODEL_REPO       the HF repo that holds model.onnx, config.json, vocab.json   (e.g. "kalyanseva/sanskrit-asr-onnx")
+    MODEL_REPO       the HF repo that holds model.onnx, config.json, vocab.json   (e.g. "swadhyay/sanskrit-asr-onnx")
     HF_TOKEN         only if that repo is private
     ASR_SHARED_SECRET  same value as the website's ASR_SHARED_SECRET
     ALLOWED_ORIGINS  comma-separated web origins allowed to call (e.g. "https://swadhyay.app,http://localhost:5174")
@@ -43,7 +43,7 @@ STUB = os.environ.get("ASR_STUB", "")
 MAX_SECONDS = float(os.environ.get("MAX_SECONDS", "75"))
 ORIGINS = [o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "").split(",") if o.strip()]
 
-app = FastAPI(title="Kalyan Sanskrit ASR")
+app = FastAPI(title="Swadhyay Sanskrit ASR")
 app.add_middleware(CORSMiddleware, allow_origins=ORIGINS or ["*"], allow_methods=["GET", "POST", "OPTIONS"],
                    allow_headers=["authorization", "content-type"], max_age=600)
 

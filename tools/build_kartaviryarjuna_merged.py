@@ -5,7 +5,7 @@ build_kartaviryarjuna_merged.py -- "श्री कार्तवीर्य�
 
 It builds the two parts, joins their reader pages under one new title page, then removes the two part files and their catalogue entries.
 
-  * title page: the invocations, the title, "(भाग - १ एवं भाग - २)", the two contents lines, the trust's logo and publisher
+  * title page: the invocations, the title, "(भाग - १ एवं भाग - २)", the two contents lines, the Swadhyay logo and publisher
   * the two introduction pages become "भाग - १ : माहात्म्य एवं परिचय" and "भाग - २ : माहात्म्य एवं विधान"
   * every other page and heading is kept as it was; भाग २'s chapter ids continue after भाग १'s
 
@@ -23,8 +23,8 @@ TOOLS = Path(__file__).resolve().parent
 NAME = "श्री कार्तवीर्यार्जुन मन्त्र"
 P1 = "श्री कार्तवीर्यार्जुन मन्त्र 1"
 P2 = "श्री कार्तवीर्यार्जुन मन्त्र 2"
-PUBLISHER = "कल्याण सेवा ट्रस्ट"
-LOGO = "kartaviryarjuna-1.png"
+PUBLISHER = "स्वाध्याय"
+LOGO = "swadhyay-logo.webp"
 SEC = re.compile(r'<section class="epub-page" data-page="\d+">(.*?)</section>', re.S)
 
 

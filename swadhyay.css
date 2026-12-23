@@ -133,14 +133,16 @@ body:not(.is-home) #viewRoot { padding-top: var(--topbar-h); }
 .topbar.scrolled .topbar-left { color: var(--accent); }
 .logo-link { display: inline-flex; align-items: center; color: inherit; text-decoration: none; cursor: pointer; }
 .logo-mark {
-  display: inline-block; width: 90px; height: 36px; flex-shrink: 0;
-  background-color: currentColor; transition: width .25s ease, height .25s ease;
-  -webkit-mask: url('assets/logo-mark.svg') no-repeat center / contain;
-  mask: url('assets/logo-mark.svg') no-repeat center / contain;
+  display: inline-block; width: 126px; height: 37px; flex-shrink: 0; transition: width .25s ease, height .25s ease;
+  background: url('assets/brand/swadhyay-logo.webp') no-repeat center / contain;
 }
+/* cream lettering on the dark theme; over the hero picture a soft halo keeps the logo readable */
+:root[data-theme="dark"] .logo-mark { background-image: url('assets/brand/swadhyay-logo-dark.webp'); }
+.topbar:not(.scrolled) .logo-mark { filter: drop-shadow(0 0 3px rgba(255, 248, 232, .95)) drop-shadow(0 0 9px rgba(255, 244, 220, .85)); }
+:root[data-theme="dark"] .topbar:not(.scrolled) .logo-mark { filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .75)); }
 @media (min-width: 861px) {
   /* desktop: logo starts oversized over the transparent hero, then shrinks to fit the bar on scroll */
-  .topbar:not(.scrolled) .logo-mark { width: 110px; height: 44px; margin-top: 20px; }
+  .topbar:not(.scrolled) .logo-mark { width: 184px; height: 54px; margin-top: 18px; }
 }
 
 /* transparent (unscrolled, home) control styling */

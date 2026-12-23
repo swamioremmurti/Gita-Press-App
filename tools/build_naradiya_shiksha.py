@@ -10,7 +10,7 @@ style as Heading3), Shlok (the mantra, one paragraph with a line break between i
 Hindi sense and the discussion), 2 tables; no pictures, no footnotes. Mapping (master.css classes only):
 
     title page    cover-Book-Name / cover-subtitle / cover-Author-Name (the two lines of the "परम्परागत ..." note) / cover-Publisher-Note (structure and date),
-                  then the trust's logo (image/naradiyashiksha-1.png) and cover-Publisher-Note "कल्याण सेवा ट्रस्ट" (the publisher, as in नीतिशतकं)
+                  then the Swadhyay logo (image/swadhyay-logo.webp) and cover-Publisher-Note "स्वाध्याय" (the publisher, as in नीतिशतकं)
     Heading1      Heading, id Chapter_N, one reader page each;  "अध्याय 1  स्वरविज्ञान ..." -> "अध्याय १ — स्वरविज्ञान ..."
     Heading2      Sub-Heading ("प्रपाठक १, कण्डिका १ — मूल इकाइयाँ १४" and the section titles of the भूमिका); "विस्तृत विवेचन" / "अध्ययन प्रश्न" -> Sub-Heading-2
     Shlok         Shlok, one paragraph per line ("।।" -> "॥")
@@ -31,9 +31,9 @@ import build_panini_shiksha as b  # noqa: E402  (its docx reader and inline-run 
 ROOT = b.ROOT
 BOOKS = b.BOOKS
 NAME = "नारदीयशिक्षा"
-PUBLISHER = "कल्याण सेवा ट्रस्ट"
-LOGO = "naradiyashiksha-1.png"                          # the trust's logo: the picture the other trust books (नीतिशतकं ...) carry on the title page
-LOGO_SRC = "neetishatakn-1.png"
+PUBLISHER = "स्वाध्याय"
+LOGO = "swadhyay-logo.webp"                          # the Swadhyay logo: the picture the other trust books (नीतिशतकं ...) carry on the title page
+LOGO_SRC = "swadhyay-logo.webp"
 TITLE = "नारदीय शिक्षा"
 OUT = BOOKS / (NAME + ".html")
 HEAD = b.HEAD.replace("<title>%s</title>" % b.NAME, "<title>%s</title>" % TITLE)

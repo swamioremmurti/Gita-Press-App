@@ -40,7 +40,7 @@ def main():
     if len(sys.argv) < 4:
         raise SystemExit(__doc__)
     src, slug, cat = sys.argv[1:4]
-    publisher = sys.argv[4] if len(sys.argv) > 4 else "कल्याण सेवा ट्रस्ट"
+    publisher = sys.argv[4] if len(sys.argv) > 4 else "स्वाध्याय"
     author = sys.argv[5] if len(sys.argv) > 5 else ""
     invocation = sys.argv[6] if len(sys.argv) > 6 else "॥ श्री गणेशाय नमः ॥"
     items = S.body_items(zipfile.ZipFile(src).read("word/document.xml").decode("utf8"))

@@ -114,7 +114,7 @@
   });
 
   function Editor(view, cats, file, loaded) {
-    var base = loaded ? loaded.stotra : { title: '', invocation: '॥ श्री ॥', subtitle: '', author: '', publisher: 'कल्याण सेवा ट्रस्ट', category: cats[0] ? cats[0].key : '', intro: [], verses: [], closing: '' };
+    var base = loaded ? loaded.stotra : { title: '', invocation: '॥ श्री ॥', subtitle: '', author: '', publisher: 'स्वाध्याय', category: cats[0] ? cats[0].key : '', intro: [], verses: [], closing: '' };
     var st = {
       title: base.title, audio: base.audio || '', invocation: base.invocation || '', subtitle: base.subtitle || '', author: base.author || '', publisher: base.publisher || '', category: base.category || '',
       closing: base.closing || '',
