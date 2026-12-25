@@ -3798,6 +3798,12 @@
   // tracking (for exact last-read-position resume), highlight re-application on load,
   // and a selection popup offering "Highlight" + "Copy". Talks back to the parent shell
   // via window.parent.__reader* (same-origin srcdoc iframes share the app's origin).
+  /* the icons of the reader's play buttons are drawn, not typed: a "▶" from a font sits off-centre in its circle. The button keeps its
+     text (made invisible); the triangle is placed by its centre of weight, a third of the way from its flat side. */
+  var SHLOKA_ICON_CSS = ".rdr-sh-play{position:relative;padding:0;color:transparent;overflow:hidden}" +
+    ".rdr-sh-play::before{content:'';position:absolute;left:50%;top:50%;width:.78em;height:.9em;margin:-.45em 0 0 -.26em;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}" +
+    ".rdr-sh-play.on::before{box-sizing:border-box;width:.72em;height:.82em;margin:-.41em 0 0 -.36em;background:none;clip-path:none;border-left:.25em solid #fff;border-right:.25em solid #fff}" +
+    ".rdr-sh-play.all.on::before{width:.72em;height:.72em;margin:-.36em 0 0 -.36em;background:#fff;border:0}";
   function readerInlineScript(highlightList, restoreScrollPct, anchorId) {
     return '(function(){' +
       'var HL=' + scriptValue(highlightList) + ';' +
@@ -3813,7 +3819,7 @@
       'var SHA=' + scriptValue(window.SwadhyayShlokaAudio && reader.book && SHLOKA_AUDIO_BOOKS[reader.book.file] ? window.SwadhyayShlokaAudio.anchors() : {}) + ';' +
       '(function(){try{var P=parent.SwadhyayShlokaAudio;if(!P)return;var ids=Object.keys(SHA),btns={},any=false;' +
       'var st=document.createElement("style");' +
-      'st.textContent=".rdr-sh-play{display:inline-flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;margin-left:.7em;border:0;border-radius:50%;background:#8f1a12;color:#fff;font-size:.6em;line-height:1;vertical-align:middle;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}.rdr-sh-play.on{background:#176b3d}";' +
+      'st.textContent=".rdr-sh-play{display:inline-flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;margin-left:.7em;border:0;border-radius:50%;background:#8f1a12;color:#fff;font-size:.6em;line-height:1;vertical-align:middle;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}.rdr-sh-play.on{background:#176b3d}" + ' + scriptValue(SHLOKA_ICON_CSS) + ';' +
       'document.head.appendChild(st);' +
       'ids.forEach(function(id){var el=document.getElementById(id);if(!el)return;any=true;' +
       'var b=document.createElement("button");b.type="button";b.className="rdr-sh-play";b.setAttribute("aria-label","श्लोक सुनें");b.textContent="▶";' +
@@ -3826,7 +3832,7 @@
       /* any verse or mantra the book marks with data-audio="<mp3 path>" gets the same play button (any book) */
       '(function(){try{var P=parent.SwadhyayShlokaAudio;if(!P)return;var els=[].slice.call(document.querySelectorAll("[data-audio]"));if(!els.length)return;var bt=[];' +
       'var st=document.createElement("style");' +
-      'st.textContent=".rdr-sh-play{display:inline-flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;margin-left:.7em;border:0;border-radius:50%;background:#8f1a12;color:#fff;font-size:.6em;line-height:1;vertical-align:middle;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}.rdr-sh-play.on{background:#176b3d}p.audio-play{text-align:center;margin:1em 0}p.audio-play .rdr-sh-play{font-size:.8em}";' +
+      'st.textContent=".rdr-sh-play{display:inline-flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;margin-left:.7em;border:0;border-radius:50%;background:#8f1a12;color:#fff;font-size:.6em;line-height:1;vertical-align:middle;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}.rdr-sh-play.on{background:#176b3d}p.audio-play{text-align:center;margin:1em 0}p.audio-play .rdr-sh-play{font-size:.8em}" + ' + scriptValue(SHLOKA_ICON_CSS) + ';' +
       'document.head.appendChild(st);' +
       'els.forEach(function(el){var src=el.getAttribute("data-audio"),aid=el.getAttribute("data-audio-id");' +
       'try{var tk=aid&&parent.SwadhyayAudio&&parent.SwadhyayAudio.byId&&parent.SwadhyayAudio.byId(aid);if(tk&&tk.src)src=tk.src;}catch(err){}' +
@@ -3835,7 +3841,7 @@
       'el.appendChild(b);bt.push([src,b]);});' +
       /* a "play all" button on the page title, for pages with two or more recordings */
       'var picked=-1,all=null,head=document.querySelector("h1,h2,h3,p.Heading,p.Sub-Heading"),mine=false;' +
-      'if(bt.length>1&&P.playAll){all=document.createElement("button");all.type="button";all.className="rdr-sh-play";' +
+      'if(bt.length>1&&P.playAll){all=document.createElement("button");all.type="button";all.className="rdr-sh-play all";' +
       'all.addEventListener("click",function(ev){ev.stopPropagation();mine=true;P.playAll(bt.map(function(x){return x[0];}));});' +
       'all.addEventListener("mousedown",function(ev){ev.stopPropagation();});' +
       'if(head)head.appendChild(all);else{var w=document.createElement("p");w.className="audio-play";w.appendChild(all);document.body.insertBefore(w,document.body.firstChild);}}' +
