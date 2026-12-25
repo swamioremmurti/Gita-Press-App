@@ -3757,6 +3757,10 @@ a.vg-text:hover { border-color: var(--accent); background: var(--surface-2); }
 .st-set-row > span { display: block; font-weight: bold; color: var(--accent-dark, var(--accent)); margin-bottom: .45rem; font-size: .88rem; }
 /* पद-विच्छेद एवं शब्दार्थ: the word list under a verse only in "Full list"; the verse words are tappable in "Tap a word" and "Full list" */
 .st-viewer:not(.st-wm-list) .st-padh, .st-viewer:not(.st-wm-list) .st-pad { display: none; }
+/* a verse with its पदच्छेद (.st-study) shows पदच्छेद and पदार्थ under itself in "Tap a word" too; "Off" hides them */
+.st-viewer.st-wm-tap .st-study .st-padh { display: block; }
+.st-viewer.st-wm-tap .st-study .st-pad { display: grid; }
+.st-viewer.st-wm-off .st-pch, .st-viewer.st-wm-off .st-pc { display: none; }
 .st-viewer { position: relative; }
 .st-w { cursor: pointer; -webkit-tap-highlight-color: transparent; border-radius: 4px; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, #b81410 75%, transparent); text-decoration-thickness: 2px; text-underline-offset: .22em; }
 .st-w:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -3844,7 +3848,10 @@ a.vg-text:hover { border-color: var(--accent); background: var(--surface-2); }
 .st-sloka .st-ln.is-cut .st-hy .st-hy-e, .st-sloka .st-ln.is-cut .st-hy .st-hy-s { display: inline; }
 .st-sloka .st-ln.is-cut .st-hy .st-hy-e::after, .st-sloka .st-ln.is-cut .st-hy .st-hy-s::before { content: "-"; }
 .st-sloka .st-ln.is-cut .st-hy .st-hy-b { display: block; }
-.st-padh { margin: 0 0 .45rem; font-size: .88em; color: #7a1a10; }
+.st-padh, .st-pch, .st-bhavh { margin: 0 0 .45rem; font-size: .88em; color: #7a1a10; }
+.st-pc { margin: 0 0 .9rem; line-height: calc(1.65 * var(--st-lh, 1)); }
+.st-bhavh { margin: 1rem 0 0; }
+.st-bhavh + .st-bhav { margin-top: .45rem; padding-top: 0; border-top: 0; }
 .st-pad { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem .9rem; }
 .st-pad > div { display: flex; flex-direction: column; padding: .35rem .6rem; border-left: 3px solid #d9a85a; background: var(--surface-2); border-radius: 0 8px 8px 0; }
 .st-pad dt { font-weight: 700; color: #8f1a12; font-size: .95em; }
@@ -3860,7 +3867,7 @@ a.vg-text:hover { border-color: var(--accent); background: var(--surface-2); }
 .st-mode-pat .st-closing { border-top: 0; }
 :root[data-theme="dark"] .st-title, :root[data-theme="dark"] .st-sloka { color: #ff9a86; }
 :root[data-theme="dark"] .st-sub, :root[data-theme="dark"] .st-closing { color: #9db9f5; }
-:root[data-theme="dark"] .st-pad dt, :root[data-theme="dark"] .st-padh { color: #ffb199; }
+:root[data-theme="dark"] .st-pad dt, :root[data-theme="dark"] .st-padh, :root[data-theme="dark"] .st-pch, :root[data-theme="dark"] .st-bhavh { color: #ffb199; }
 @media (max-width: 560px) {
   .st-bar { gap: .1rem; }
   .st-bar-title { flex: 1 1 0; font-size: .95rem; text-align: center; }

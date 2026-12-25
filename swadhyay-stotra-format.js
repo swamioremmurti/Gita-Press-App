@@ -7,13 +7,16 @@
    A stotra object:
      { title, invocation, subtitle, publisher, audio (path or https address of the recording; kept in a <meta name="stotra-audio">),
        intro:  [ { title, text } ]                         text: paragraphs separated by a blank line / new line
-       verses: [ { label (optional), lines: [..], pad: [[word, meaning], ..], bhav: "text" } ]
+       verses: [ { label (optional), lines: [..], pc (optional), pad: [[word, meaning], ..], bhav: "text" } ]
+       pc: the पदच्छेद of the whole verse; a verse that has it shows पदच्छेद, पदार्थ and भावार्थ under itself (pad rows may then be one per
+       पदच्छेद word: rows with the same "first-last" belong to the same verse word)
        closing }
 
    The book is ONE page: title, introduction, every verse, closing line (no "श्लोक N" headings; a verse may carry a label
    such as फलश्रुति, class stotra-vlabel). Its "Start reading" opens the stotra viewer. Paragraph classes (all <p>, so the reader's अर्थ hide button works on them):
      Shlok  (data-verse="n")        the Sanskrit verse, lines joined with <br>
-     stotra-arth-label              "पद-विच्छेद एवं शब्दार्थ:"
+     stotra-arth-label              "पद-विच्छेद एवं शब्दार्थ:"  (with pc: "पदच्छेद:", "पदार्थ:", "विस्तृत भावार्थ:")
+     stotra-arth-pc                 the पदच्छेद of the verse
      stotra-arth-pad                one word and its meaning:  <b class="stotra-w">word</b> <span class="stotra-br">(a + b)</span> <span class="stotra-eq">=</span> meaning
                                     a verse word (or phrase) with the meaning of its parts joined; the optional word break is in the stotra-br span and
                                     data-t="first-last" gives the index of the verse words it covers (the tap-a-word tooltip of the viewer);
@@ -117,15 +120,21 @@
         ? [0, 2].map(function (k) { return '<span class="st-pr"><span class="st-ln">' + lineHtml(lines[k]) + '</span>\n<span class="st-ln">' + lineHtml(lines[k + 1]) + '</span></span>'; }).join("<br>")
         : lines.map(lineHtml).join("<br>");
       h += p("Shlok", shl, ' data-verse="' + (i + 1) + '"');
+      var pc = splitLines(v.pc);
+      if (pc.length) {
+        h += p("stotra-arth-label", "पदच्छेद:");
+        h += p("stotra-arth-pc", pc.map(esc).join("<br>"));
+      }
       var pad = (v.pad || []).filter(function (x) { return x && (trim(x[0]) || trim(x[1])); });
       if (pad.length) {
-        h += p("stotra-arth-label", esc(PAD_LABEL));
+        h += p("stotra-arth-label", esc(pc.length ? "पदार्थ:" : PAD_LABEL));
         pad.forEach(function (x) {
           var brk = trim(x[2]), span = /^\d+-\d+$/.test(trim(x[3])) ? trim(x[3]) : "";
           h += p("stotra-arth-pad", '<b class="stotra-w">' + esc(trim(x[0])) + '</b>' + (brk ? ' <span class="stotra-br">(' + esc(brk) + ')</span>' : "") +
             ' <span class="stotra-eq">=</span> ' + esc(trim(x[1])), span ? ' data-t="' + span + '"' : "");
         });
       }
+      if (pc.length && paragraphs(v.bhav).length) h += p("stotra-arth-label", "विस्तृत भावार्थ:");
       paragraphs(v.bhav).forEach(function (x) { h += p("stotra-arth-bhav", esc(x)); });
     });
     var closing = splitLines(st.closing).map(esc).join("<br>");
@@ -185,6 +194,7 @@
       }
       var cur = st.verses[st.verses.length - 1];
       if (has(par, "stotra-arth-label")) return;
+      if (has(par, "stotra-arth-pc") && cur) { cur.pc = text; return; }
       if (has(par, "stotra-arth-pad") && cur) {
         var wm = par.inner.match(/<b[^>]*class=["'][^"']*stotra-w[^"']*["'][^>]*>([\s\S]*?)<\/b>\s*(?:<span[^>]*class=["']stotra-br["'][^>]*>\(([^)]*)\)<\/span>)?\s*(?:<span[^>]*>=<\/span>)?\s*([\s\S]*)$/i);
         if (wm) cur.pad.push(par.span ? [plain(wm[1]), plain(wm[3]), plain(wm[2] || ""), par.span] : [plain(wm[1]), plain(wm[3])]);

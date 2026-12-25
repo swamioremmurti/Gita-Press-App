@@ -178,6 +178,7 @@ p.Chapter-Heading {
 p.Shlok, p.SHLOK-Black, p.Shlok-black, p.Shlok-Black,
 p.SHLOK-Black-1, p.SHLOK-Black-2, p.SHLOK-Black-3, p.Shlok-Black-1, p.Shlok-Black-2, p.Sholk-Black {
 	-epub-ruby-position:over;
+	overflow-wrap:break-word;	/* a very long compound word breaks instead of running off a phone screen */
 	color:#c10202;
 	font-family:NotoSerifDevanagari, serif;
 	font-size:1.333em;
@@ -1936,6 +1937,7 @@ p.Uttar + p.Prashna {
 p.Bhashya-Sanskrit {
 	-epub-hyphens:none;
 	-epub-ruby-position:over;
+	overflow-wrap:break-word;	/* a very long compound word breaks instead of running off a phone screen */
 	color:#5a4a3a;
 	font-family:NotoSerifDevanagari, serif;
 	font-size:1.1em;
@@ -3130,6 +3132,7 @@ p.Footnotes-Right-13 {
 	border:1px solid BlueViolet;
 }
 p.Chapter-End-Text {
+	overflow-wrap:break-word;
 	-epub-hyphens:none;
 	-epub-ruby-position:over;
 	color:#b33c00;
@@ -7468,6 +7471,15 @@ p.stotra-arth-pad {
 	padding-left:1.3em;
 	text-align:left;
 	text-indent:-1.3em;
+}
+p.stotra-arth-pc {
+	color:black;
+	font-family:NotoSerifDevanagari, serif;
+	font-size:1.2em;
+	line-height:1.45;
+	margin:0 0 .6em 0;
+	text-align:left;
+	text-indent:0px;
 }
 p.stotra-arth-pad b.stotra-w { color:#8f1a12; font-weight:bold; }
 p.stotra-arth-pad span.stotra-eq { color:#8a6a3a; padding:0 .2em; }

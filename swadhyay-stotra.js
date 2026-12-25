@@ -381,7 +381,7 @@
     var unit = {};
     (v.pad || []).forEach(function (p, ri) {
       var m = /^(\d+)-(\d+)$/.exec(p[3] || "");
-      if (m) for (var k = +m[1]; k <= +m[2]; k++) unit[k] = ri;
+      if (m) for (var k = +m[1]; k <= +m[2]; k++) if (unit[k] === undefined) unit[k] = ri;     // rows of one verse word share a unit
     });
     var idx = 0;
     var ls = v.lines.map(function (ln) {
@@ -393,7 +393,7 @@
     });
     /* every line is a .st-ln, which fitVerses() cuts at its ¦ marks only when the whole line is wider than the page */
     function ln(x) { return '<span class="st-ln">' + x + '</span>'; }
-    if (ls.length !== 4) return ls.map(ln).join("<br>");
+    if (ls.length !== 4 || v.pc) return ls.map(ln).join("<br>");     // with a पदच्छेद each quarter keeps its own line
     /* four lines = two half-verses: the two lines of a half stay on one row when they fit, else the second drops below */
     return '<span class="st-pr">' + ln(ls[0]) + " " + ln(ls[1]) + '</span><br><span class="st-pr">' + ln(ls[2]) + " " + ln(ls[3]) + '</span>';
   }
@@ -409,14 +409,16 @@
         String(s.text || "").split(/\n/).filter(Boolean).map(function (x) { return '<p>' + esc(x) + '</p>'; }).join("") + '</section>';
     });
     st.verses.forEach(function (v, i) {
-      h += '<section class="st-verse" id="stv' + (i + 1) + '">' +
+      h += '<section class="st-verse' + (v.pc ? ' st-study' : '') + '" id="stv' + (i + 1) + '">' +
         (v.label ? '<h2 class="st-vlabel">' + esc(v.label) + '</h2>' : '') +
         '<p class="st-sloka">' + verseHtml(v, i) + '</p>';
       var arth = '';
+      if (v.pc) arth += '<h3 class="st-pch">पदच्छेद</h3><p class="st-pc">' + v.pc.split(/\n/).map(esc).join("<br>") + '</p>';
       if (v.pad && v.pad.length) {
-        arth += '<h3 class="st-padh">' + esc(F.PAD_LABEL.replace(/:$/, "")) + '</h3><dl class="st-pad">' +
+        arth += '<h3 class="st-padh">' + esc(v.pc ? "पदार्थ" : F.PAD_LABEL.replace(/:$/, "")) + '</h3><dl class="st-pad">' +
           v.pad.map(function (p) { return '<div><dt>' + esc(p[0]) + '</dt><dd>' + esc(p[1]) + '</dd></div>'; }).join("") + '</dl>';
       }
+      if (v.pc && v.bhav) arth += '<h3 class="st-bhavh">विस्तृत भावार्थ</h3>';
       String(v.bhav || "").split(/\n/).filter(Boolean).forEach(function (x) { arth += '<p class="st-bhav">' + esc(x) + '</p>'; });
       if (arth) h += '<div class="st-arth st-readonly">' + arth + '</div>';
       h += '</section>';
@@ -643,6 +645,8 @@
       if (!stData || !tipOn()) return;
       var u = w.getAttribute("data-u"), parts = u.split("-"), row = stData.verses[+parts[0]] && stData.verses[+parts[0]].pad[+parts[1]];
       if (!row) return;
+      var same = row[3] ? stData.verses[+parts[0]].pad.filter(function (x) { return x[3] === row[3]; }) : [row];
+      if (same.length > 1) row = [w.textContent, same.map(function (x) { return x[1]; }).join("; "), same.map(function (x) { return x[0]; }).join(" + ")];
       if (!tipEl) {
         tipEl = document.createElement("div");
         tipEl.className = "st-tip"; tipEl.id = "stTip"; tipEl.setAttribute("role", "dialog"); tipEl.setAttribute("aria-live", "polite"); tipEl.hidden = true;

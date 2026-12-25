@@ -5814,5 +5814,53 @@ var SWADHYAY_BOOKS_RAW = [
         "translator":  "",
         "publisher":  "गीताप्रेस",
         "sizeKB":  305.7
+    },
+    {
+        "file":  "सुन्दरकाण्ड (मूल).html",
+        "category":  "Itihasas",
+        "author":  "श्रीगोस्वामी तुलसीदासजी",
+        "tikakar":  "",
+        "translator":  "",
+        "publisher":  "गीताप्रेस",
+        "sizeKB":  143.5
+    },
+    {
+        "file":  "श्रीकृष्णलीलाका चिन्तन.html",
+        "category":  "Siksha evam Katha",
+        "author":  "",
+        "tikakar":  "",
+        "translator":  "",
+        "publisher":  "गीताप्रेस",
+        "sizeKB":  3726.3
+    },
+    {
+        "file":  "छान्दोग्योपनिषद् (शांकरभाष्य).html",
+        "category":  "Upanishad",
+        "author":  "",
+        "tikakar":  "जगद्गुरु आदि शंकराचार्य",
+        "translator":  "",
+        "publisher":  "गीताप्रेस",
+        "sizeKB":  2994.3
+    },
+    {
+        "file":  "महाभागवत (देवीपुराण).html",
+        "category":  "Upa Puran",
+        "author":  "महर्षि वेदव्यास",
+        "tikakar":  "",
+        "translator":  "",
+        "publisher":  "गीताप्रेस",
+        "sizeKB":  2908.1
+    },
+    {
+        "file":  "श्रीवाग्देवीस्तवः.html",
+        "category":  "Stotra evam Naamavali",
+        "author":  "",
+        "tikakar":  "",
+        "translator":  "",
+        "publisher":  "स्वाध्याय",
+        "stotra":  "devi",
+        "swith_arth":  "yes",
+        "arth_hide":  "stotra-arth*",
+        "sizeKB":  30.9
     }
 ];

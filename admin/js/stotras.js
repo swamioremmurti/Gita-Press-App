@@ -119,9 +119,9 @@
       title: base.title, audio: base.audio || '', invocation: base.invocation || '', subtitle: base.subtitle || '', author: base.author || '', publisher: base.publisher || '', category: base.category || '',
       closing: base.closing || '',
       intro: (base.intro || []).map(function (s) { return { title: s.title || '', text: s.text || '' }; }),
-      verses: (base.verses || []).map(function (v) { return { label: v.label || '', lines: (v.lines || []).join('\n'), pad: (v.pad || []).map(function (p) { return p[0] + ' = ' + p[1]; }).join('\n'), padSrc: v.pad || [], bhav: v.bhav || '' }; })
+      verses: (base.verses || []).map(function (v) { return { label: v.label || '', pc: v.pc || '', lines: (v.lines || []).join('\n'), pad: (v.pad || []).map(function (p) { return p[0] + ' = ' + p[1]; }).join('\n'), padSrc: v.pad || [], bhav: v.bhav || '' }; })
     };
-    if (!st.verses.length) st.verses.push({ label: '', lines: '', pad: '', bhav: '' });
+    if (!st.verses.length) st.verses.push({ label: '', lines: '', pc: '', pad: '', bhav: '' });
     var dirty = false;
     function touch() { if (!dirty) { dirty = true; A.guard = function () { return window.confirm('You have unsaved changes on this stotra. Leave without saving?'); }; } }
 
@@ -170,6 +170,7 @@
         <div class="card-b">
           <div class="field"><label>Heading <span class="faint">(optional)</span></label><input type="text" class="hi" data-v="${i}" data-vf="label" value="${v.label}" placeholder="Usually empty. A name for this verse, e.g. फलश्रुति"></div>
           <div class="field"><label>Sanskrit text <span class="faint">(one line of the verse per row)</span></label><textarea class="hi" rows="3" data-v="${i}" data-vf="lines" placeholder="First half ।&#10;Second half ॥ १ ॥">${v.lines}</textarea></div>
+          <div class="field"><label>Padachheda <span class="faint">(optional; when filled, it is shown under the verse with the word meanings)</span></label><textarea class="hi" rows="3" data-v="${i}" data-vf="pc">${v.pc}</textarea></div>
           <div class="field"><label>Word-by-word meaning <span class="faint">(one per row: <span class="mono">word = meaning</span>)</span></label><textarea class="hi" rows="6" data-v="${i}" data-vf="pad" placeholder="शरीरम् = शरीर&#10;सुरूपम् = सुंदर">${v.pad}</textarea></div>
           <div class="field"><label>Meaning of the verse (bhavartha)</label><textarea class="hi" rows="4" data-v="${i}" data-vf="bhav">${v.bhav}</textarea></div>
         </div></div>`;
@@ -202,7 +203,7 @@
     });
     A.on(view, 'click', '#addintro', function () { st.intro.push({ title: '', text: '' }); touch(); draw(); });
     A.on(view, 'click', '[data-idel]', function (e, t) { st.intro.splice(Number(t.getAttribute('data-idel')), 1); touch(); draw(); });
-    A.on(view, 'click', '#addverse', function () { st.verses.push({ label: '', lines: '', pad: '', bhav: '' }); touch(); draw(); window.scrollTo(0, document.body.scrollHeight); });
+    A.on(view, 'click', '#addverse', function () { st.verses.push({ label: '', lines: '', pc: '', pad: '', bhav: '' }); touch(); draw(); window.scrollTo(0, document.body.scrollHeight); });
     A.on(view, 'click', '[data-vup]', function (e, t) { var i = Number(t.getAttribute('data-vup')); st.verses.splice(i - 1, 0, st.verses.splice(i, 1)[0]); touch(); draw(); });
     A.on(view, 'click', '[data-vdown]', function (e, t) { var i = Number(t.getAttribute('data-vdown')); st.verses.splice(i + 1, 0, st.verses.splice(i, 1)[0]); touch(); draw(); });
     A.on(view, 'click', '[data-vdel]', function (e, t) {
@@ -218,7 +219,7 @@
     A.on(view, 'click', '#save', function (e, btn) {
       var body = {
         title: st.title, audio: st.audio, category: st.category, author: st.author, publisher: st.publisher, invocation: st.invocation, subtitle: st.subtitle, closing: st.closing,
-        intro: st.intro, verses: st.verses.map(function (v) { return { label: v.label, lines: v.lines.split('\n'), pad: padFor(v), bhav: v.bhav }; })
+        intro: st.intro, verses: st.verses.map(function (v) { return { label: v.label, lines: v.lines.split('\n'), pc: v.pc, pad: padFor(v), bhav: v.bhav }; })
       };
       btn.disabled = true;
       (file ? A.put(API + '/' + encodeURIComponent(file), body) : A.post(API, body)).then(function (r) {

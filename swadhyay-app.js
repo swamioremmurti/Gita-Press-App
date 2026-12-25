@@ -864,6 +864,10 @@
     "काशी-दर्शन.html": "assets/covers/kashi-darshan.webp",
     "पंचांग-पूजन-पद्धति.html": "assets/covers/panchang-pujan-paddhati.webp",
     "श्रीशिवमहापुराण.html": "assets/covers/shiv-mahapuran-full.webp",
+    "महाभागवत (देवीपुराण).html": "assets/covers/mahabhagavat-devipurana.webp",
+    "छान्दोग्योपनिषद् (शांकरभाष्य).html": "assets/covers/chandogyopanishad-shankara-bhashya.webp",
+    "श्रीकृष्णलीलाका चिन्तन.html": "assets/covers/shri-krishna-leela-chintan.webp",
+    "सुन्दरकाण्ड (मूल).html": "assets/covers/sundarakand-mool.webp",
     "गीता बाल प्रश्नोत्तरी.html": "assets/covers/gita-bal-prashnottari.webp",
     "गीता ज्ञान प्रवेशिका.html": "assets/covers/gita-gyan-praveshika.webp",
     "गीता दर्पण.html": "assets/covers/gita-darpan.webp",
@@ -1183,6 +1187,11 @@
     "श्रीरामचरितमानस (मूल).html": "shri-ramcharitmanas-mul",
     "काशी-दर्शन.html": "kashi-darshan",
     "श्रीशिवमहापुराण.html": "shiv-mahapuran",
+    "श्रीवाग्देवीस्तवः.html": "shri-vagdevi-stavah",
+    "महाभागवत (देवीपुराण).html": "mahabhagavat-devipurana",
+    "छान्दोग्योपनिषद् (शांकरभाष्य).html": "chandogyopanishad-shankara-bhashya",
+    "श्रीकृष्णलीलाका चिन्तन.html": "shri-krishna-leela-chintan",
+    "सुन्दरकाण्ड (मूल).html": "sundarkand-mul",
     "पंचांग-पूजन-पद्धति.html": "panchang-pujan-paddhati",
     "श्रीमद‍्भागवतमहापुराण.html": "shrimad-bhagavat-mahapuran",   // श्रीमद‍्भागवतमहापुराण
     "श्रीमद्देवीभागवतमहापुराण.html": "shrimad-devi-bhagavat-mahapuran",   // श्रीमद्देवीभागवतमहापुराण
