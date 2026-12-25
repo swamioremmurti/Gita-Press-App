@@ -6,6 +6,7 @@
    Run:            node upload.mjs --dry-run      what would be sent, nothing uploaded
                    node upload.mjs                upload what is new or changed (safe to re-run)
                    node upload.mjs --only books   or  --only media
+                   node upload.mjs --only media --sub audio/ganesha     just one folder of the media
                    node upload.mjs --verify       check the URLs now set in swadhyay-config.js answer with CORS
 
    Layout in the store (mirrors the site, so swadhyay-config.js needs just two base URLs):
@@ -89,6 +90,7 @@ const dry = flag("dry-run");
 if (!dry && !token) { console.error("BLOB_READ_WRITE_TOKEN is not set (see the header of this file)."); process.exit(1); }
 
 const only = opt("only");
+const sub = opt("sub");     // e.g. "audio/ganesha": only that folder of the media
 const sets = Object.entries(SETS).filter(([k]) => !only || k === only).flatMap(([, v]) => v);
 
 const remote = new Map();   // pathname -> { size, uploadedAt }
@@ -109,6 +111,7 @@ for (const s of sets) {
   for (const f of walk(s.dir)) {
     const st = fs.statSync(f);
     const pathname = s.prefix + path.relative(s.dir, f).split(path.sep).join("/");
+    if (sub && !pathname.startsWith("media/" + sub.replace(/\/?$/, "/"))) continue;
     const r = remote.get(pathname);
     if (r && r.size === st.size && st.mtimeMs <= r.at && !flag("force")) { same++; continue; }
     todo.push({ f, pathname, size: st.size, age: s.age });

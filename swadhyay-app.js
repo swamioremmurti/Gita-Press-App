@@ -3831,10 +3831,21 @@
       'els.forEach(function(el){var src=el.getAttribute("data-audio"),aid=el.getAttribute("data-audio-id");' +
       'try{var tk=aid&&parent.SwadhyayAudio&&parent.SwadhyayAudio.byId&&parent.SwadhyayAudio.byId(aid);if(tk&&tk.src)src=tk.src;}catch(err){}' +
       'var b=document.createElement("button");b.type="button";b.className="rdr-sh-play";b.setAttribute("aria-label","सुनें");b.textContent="▶";' +
-      'b.addEventListener("click",function(ev){ev.stopPropagation();P.play(src);});b.addEventListener("mousedown",function(ev){ev.stopPropagation();});' +
+      'b.addEventListener("click",function(ev){ev.stopPropagation();picked=bt.map(function(x){return x[1];}).indexOf(b);P.play(src);});b.addEventListener("mousedown",function(ev){ev.stopPropagation();});' +
       'el.appendChild(b);bt.push([src,b]);});' +
-      'P.onState(function(k){bt.forEach(function(x){var on=x[0]===k;x[1].classList.toggle("on",on);x[1].textContent=on?"❚❚":"▶";});},"reader-mantra");' +
-      'window.addEventListener("pagehide",function(){try{P.onState(function(){},"reader-mantra");}catch(e){}});' +
+      /* a "play all" button on the page title, for pages with two or more recordings */
+      'var picked=-1,all=null,head=document.querySelector("h1,h2,h3,p.Heading,p.Sub-Heading"),mine=false;' +
+      'if(bt.length>1&&P.playAll){all=document.createElement("button");all.type="button";all.className="rdr-sh-play";' +
+      'all.addEventListener("click",function(ev){ev.stopPropagation();mine=true;P.playAll(bt.map(function(x){return x[0];}));});' +
+      'all.addEventListener("mousedown",function(ev){ev.stopPropagation();});' +
+      'if(head)head.appendChild(all);else{var w=document.createElement("p");w.className="audio-play";w.appendChild(all);document.body.insertBefore(w,document.body.firstChild);}}' +
+      'function showAll(){if(!all)return;var on=P.playingAll();all.classList.toggle("on",on);all.textContent=on?"■":"▶";' +
+      'all.title=on?"रोकें":"सभी श्लोक सुनें";all.setAttribute("aria-label",all.title);}' +
+      'showAll();' +
+      'P.onState(function(k){var at=P.playingAt?P.playingAt():-1;bt.forEach(function(x,i){var on=x[0]===k&&(at<0?(picked<0||bt[picked][0]!==k||i===picked):i===at);x[1].classList.toggle("on",on);x[1].textContent=on?"❚❚":"▶";' +
+      /* while playing all, keep the shloka being recited in view */
+      'if(on&&P.playingAll&&P.playingAll())x[1].scrollIntoView({block:"center",behavior:"smooth"});});showAll();},"reader-mantra");' +
+      'window.addEventListener("pagehide",function(){try{if(mine&&P.playingAll())P.stop();P.onState(function(){},"reader-mantra");}catch(e){}});' +
       '}catch(err){}})();' +
       'var sx=0,sy=0,t0=0;' +
       'document.addEventListener("touchstart",function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;t0=Date.now();},{passive:true});' +

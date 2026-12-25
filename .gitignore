@@ -13,3 +13,6 @@ backups/
 
 # RAG generator tool + its ~2 GB chunk output (only server/rag, the packed chat index, belongs in the repo)
 rag-generator/output/
+
+# Ganesha recordings: published to the Blob store (tools/cdn/upload.mjs --only media --sub audio/ganesha), not kept in git
+assets/audio/ganesha/

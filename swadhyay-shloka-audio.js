@@ -52,31 +52,59 @@
     Object.keys(listeners).forEach(function (o) { try { listeners[o](k); } catch (e) { delete listeners[o]; } });
     try { document.dispatchEvent(new CustomEvent("swadhyay-shloka-audio-state", { detail: k })); } catch (e) {}
   }
+  /* play all: a page's shlokas one after the other, with a pause between them */
+  var GAP_MS = 1000;
+  var seq = null;                                      // { list, i, timer } while "play all" is running
+  function endSeq() { if (seq) { clearTimeout(seq.timer); seq = null; } }
+  function playAll(list) {
+    if (seq) { stop(); return; }                       // the same button stops it
+    list = [].slice.call(list || []).filter(has);
+    if (!list.length) return;
+    audio.pause(); current = null;                     // start from the beginning of the first one
+    seq = { list: list, i: 0, timer: 0 };
+    start(list[0]);
+  }
+  function nextInSeq() {
+    if (!seq) return;
+    if (++seq.i >= seq.list.length) { endSeq(); notify(); return; }
+    current = null;
+    start(seq.list[seq.i]);
+  }
+
+  /* a single shloka's button: ends "play all" */
   function play(key) {
     if (!has(key)) return;
+    endSeq();
+    start(key);
+  }
+  function start(key) {
     if (current === key && !audio.paused) { audio.pause(); return; }
     if (current !== key) { current = key; queue = String(key).split("|"); qi = 0; audio.src = srcOf(queue[0]); }
     else if (audio.ended) { qi = 0; if (queue.length > 1) audio.src = srcOf(queue[0]); else audio.currentTime = 0; }
     var A = window.SwadhyayAudio;
     if (A && A.pause) A.pause();                       // a bhajan in the background yields to the shloka
-    audio.play().catch(function () { current = null; notify(); });
+    audio.play().catch(function () { endSeq(); current = null; notify(); });
   }
-  function stop() { qi = 0; audio.pause(); audio.currentTime = 0; current = null; notify(); }
+  function stop() { endSeq(); qi = 0; audio.pause(); audio.currentTime = 0; current = null; notify(); }
 
   function more() { return qi < queue.length - 1; }
   audio.addEventListener("play", notify);
   audio.addEventListener("pause", function () { if (audio.ended && more()) return; notify(); });   // between two files of one key it is not a pause
   audio.addEventListener("ended", function () {
     if (more()) { qi++; audio.src = srcOf(queue[qi]); audio.play().catch(function () { current = null; notify(); }); }
-    else notify();
+    else {
+      if (seq) seq.timer = setTimeout(nextInSeq, GAP_MS);
+      notify();
+    }
   });
   document.addEventListener("swadhyay-audio-state", function () {      // the bhajan player started: stop the shloka
     var A = window.SwadhyayAudio;
-    if (current && !audio.paused && A && A.isActive && A.isActive()) stop();
+    if (current && (!audio.paused || seq) && A && A.isActive && A.isActive()) stop();
   });
 
   window.SwadhyayShlokaAudio = {
     load: load, has: has, anchors: anchors, play: play, stop: stop, playingKey: playingKey,
+    playAll: playAll, playingAll: function () { return !!seq; }, playingAt: function () { return seq ? seq.i : -1; },
     onState: function (fn, owner) { listeners[owner || "default"] = fn; }
   };
   load();
