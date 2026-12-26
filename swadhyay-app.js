@@ -6533,6 +6533,7 @@
     applyHeroBanner();
     if (window.SwadhyayAudio) window.SwadhyayAudio.mount({ tx: tx, toast: toast });
     if (window.SwadhyayAudiobook) window.SwadhyayAudiobook.mount({ tx: tx, toast: toast, navigate: navigate, segs: seg, params: r.params,
+      bookCss: SITE_STATE.css && SITE_STATE.css.books,
       bookUrl: function (file) { var b = BOOKS.filter(function (x) { return x.file === file; })[0]; return b ? bookPath(b) : null; } });
     if (window.SwadhyayDaily) window.SwadhyayDaily.mount({ tx: tx, toast: toast });
     if (seg[0] === "vrat") { if (seg[1]) loadVratDetail(decodeURIComponent(seg[1])); else wireVratList(); }

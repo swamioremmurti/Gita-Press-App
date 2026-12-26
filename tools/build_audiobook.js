@@ -1,7 +1,7 @@
 // Build the audio book section's data from the recordings.
 //   node tools/build_audiobook.js
 // Writes swadhyay-audiobook-data.js (the catalogue) and assets/data/audiobooks/<slug>/<n>-<hash>.json
-// (each chapter's lines with their times). A changed chapter gets a new file name, because /assets is cached for a year.
+// (each chapter's lines with their times, and the chapter's pages cut from the book file, which the player shows). A changed chapter gets a new file name, because /assets is cached for a year.
 // To add a book, add an entry to BOOKS: `lines` is a script setting window.BOOK = [{title, full:[[seconds, text, newParagraph]], summary}],
 // and the recordings are <audioDir>/chNN.mp3 and chNN_summary.mp3.
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
@@ -47,6 +47,34 @@ function mp3Seconds(file) {
   return Math.round(secs * 10) / 10;
 }
 
+// The pages of the book (cut at <hr>, as the reader cuts them) that a chapter's recording reads. The recording's text and the page
+// differ in punctuation, numbers and spacing, so only the Devanagari letters are compared, in reading order.
+const letters = s => s.replace(/<[^>]*>/g, '').replace(/[^\u0900-\u0963\u0971-\u097F]/g, '');
+function bookPages(book, chapters) {
+  const html = fs.readFileSync(path.join(ROOT, 'Gita Press Books', 'Gita Press Books', book.bookFile), 'utf8');
+  const chunks = html.split(/<body[^>]*>/i)[1].split(/<\/body>/i)[0].split(/<hr[^>]*>/i)
+    .filter(c => letters(c) && !/class="Heading"[^>]*>\s*विषय[\s-]*सूची/.test(c));
+  const starts = [];
+  let all = '';
+  for (const c of chunks) { starts.push(all.length); all += letters(c); }
+  const chunkAt = pos => starts.filter(s => s <= pos).length - 1;
+  let ptr = 0;
+  return chapters.map((ch, n) => {
+    let first = -1, last = -1, found = 0, total = 0;
+    for (const line of ch.full) {
+      const want = letters(line[1]);
+      if (!want) continue;
+      total++;
+      const at = all.indexOf(want, ptr);
+      if (at < 0 || (at - ptr > 2000 && want.length < 25)) continue;
+      if (first < 0) first = at;
+      ptr = at + want.length; last = ptr - 1; found++;
+    }
+    if (found < total * 0.8) console.warn('  ' + book.slug + ' chapter ' + n + ': only ' + found + ' of ' + total + ' lines found in the book');
+    return found ? chunks.slice(chunkAt(first), chunkAt(last) + 1).join('<hr>').trim() : '';
+  });
+}
+
 const catalogue = BOOKS.map(book => {
   const box = { window: {} };
   vm.createContext(box);
@@ -54,6 +82,7 @@ const catalogue = BOOKS.map(book => {
   const out = path.join(ROOT, 'assets', 'data', 'audiobooks', book.slug);
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
+  const pages = bookPages(book, box.window.BOOK);
   const chapters = box.window.BOOK.map((ch, n) => {
     const id = 'ch' + String(n).padStart(2, '0');
     const track = (suffix) => {
@@ -61,7 +90,7 @@ const catalogue = BOOKS.map(book => {
       if (!fs.existsSync(path.join(ROOT, rel))) throw new Error('missing recording ' + rel);
       return { file, dur: mp3Seconds(rel), size: fs.statSync(path.join(ROOT, rel)).size };
     };
-    const data = { full: ch.full, summary: ch.summary || [] };
+    const data = { full: ch.full, summary: ch.summary || [], page: pages[n] };
     const hasSum = data.summary.length > 0;          // a book may have no chapter summaries
     const json = JSON.stringify(data);
     const text = `${n}-${crypto.createHash('sha1').update(json).digest('hex').slice(0, 8)}.json`;

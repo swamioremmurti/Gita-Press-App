@@ -518,6 +518,22 @@
     expanded(true);
   }
 
+  /* the spoken lines as paragraphs, each line in its own span */
+  function paragraphs(cls, list) {
+    var html = "", open = false;
+    (list || lines).forEach(function (l, i) {
+      if (l[2] || !open) { html += (open ? "</p>" : "") + (cls ? '<p class="' + cls + '">' : "<p>"); open = true; }
+      html += '<span class="abk-l" data-i="' + i + '">' + esc(l[1]) + "</span> ";
+    });
+    return html + (open ? "</p>" : "");
+  }
+  /* a summary is set like the book's own prose (master.css: Heading, Normal) */
+  function summaryPage(t, list) {
+    return '<p class="Heading">' + esc(chapterName(t.book, t.n) + " – " + T("सारांश", "Summary")) + "</p>" +
+      '<p class="abk-ai">' + esc(T("यह सारांश AI द्वारा अध्यायके पाठसे तैयार किया गया है।", "This summary was written by AI from the chapter text.")) + "</p>" +
+      paragraphs("Normal", list);
+  }
+
   function renderReader(t) {
     var el = root();
     if (!el) return;
@@ -531,15 +547,10 @@
     }));
     want.then(function (d) {
       if (!box.isConnected) return;
-      lines = (t.sum ? d.summary : d.full) || [];
-      var html = t.sum ? '<div class="abk-sumcard"><h2>' + esc(chapterName(t.book, t.n) + " – " + T("सारांश", "Summary")) + "</h2>" +
-        '<p class="abk-note">' + esc(T("यह सारांश AI द्वारा अध्यायके पाठसे तैयार किया गया है।", "This summary was written by AI from the chapter text.")) + "</p>" : "";
-      var open = false;
-      lines.forEach(function (l, i) {
-        if (l[2] || !open) { html += (open ? "</p>" : "") + "<p>"; open = true; }
-        html += '<span class="abk-l" data-i="' + i + '">' + esc(l[1]) + "</span> ";
-      });
-      box.innerHTML = html + (open ? "</p>" : "") + (t.sum ? "</div>" : "");
+      if (!t.sum && d.page) return showPage(box, d.page, d.full || [], false);
+      if (t.sum) return showPage(box, summaryPage(t, d.summary || []), d.summary || [], true);
+      lines = d.full || [];                  // a chapter not found in the book file: just the spoken lines
+      box.innerHTML = paragraphs("");
       box.addEventListener("wheel", handScroll, { passive: true });
       box.addEventListener("touchmove", handScroll, { passive: true });
       progress();
@@ -550,6 +561,123 @@
     sync();
   }
   function handScroll() { ui.scrolledAt = Date.now(); }
+
+  /* ---------------- the chapter as it stands in the book ----------------
+     A frame, so that the books' master.css (which styles bare tags) stays away from the rest of the site, as in the reader. */
+  var PAGE_BG = { light: "#fdf6ec", sepia: "#f1e2c3", dark: "#121212" };
+  function frameDoc() {
+    var f = document.querySelector(".abk-reader .abk-bookframe");
+    return f && f.contentDocument && f.contentDocument.body ? f.contentDocument : null;
+  }
+  /* theme and text size, also when they change while the page is open */
+  function paintPage() {
+    var doc = frameDoc();
+    if (!doc) return;
+    doc.documentElement.className = "th-" + themeName();
+    doc.body.style.fontSize = Math.round(store.size * (window.innerWidth < 700 ? 1 : 1.2) * 10) / 10 + "px";    // book text is already set large
+    if (window.SwadhyayVerseFit && doc.__vfInit) window.SwadhyayVerseFit.fit(doc);
+  }
+  /* marked: the lines are already in their spans (a summary); otherwise they are looked for on the book's page */
+  function showPage(box, html, list, marked) {
+    var dir = (window.SWADHYAY_CDN && window.SWADHYAY_CDN.books) || "Gita Press Books/Gita Press Books/";
+    var base = new URL(dir.replace(/\/?$/, "/"), document.baseURI).href;
+    var body = window.SwadhyayCodeGuard.clean(new DOMParser().parseFromString(html, "text/html")).body.innerHTML;
+    var css = "html{background:" + PAGE_BG.light + ";scrollbar-width:thin}html.th-sepia{background:" + PAGE_BG.sepia + "}html.th-dark{background:" + PAGE_BG.dark + "}" +
+      "body{margin:0 auto !important;max-width:900px;min-height:100vh;padding:.4rem 1.2rem 3rem !important;box-sizing:border-box;background:transparent !important}" +
+      /* the night page is the day page turned over, as in the reader */
+      "html.th-dark body{background:#fff !important;filter:invert(.93) hue-rotate(180deg)}" +
+      "body,body *{font-family:'NotoSerifDevanagari',serif !important;line-height:1.6em !important}" +
+      "body p:not(.para-style-override-61){text-indent:0 !important}p.Heading,p.Sub-Heading{overflow-wrap:anywhere}" +
+      "hr{border:0;margin:1.2rem 0}p.abk-ai{text-align:center;color:#7d6a5d;font-size:.85em;margin:0 0 1.2em}" +
+      ".abk-l{cursor:pointer;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}" +
+      ".abk-l.is-on{background:#fbdfae;box-shadow:0 0 0 2px #fbdfae}html.th-sepia .abk-l.is-on{background:#ecc77d;box-shadow:0 0 0 2px #ecc77d}" +
+      (ctx.bookCss ? ctx.bookCss.replace(/<\/(?=style)/gi, "<\\/") : "");
+    var frame = document.createElement("iframe");
+    frame.className = "abk-bookframe";
+    frame.title = T("अध्यायका पाठ", "Chapter text");
+    frame.srcdoc = '<!DOCTYPE html><html lang="hi" class="th-' + themeName() + '"><head><meta charset="UTF-8">' +
+      '<meta http-equiv="Content-Security-Policy" content="script-src \'none\'; object-src \'none\'; frame-src \'none\'; form-action \'none\'">' +
+      '<base href="' + esc(base) + '"><link rel="stylesheet" href="' + esc(new URL("master.css", document.baseURI).href) + '">' +
+      "<style>" + css + "</style></head><body>" + body + "</body></html>";
+    frame.addEventListener("load", function () {
+      var doc = frame.contentDocument;
+      if (!doc || !doc.body || !frame.isConnected) return;
+      paintPage();
+      if (!marked) markLines(doc, list);
+      if (window.SwadhyayVerseFit) window.SwadhyayVerseFit.init(doc);
+      doc.addEventListener("wheel", handScroll, { passive: true });
+      doc.addEventListener("touchmove", handScroll, { passive: true });
+      doc.addEventListener("click", function (e) {
+        if (e.target.closest("a")) e.preventDefault();          // a link in the book must not replace the page
+        closeMenu();
+        playLine(e.target.closest(".abk-l"), doc.defaultView);
+      });
+      lines = list; ui.line = -1;
+      progress();
+    });
+    box.innerHTML = "";
+    box.classList.add("is-page");
+    box.appendChild(frame);
+  }
+
+  /* puts <span class="abk-l" data-i> round each spoken line where it stands on the page. The recording's text and the page differ in
+     punctuation, numbers and spacing, so only the Devanagari letters are compared, in reading order. */
+  var LETTER = /[\u0900-\u0963\u0971-\u097F]/;
+  function markLines(doc, list) {
+    var walker = doc.createTreeWalker(doc.body, 4), nodes = [], text = "", inNode = [], inPos = [], node;
+    while ((node = walker.nextNode())) {
+      var s = node.nodeValue;
+      for (var i = 0; i < s.length; i++) if (LETTER.test(s[i])) { text += s[i]; inNode.push(nodes.length); inPos.push(i); }
+      nodes.push(node);
+    }
+    var ptr = 0, cuts = nodes.map(function () { return []; });
+    list.forEach(function (line, li) {
+      var want = String(line[1]).split("").filter(function (c) { return LETTER.test(c); }).join("");
+      if (!want) return;
+      function far(at) { return at < 0 || (at - ptr > 2000 && want.length < 25); }
+      function mark(from, to) {
+        var a = inNode[from], b = inNode[to - 1];
+        for (var k = a; k <= b; k++) cuts[k].push([k === a ? inPos[from] : 0, k === b ? inPos[to - 1] + 1 : nodes[k].nodeValue.length, li]);
+      }
+      var from = text.indexOf(want, ptr), to = from + want.length;
+      if (far(from)) {              // a word read differently from the page: go by how the line begins and ends
+        var n = Math.min(14, want.length);
+        from = text.indexOf(want.slice(0, n), ptr);
+        if (far(from)) {            // read in another order than printed (a title page): a long line can be found further back
+          var back = want.length >= 25 ? text.indexOf(want) : -1;
+          if (back >= 0) mark(back, back + want.length);
+          return;
+        }
+        var end = text.indexOf(want.slice(-n), from);
+        to = end >= 0 && end + n - from < want.length * 1.5 + 20 ? end + n : Math.min(text.length, from + want.length);
+      }
+      ptr = to;
+      mark(from, to);
+    });
+    cuts.forEach(function (list, k) {
+      var el = nodes[k], s = el.nodeValue, done = 0;
+      list.sort(function (x, y) { return x[0] - y[0]; });
+      list.forEach(function (c, j) {            // take in the numbers, quotes and dandas that belong to the line
+        if (c[0] < done) c[0] = done;
+        while (c[0] > done && /[०-९0-9.()\[\]‘“'"॥\s]/.test(s[c[0] - 1])) c[0]--;
+        var stop = j + 1 < list.length ? list[j + 1][0] : s.length;
+        while (c[1] < stop && /[।॥?!.,;:’”'")\]\-—\s]/.test(s[c[1]])) c[1]++;
+        while (c[0] < c[1] && /\s/.test(s[c[0]])) c[0]++;
+        while (c[1] > c[0] && /\s/.test(s[c[1] - 1])) c[1]--;
+        done = c[1];
+      });
+      for (var j = list.length - 1; j >= 0; j--) {          // from the end, so that the places before stay true
+        var c = list[j];
+        if (c[1] <= c[0]) continue;
+        if (c[1] < el.nodeValue.length) el.splitText(c[1]);
+        var mid = c[0] > 0 ? el.splitText(c[0]) : el, span = doc.createElement("span");
+        span.className = "abk-l";
+        span.setAttribute("data-i", c[2]);
+        mid.parentNode.insertBefore(span, mid);
+        span.appendChild(mid);
+      }
+    });
+  }
 
   /* where the track is: seek bar, clock, highlighted line, mini player */
   function progress() {
@@ -568,16 +696,19 @@
     var lo = 0, hi = lines.length - 1;
     while (lo < hi) { var mid = (lo + hi + 1) >> 1; if (lines[mid][0] <= at + 0.05) lo = mid; else hi = mid - 1; }
     if (lo === ui.line) return;
-    var first = ui.line === -1, old = box.querySelector(".abk-l.is-on"), now = box.querySelector('.abk-l[data-i="' + lo + '"]');
+    var page = frameDoc(), scope = page || box;
+    var found = scope.querySelectorAll('.abk-l[data-i="' + lo + '"]'), now = found[0];
+    var first = ui.line === -1;
     ui.line = lo;
-    if (old) old.classList.remove("is-on");
-    if (!now) return;
-    now.classList.add("is-on");
+    if (!now) return;                                        // a line with no place on the page: the last mark stays
+    Array.prototype.forEach.call(scope.querySelectorAll(".abk-l.is-on"), function (x) { x.classList.remove("is-on"); });
+    Array.prototype.forEach.call(found, function (x) { x.classList.add("is-on"); });
     if (first && lo === 0) return;
     // the reader is left alone for a few seconds after scrolling by hand
     if (first || Date.now() - ui.scrolledAt > 4000) {
-      var r = now.getBoundingClientRect(), b = box.getBoundingClientRect();
-      box.scrollTo({ top: box.scrollTop + r.top - b.top - Math.max(20, (b.height - r.height) / 3), behavior: first ? "auto" : "smooth" });
+      var scroller = page ? page.scrollingElement : box, r = now.getBoundingClientRect();
+      var view = page ? { top: 0, height: page.defaultView.innerHeight } : box.getBoundingClientRect();
+      scroller.scrollTo({ top: scroller.scrollTop + r.top - view.top - Math.max(20, (view.height - r.height) / 3), behavior: first ? "instant" : "smooth" });
     }
   }
   function onTrackShown() {
@@ -808,6 +939,7 @@
       save();
       var r = document.querySelector(".abk-reader");
       if (r) r.style.setProperty("--abk-size", store.size + "px");
+      paintPage();
     }
     else if (a === "focus") {
       ui.focus = !ui.focus;
@@ -827,12 +959,15 @@
     save();
     var r = document.querySelector(".abk-reader");
     if (r) r.className = "abk-reader abk-th-" + name + (ui.focus ? " is-focus" : "");
+    paintPage();
     if (ui.sheet === "settings") renderSheet();
   }
   /* a tap on a line of the text plays from it (the text's spans carry no button of their own) */
   function onLine(e) {
-    var l = e.target.closest ? e.target.closest(".abk-reader .abk-l") : null;
-    if (!l || String(window.getSelection && window.getSelection())) return;
+    playLine(e.target.closest ? e.target.closest(".abk-reader .abk-l") : null, window);
+  }
+  function playLine(l, win) {
+    if (!l || String(win.getSelection && win.getSelection())) return;
     var i = +l.getAttribute("data-i");
     if (!lines[i]) return;
     var b = BY_SLUG[ctx.segs[1]], t = cur && onTrackShown() ? cur : track(b, +ctx.segs[2], !!(ctx.params && ctx.params.get("saar")));
