@@ -83,6 +83,7 @@
     else if (audio.ended) { qi = 0; if (queue.length > 1) audio.src = srcOf(queue[0]); else audio.currentTime = 0; }
     var A = window.SwadhyayAudio;
     if (A && A.pause) A.pause();                       // a bhajan in the background yields to the shloka
+    if (window.SwadhyayAudiobook) window.SwadhyayAudiobook.pause();   // and so does an audio book
     audio.play().catch(function () { endSeq(); current = null; notify(); });
   }
   function stop() { endSeq(); qi = 0; audio.pause(); audio.currentTime = 0; current = null; notify(); }

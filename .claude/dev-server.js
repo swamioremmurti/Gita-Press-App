@@ -53,7 +53,18 @@ http.createServer((req, res) => {
       res.writeHead(404); res.end('Not found: ' + p); return;
     }
     const ext = path.extname(filePath).toLowerCase();
-    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+    const head = { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Cache-Control': 'no-store', 'Accept-Ranges': 'bytes' };
+    // audio/video ask for part of a file when the listener skips ahead
+    const r = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    if (r && (r[1] || r[2])) {
+      const from = r[1] ? +r[1] : Math.max(0, data.length - +r[2]);
+      const to = r[1] && r[2] ? Math.min(+r[2], data.length - 1) : data.length - 1;
+      if (from > to) { res.writeHead(416, { 'Content-Range': 'bytes */' + data.length }); res.end(); return; }
+      res.writeHead(206, Object.assign(head, { 'Content-Range': 'bytes ' + from + '-' + to + '/' + data.length, 'Content-Length': to - from + 1 }));
+      res.end(data.subarray(from, to + 1));
+      return;
+    }
+    res.writeHead(200, head);
     res.end(data);
   });
 }).listen(PORT, '0.0.0.0', () => {

@@ -1607,7 +1607,7 @@
     myreads: ["अध्ययन", "My Reading"], authors: ["लेखक", "Lekhak"], chat: ["प्रश्नोत्तर", "Q & A"],
     panchang: ["पंचांग", "Panchang"], admin: ["एडमिन पैनल", "Admin Panel"], settings: ["सेटिंग्स", "Settings"],
     help: ["सहायता", "Help"], feedback: ["विषय सुधार", "Feedback"],
-    gita: ["गीता LMS", "Gita LMS"], sankalp: ["पाठ-संकल्प", "Path Sankalp"], vrat: ["व्रत एवं पर्व", "Vrats & Festivals"], temples: ["मन्दिर", "Temples"],
+    gita: ["गीता LMS", "Gita LMS"], audio: ["ऑडियो", "Audio"], audiobooks: ["ऑडियो पुस्तकें", "Audio Books"], sankalp: ["पाठ-संकल्प", "Path Sankalp"], vrat: ["व्रत एवं पर्व", "Vrats & Festivals"], temples: ["मन्दिर", "Temples"],
     prashnavali: ["प्रश्नावली", "Prashnavali"], shalaka: ["राम शलाका", "Ram Shalaka"], hanuman: ["हनुमान प्रश्नावली", "Hanuman Prashnavali"], vangmay: ["वाङ्मय", "Vangmay"], stotras: ["स्तोत्र", "Stotras"]
   };
   var SHELL_TITLES = [
@@ -3846,11 +3846,11 @@
       'all.addEventListener("mousedown",function(ev){ev.stopPropagation();});' +
       'if(head)head.appendChild(all);else{var w=document.createElement("p");w.className="audio-play";w.appendChild(all);document.body.insertBefore(w,document.body.firstChild);}}' +
       'function showAll(){if(!all)return;var on=P.playingAll();all.classList.toggle("on",on);all.textContent=on?"■":"▶";' +
-      'all.title=on?"रोकें":"सभी श्लोक सुनें";all.setAttribute("aria-label",all.title);}' +
+      'all.title=on?"रोकें":"सभी सुनें";all.setAttribute("aria-label",all.title);}' +
       'showAll();' +
       'P.onState(function(k){var at=P.playingAt?P.playingAt():-1;bt.forEach(function(x,i){var on=x[0]===k&&(at<0?(picked<0||bt[picked][0]!==k||i===picked):i===at);x[1].classList.toggle("on",on);x[1].textContent=on?"❚❚":"▶";' +
-      /* while playing all, keep the shloka being recited in view */
-      'if(on&&P.playingAll&&P.playingAll())x[1].scrollIntoView({block:"center",behavior:"smooth"});});showAll();},"reader-mantra");' +
+      /* while playing all, keep the verse or paragraph being read in view (from its first line if it is taller than the screen) */
+      'if(on&&P.playingAll&&P.playingAll()){var p=x[1].parentNode;p.scrollIntoView({block:p.offsetHeight<window.innerHeight?"center":"start",behavior:"smooth"});}});showAll();},"reader-mantra");' +
       'window.addEventListener("pagehide",function(){try{if(mine&&P.playingAll())P.stop();P.onState(function(){},"reader-mantra");}catch(e){}});' +
       '}catch(err){}})();' +
       'var sx=0,sy=0,t0=0;' +
@@ -4583,6 +4583,7 @@
   }
   function ttsStart() {
     if (!ttsSupported()) { toast(tx("इस ब्राउज़र में सुनने की सुविधा नहीं है।", "Listening is not available in this browser.")); return; }
+    if (window.SwadhyayAudiobook) window.SwadhyayAudiobook.pause();             // one voice at a time
     tts.on = true; tts.paused = false; tts.errs = 0; tts.saErrs = 0; tts.retryNext = false; ttsPaint();
     if (window.SwadhyayVoice) window.SwadhyayVoice.unlock();                       // sound has to be allowed during the tap
     clearInterval(tts.wd); tts.wd = setInterval(ttsWatch, 700);
@@ -6362,6 +6363,13 @@
       }
       return;
     }
+    if (seg[0] === "audiobooks") {
+      var ab = (window.SWADHYAY_AUDIOBOOKS || []).filter(function (x) { return x.slug === seg[1]; })[0];
+      setMeta("Swadhyay | स्वाध्याय — " + (ab ? ab.title + " | ऑडियो पुस्तक | " + ab.author : "ऑडियो पुस्तकें | Audio Books"),
+        ab ? ab.title + " — अध्याय-वार ऑडियो, साथमें पाठ और सारांश।" : "धार्मिक ग्रंथ सुनें और साथमें पढ़ें। Listen to Hindu scriptures with the text.",
+        ab ? "/audiobooks/" + ab.slug : "/audiobooks");
+      return;
+    }
     if (seg[0] === "stotra" && seg[1] !== undefined) {
       var stb = resolveBookParam(seg[1]);
       if (stb && (stb.stotra || stb.stview)) {
@@ -6468,6 +6476,7 @@
     else if (seg[0] === "signup") { if (isLoggedIn()) { navigate("/"); return; } html = viewSignup(); }
     else if (seg[0] === "authors") { html = viewAuthors(); }
     else if (seg[0] === "audio") { html = window.SwadhyayAudio ? window.SwadhyayAudio.pageHtml() : viewHome(); }
+    else if (seg[0] === "audiobooks") { html = window.SwadhyayAudiobook ? window.SwadhyayAudiobook.pageHtml() : viewHome(); }
     else if (seg[0] === "vrat") { html = seg[1] ? viewVrat(decodeURIComponent(seg[1])) : viewVratList(); }
     else if (seg[0] === "sankalp") { html = window.SwadhyaySankalp ? window.SwadhyaySankalp.pageHtml() : viewHome(); }
     else if (seg[0] === "gita") { html = window.SwadhyayGita ? window.SwadhyayGita.pageHtml() : viewHome(); }
@@ -6523,6 +6532,8 @@
     wireView(r);
     applyHeroBanner();
     if (window.SwadhyayAudio) window.SwadhyayAudio.mount({ tx: tx, toast: toast });
+    if (window.SwadhyayAudiobook) window.SwadhyayAudiobook.mount({ tx: tx, toast: toast, navigate: navigate, segs: seg, params: r.params,
+      bookUrl: function (file) { var b = BOOKS.filter(function (x) { return x.file === file; })[0]; return b ? bookPath(b) : null; } });
     if (window.SwadhyayDaily) window.SwadhyayDaily.mount({ tx: tx, toast: toast });
     if (seg[0] === "vrat") { if (seg[1]) loadVratDetail(decodeURIComponent(seg[1])); else wireVratList(); }
     if (window.SwadhyaySankalp && seg[0] === "sankalp") window.SwadhyaySankalp.mount({ tx: tx, toast: toast });

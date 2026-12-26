@@ -16,3 +16,9 @@ rag-generator/output/
 
 # Ganesha recordings: published to the Blob store (tools/cdn/upload.mjs --only media --sub audio/ganesha), not kept in git
 assets/audio/ganesha/
+
+# अच्छे बनो recordings: large, kept out of git like the Ganesha ones
+assets/audio/ache_bano/
+
+# अध्यात्मविषयक पत्र recordings: large, kept out of git
+assets/audio/adhyatm_patr/

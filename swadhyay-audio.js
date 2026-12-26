@@ -67,6 +67,7 @@
     return CATS.length ? CATS[0].key : "";
   }
   function tracksIn(cat) { return TRACKS.filter(function (t) { return t.category === cat; }); }
+  function booksIn(cat) { return cat === "audiobook" && window.SwadhyayAudiobook ? window.SwadhyayAudiobook.books() : []; }
   function isFav(id) { return favs.indexOf(id) !== -1; }
   function durOf(t) { return S.realDur[t.id] || t.duration || 0; }
 
@@ -243,7 +244,7 @@
 
   function tabsHtml() {
     return '<div class="ap-tabs" role="tablist">' + CATS.map(function (c) {
-      var n = tracksIn(c.key).length;
+      var n = tracksIn(c.key).length + booksIn(c.key).length;
       return '<button type="button" role="tab" class="ap-tab' + (S.cat === c.key ? " is-active" : "") + (n ? "" : " is-empty") + '" data-ap="cat" data-cat="' + c.key + '" aria-selected="' + (S.cat === c.key) + '">' +
         '<span class="ap-tab-ic">' + c.icon + '</span><span>' + esc(T(c.hi, c.en)) + '</span>' +
         '<small>' + (n ? dev(n) : "·") + '</small></button>';
@@ -253,12 +254,17 @@
   function listHtml() {
     var all = tracksIn(S.cat);
     var cat = CAT_BY_KEY[S.cat] || { hi: "", en: "" };
+    var books = booksIn(S.cat).map(function (b) {       /* the chapter-wise audio books have a section of their own */
+      return '<a class="ap-row ap-row-book" href="/audiobooks/' + esc(b.slug) + '"><span class="ap-art ap-art-sm" style="--g1:#c9a227;--g2:#7a5a00"><span class="ap-art-glyph">📖</span></span>' +
+        '<span class="ap-row-info"><span class="ap-row-title">' + esc(b.title) + '</span><span class="ap-row-sub">' + esc(b.author) + "</span></span></a>";
+    }).join("");
+    if (books && !all.length) return books;
     if (!all.length) {
       return '<div class="ap-empty"><span class="ap-empty-ic">' + (cat.icon || "♪") + '</span><strong>' + esc(T(cat.hi, cat.en)) + '</strong>' +
         '<span>' + esc(T("इस श्रेणी के ऑडियो शीघ्र ही जोड़े जाएँगे।", "Audio for this category will be added soon.")) + '</span></div>';
     }
     var fav = all.filter(function (t) { return isFav(t.id); });
-    var html = "";
+    var html = books;
     if (fav.length) html += '<div class="ap-list-head"><span class="ap-heart-ic">' + I.heart + '</span>' + esc(T("पसंदीदा", "Favourites")) + '</div>' + fav.map(rowHtml).join("");
     html += '<div class="ap-list-head">' + esc(T("सभी " + cat.hi, "All " + cat.en)) + ' <span class="ap-count">' + dev(all.length) + '</span></div>' + all.map(rowHtml).join("");
     return html;
@@ -398,7 +404,7 @@
   }
   function onKey(e) {
     if (e.key === "Escape" && S.sheetOpen) { S.sheetOpen = false; refresh(); return; }
-    if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("ap-row")) {
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("ap-row") && e.target.hasAttribute("data-id")) {
       e.preventDefault();
       playTrack(e.target.getAttribute("data-id"));
     }
@@ -477,6 +483,7 @@
     isPlaying: function (id) { return !!(S.cur && S.cur.id === id && playing()); },
     isActive: function () { return !!(S.cur && playing()); },
     pause: function () { if (S.cur && !audio.paused) audio.pause(); },
+    stop: function () { if (S.cur) stopAll(); },
     setCategory: function (key) { if (CAT_BY_KEY[key]) S.cat = key; }
   };
 })();

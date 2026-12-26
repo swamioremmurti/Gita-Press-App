@@ -21,6 +21,8 @@ const MIME = {
   '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8',
   '.wasm': 'application/wasm',
+  '.mp3': 'audio/mpeg',
+  '.wav': 'audio/wav',
   '.json': 'application/json; charset=utf-8',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
@@ -68,6 +70,21 @@ function serveStatic(req, res) {
     if (path.relative(ROOT, filePath).split(path.sep)[0].startsWith('Gita')) {
       headers['Content-Security-Policy'] = "script-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'self'";
       headers['X-Content-Type-Options'] = 'nosniff';
+    }
+    const part = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+    if (/^(audio|video)\//.test(headers['Content-Type'])) {
+      headers['Accept-Ranges'] = 'bytes';
+      if (part && (part[1] || part[2])) {
+        const from = part[1] ? Number(part[1]) : Math.max(0, data.length - Number(part[2]));
+        const to = part[1] && part[2] ? Math.min(Number(part[2]), data.length - 1) : data.length - 1;
+        if (from > to) { res.writeHead(416, { 'Content-Range': 'bytes */' + data.length }); res.end(); return; }
+        headers['Content-Range'] = `bytes ${from}-${to}/${data.length}`;
+        headers['Content-Length'] = to - from + 1;
+        res.writeHead(206, headers);
+        res.end(data.subarray(from, to + 1));
+        return;
+      }
+      headers['Content-Length'] = data.length;
     }
     res.writeHead(200, headers);
     res.end(data);
