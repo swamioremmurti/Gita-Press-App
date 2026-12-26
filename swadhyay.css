@@ -4284,11 +4284,6 @@ a.tp-chip:hover { box-shadow: inset 0 0 0 1px var(--tp-gold); }
 .abk-ib.is-on { color: var(--a-orange); }
 .abk-ib.is-on svg { fill: currentColor; }
 
-.abk-pills { display: flex; gap: .6rem; }
-.abk-pill { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; padding: .6rem .5rem; border-radius: 12px; border: 1px solid var(--a-line); background: var(--a-card); font-weight: 700; font-size: .88rem; white-space: nowrap; }
-.abk-pill:first-child { flex: .7; }
-.abk .abk-pill.is-on { flex: 1.5; background: var(--a-maroon); border-color: var(--a-maroon); color: #fff; }
-.abk-pill svg { width: 18px; height: 18px; }
 .abk-continue, .abk-dock-main { display: flex; align-items: center; gap: .8rem; min-width: 0; }
 .abk-continue { padding: .7rem; border-radius: 16px; background: var(--a-card); border: 1px solid var(--a-line); }
 .abk-thumb { width: 46px; height: 60px; object-fit: cover; border-radius: 8px; flex: none; }
@@ -4329,7 +4324,7 @@ a.tp-chip:hover { box-shadow: inset 0 0 0 1px var(--tp-gold); }
 .abk-ring { display: block; width: 22px; height: 22px; border-radius: 50%; background: conic-gradient(var(--a-orange) calc(var(--p) * 1%), var(--a-line) 0); -webkit-mask: radial-gradient(farthest-side, transparent 62%, #000 64%); mask: radial-gradient(farthest-side, transparent 62%, #000 64%); }
 .abk-dl { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border: 0; background: transparent; flex: none; }
 .abk-name { display: flex; flex-direction: column; }
-.abk-nowline, .abk-eq, .abk-page > .abk-pills + .abk-topline ~ .abk-listhead, .abk-lbl, .abk-nav { display: none; }
+.abk-nowline, .abk-eq, .abk-page > .abk-topline ~ .abk-listhead, .abk-nav { display: none; }
 .abk-tools b { font-weight: 700; }
 
 /* the reader covers the whole screen */
@@ -4378,7 +4373,7 @@ body.abk-reading .abk-page.content-pad { padding: 0; }
 .abk-slash, .abk-total { order: 3; }
 .abk-slash { display: none; }
 .abk-seek { order: 2; }
-.abk-pinfo, .abk-reader .abk-wide, .abk-menu { display: none; }
+.abk-pinfo, .abk-reader .abk-wide, .abk-menu, .abk-tune, .abk-reader .abk-unfull { display: none; }
 .abk-menu:not([hidden]) { display: flex; flex-direction: column; position: absolute; min-width: 240px; padding: .35rem; border: 1px solid var(--r-line); border-radius: 14px; background: var(--r-card); color: var(--r-ink); box-shadow: 0 10px 30px rgba(40, 20, 5, .25); z-index: 2; }
 .abk .abk-menu-item { display: flex; align-items: center; gap: .7rem; width: 100%; padding: .65rem .7rem; border: 0; border-radius: 9px; background: transparent; color: inherit; text-align: left; font-size: .9rem; }
 .abk .abk-menu-item:hover { background: var(--r-soft); }
@@ -4450,15 +4445,29 @@ body.has-abk-dock .content-pad { padding-bottom: 7rem; }
   .abk-ctrls .abk-sq { width: 46px; height: 46px; color: var(--r-ink); }
   .abk-reader .abk-main { width: 70px; height: 70px; background: var(--r-accent); }
   .abk-reader .abk-main svg { width: 28px; height: 28px; }
-  .abk-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; max-width: 460px; margin: 0 auto; }
-  .abk-tools .abk-sq { flex-direction: column; gap: .15rem; height: 62px; padding: 0 .2rem; border-radius: 12px; }
-  .abk-tools .abk-sq b { font-size: 1.05rem; line-height: 22px; }
-  .abk-tools .abk-sq svg { width: 22px; height: 22px; }
-  .abk-lbl { display: block; font-size: .72rem; font-weight: 600; white-space: nowrap; }
-  .abk-reader .abk-tools .abk-wide { display: none; }
+  /* the player is a card: time, buttons, and behind the gear the three lists */
+  .abk-player { width: calc(100% - 20px); margin-bottom: calc(10px + env(safe-area-inset-bottom)); padding: .5rem .7rem .7rem; border: 1px solid var(--r-line); border-radius: 18px; background: var(--r-card); box-shadow: 0 6px 20px rgba(60, 30, 10, .12); }
+  .abk-player .abk-ctrls { margin: .4rem auto 0; }
+  .abk-ctrls .abk-sq svg { width: 23px; height: 23px; }
+  .abk-reader .abk-tools { display: none; }
+  @media (max-width: 350px) {
+    .abk-ctrls .abk-sq { min-width: 38px; width: 38px; height: 40px; padding: 0; }
+    .abk-ctrls .abk-ib { width: 34px; }
+    .abk-reader .abk-ctrls .abk-main { width: 58px; height: 58px; }
+  }
+  .abk-player.is-tune .abk-tune { display: flex; gap: .35rem; max-width: 460px; margin: .7rem auto 0; padding-top: .7rem; border-top: 1px solid var(--r-line); }
+  .abk-drop { position: relative; flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 3px; min-width: 0; height: 46px; padding: 0 3px; border-radius: 12px; border: 1px solid var(--r-line); background: var(--r-soft); font-weight: 600; font-size: 12px; white-space: nowrap; cursor: pointer; }
+  .abk-drop b { font-weight: 700; font-size: 14px; }
+  .abk-drop span { overflow: hidden; text-overflow: ellipsis; }
+  .abk-drop svg { width: 16px; height: 16px; flex: none; }
+  .abk-drop svg:last-of-type { width: 10px; height: 10px; }
+  @media (max-width: 350px) { .abk-drop svg:last-of-type { display: none; } }
+  .abk-drop:focus-within { outline: 2px solid var(--r-accent); outline-offset: 1px; }
+  .abk-pick { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: pointer; }
+  .abk-reader.is-focus .abk-tune { display: none; }
+  .abk-reader.is-focus .abk-unfull { display: inline-flex; order: 4; width: 34px; height: 34px; }
 }
 @media (max-width: 900px) {
-  .abk-pill { padding: .75rem .4rem; }
   /* book page: a compact header, then the chapter list */
   .abk-page > .abk-topline { justify-content: flex-end; margin: .4rem 0 -2.6rem; position: relative; z-index: 1; }
   .abk-page > .abk-topline > a, .abk-page > .abk-topline > .abk-grow { display: none; }
@@ -4468,7 +4477,7 @@ body.has-abk-dock .content-pad { padding-bottom: 7rem; }
   .abk-author { margin: 0 0 .2rem; font-size: .78rem; }
   .abk-fact { display: none; }
   .abk-fact + .abk-fact + .abk-fact { display: flex; margin: 0; font-size: .78rem; }
-  .abk-page > .abk-pills + .abk-topline ~ .abk-listhead { display: block; margin: 1.1rem 0 .4rem; }
+  .abk-page > .abk-topline ~ .abk-listhead { display: block; margin: 1.1rem 0 .4rem; }
   .abk-listtabs { margin: 0 0 .5rem; }
   .abk-page .abk-listtabs ~ .abk-list .abk-rowdl { display: none; }
   .abk-listtabs ~ .abk-list .abk-row-main { padding: .75rem .5rem; gap: .9rem; }

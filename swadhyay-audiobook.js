@@ -99,9 +99,11 @@
       home: s('<path d="M4 11l8-7 8 7M6 9.500V20h12V9.500M10 20v-5h4v5"/>'),
       search: s('<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/>'),
       user: s('<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c1-4 4-6 7.500-6s6.500 2 7.500 6"/>'),
-      spark: s('<path d="M11 4l1.800 5.200L18 11l-5.200 1.800L11 18l-1.800-5.200L4 11l5.200-1.800zM18.500 3v4M16.500 5h4"/>'),
       full: s('<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>'),
       close: s('<path d="M6 6l12 12M18 6L6 18"/>'),
+      chev: s('<path d="M6 9l6 6 6-6"/>'),
+      unfull: s('<path d="M9 4v5H4M15 4v5h5M20 15h-5v5M4 15h5v5"/>'),
+      gear: s('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'),
       more: f('<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>')
     };
   })();
@@ -114,7 +116,7 @@
   audio.preload = "metadata";
   var cur = null;            // the loaded track
   var loadToken = 0, seekTo = 0, lastSaved = 0, blobUrl = null;
-  var ui = { sheet: "", focus: false, dlTab: "done", detailTab: "full", cat: "", scrolledAt: 0, line: -1 };
+  var ui = { sheet: "", focus: false, tune: false, dlTab: "done", detailTab: "full", cat: "", scrolledAt: 0, line: -1 };
 
   function playing() { return !!cur && !audio.paused && !audio.ended; }
 
@@ -355,18 +357,11 @@
 
   function coverImg(book, cls) { return '<img class="' + cls + '" src="' + esc(media(book.cover)) + '" alt="' + esc(book.title) + '" loading="lazy">'; }
 
-  function pills() {
-    return '<nav class="abk-pills">' + [["/library", "", T("पुस्तकें", "Books")], ["/audiobooks", I.headset, T("ऑडियो पुस्तकें", "Audio Books")],
-      ["/chat", I.spark, T("AI प्रश्नोत्तर", "Ask AI")]].map(function (x) {
-        return '<a class="abk-pill' + (x[0] === "/audiobooks" ? " is-on" : "") + '" href="' + x[0] + '">' + x[1] + "<span>" + esc(x[2]) + "</span></a>";
-      }).join("") + "</nav>";
-  }
-
   function homeHtml() {
     var cats = [];
     BOOKS.forEach(function (b) { if (cats.indexOf(b.category) === -1) cats.push(b.category); });
     var shown = BOOKS.filter(function (b) { return !ui.cat || b.category === ui.cat; });
-    var html = pills();
+    var html = "";
 
     var l = store.last, t = l && track(BY_SLUG[l.slug], l.n, l.sum);
     if (t) {
@@ -415,7 +410,7 @@
     var resume = mem && track(book, mem.n, mem.sum);
     var fav = store.fav.indexOf(book.slug) !== -1;
     var marks = store.marks.filter(function (m) { return m.slug === book.slug; });
-    return pills() + '<div class="abk-topline">' +
+    return '<div class="abk-topline">' +
       '<a class="abk-ib" href="/audiobooks" aria-label="' + esc(T("वापस", "Back")) + '">' + I.back + "</a><span class=\"abk-grow\"></span>" +
       btn("downloads", I.down, T("डाउनलोड", "Downloads")) +
       btn("share", I.share, T("साझा करें", "Share"), "abk-ib", ' data-slug="' + esc(book.slug) + '"') +
@@ -466,29 +461,45 @@
         return '<option value="' + c.n + '"' + (c.n === t.n ? " selected" : "") + ">" + esc(numbered(book, c.n)) + "</option>";
       }).join("") + "</select></div>" +
       '<div class="abk-text" data-abk-text><p class="abk-empty">' + esc(T("पाठ लोड हो रहा है…", "Loading…")) + "</p></div>" +
-      '<div class="abk-player">' +
+      '<div class="abk-player' + (ui.tune ? " is-tune" : "") + '">' +
       '<div class="abk-pinfo">' + coverImg(book, "abk-pcover") + '<span class="abk-grow"><b>' + esc((t.n ? chapterName(book, t.n) + " : " : "") + t.ch.title) + "</b><small>" +
       esc(book.title + (t.sum ? " · " + T("सारांश", "Summary") : "")) + "</small></span></div>" +
       '<div class="abk-seekrow"><span class="abk-now">0:00</span><span class="abk-slash">/</span><span class="abk-total">' + clock(t.dur) + "</span>" +
-      '<input type="range" class="abk-seek" min="0" max="1000" value="0" aria-label="' + esc(T("समय", "Seek")) + '"></div>' +
+      '<input type="range" class="abk-seek" min="0" max="1000" value="0" aria-label="' + esc(T("समय", "Seek")) + '">' + btn("focus", I.unfull, T("पूर्ण स्क्रीन से बाहर", "Exit full screen"), "abk-ib abk-unfull") + "</div>" +
       '<div class="abk-ctrls">' +
       btn("playlist", I.list, T("प्ले लिस्ट", "Playlist"), "abk-sq abk-narrow") +
       btn("back10", I.back10, "-10s") +
       btn("prev", I.prev, T("पिछला अध्याय", "Previous chapter")) +
       btn("toggle", playing() ? I.pause : I.play, T("चलाएँ या रोकें", "Play or pause"), "abk-main") +
       btn("next", I.next, T("अगला अध्याय", "Next chapter")) +
-      btn("fwd10", I.fwd10, "+10s") + "</div>" +
+      btn("fwd10", I.fwd10, "+10s") +
+      btn("tune", ui.tune ? I.close : I.gear, T("सेटिंग्स", "Settings"), "abk-sq abk-narrow", ' aria-expanded="' + !!ui.tune + '"') + "</div>" +
+      tuneHtml() +
       '<div class="abk-tools">' +
-      btn("rate", '<b data-abk-rate>' + store.rate + "×</b>" + label(T("गति", "Speed")), T("गति", "Speed"), "abk-sq") +
-      btn("settings", "<b>Aa</b>" + label(T("पाठ आकार", "Text size")), T("सेटिंग्स", "Settings"), "abk-sq") +
-      btn("theme", I.moon + label(T("थीम", "Theme")), T("गहरा / प्रकाश", "Dark / light"), "abk-sq") +
+      btn("rate", '<b data-abk-rate>' + store.rate + "×</b>", T("गति", "Speed"), "abk-sq") +
+      btn("settings", "<b>Aa</b>", T("सेटिंग्स", "Settings"), "abk-sq") +
+      btn("theme", I.moon, T("गहरा / प्रकाश", "Dark / light"), "abk-sq") +
       btn("mark", I.mark, T("बुकमार्क लगाएँ", "Bookmark this line"), "abk-sq abk-wide") +
-      btn("focus", I.full + label(T("पूर्ण स्क्रीन", "Full screen")), T("पूरा पर्दा", "Full screen"), "abk-sq") +
+      btn("focus", I.full, T("पूरा पर्दा", "Full screen"), "abk-sq") +
       btn("more", I.more, T("और विकल्प", "More"), "abk-sq abk-wide", ' aria-haspopup="true" aria-expanded="false"') +
       "</div></div>" +
       '<div class="abk-menu" hidden></div></div>';
   }
-  function label(text) { return '<span class="abk-lbl">' + esc(text) + "</span>"; }
+  /* a phone keeps speed, text size and theme behind the gear, each a list to pick from */
+  function tuneHtml() {
+    function drop(name, face, text, now, options) {
+      return '<label class="abk-drop">' + face + "<span>" + esc(text) + "</span>" + I.chev +
+        '<select class="abk-pick" data-pick="' + name + '" aria-label="' + esc(text) + '">' + options.map(function (o) {
+          return '<option value="' + o[0] + '"' + (o[0] === now ? " selected" : "") + ">" + esc(o[1]) + "</option>";
+        }).join("") + "</select></label>";
+    }
+    var names = [T("छोटा", "Small"), T("सामान्य", "Normal"), T("बड़ा", "Large"), T("और बड़ा", "Larger"), T("बहुत बड़ा", "Very large"), T("सबसे बड़ा", "Largest")];
+    return '<div class="abk-tune">' +
+      drop("rate", "<b data-abk-rate>" + store.rate + "×</b>", T("गति", "Speed"), store.rate, RATES.map(function (r) { return [r, r + "×"]; })) +
+      drop("size", "<b>Aa</b>", T("पाठ आकार", "Text size"), store.size, SIZES.map(function (z, i) { return [z, names[i]]; })) +
+      drop("theme", I.moon, T("थीम", "Theme"), themeName(), [["light", T("प्रकाश", "Light")], ["dark", T("गहरा", "Dark")], ["sepia", T("सेपिया", "Sepia")]]) +
+      "</div>";
+  }
 
   function closeMenu() {
     var menu = document.querySelector(".abk-menu");
@@ -505,14 +516,15 @@
     var menu = document.querySelector(".abk-menu");
     if (!menu) return;
     var key = ' data-key="' + esc(keyOf(cur)) + '"', readUrl = ctx.bookUrl && ctx.bookUrl(cur.book.bookFile);
-    function item(act, icon, label, data) {
-      return '<button type="button" class="abk-menu-item" data-abk="' + act + '"' + (data || "") + ">" + icon + "<span>" + esc(label) + "</span></button>";
+    function item(act, icon, label, data, cls) {
+      return '<button type="button" class="abk-menu-item' + (cls ? " " + cls : "") + '" data-abk="' + act + '"' + (data || "") + ">" + icon + "<span>" + esc(label) + "</span></button>";
     }
     menu.innerHTML = item("playlist", I.list, T("प्ले लिस्ट", "Playlist")) +
       (kept[cur.url] ? item("dl-remove", I.done, T("डाउनलोड हटाएँ", "Remove download"), key)
         : item("dl", I.down, T("यह अध्याय डाउनलोड करें", "Download this chapter") + " (" + mb(cur.size) + ")", key)) +
       item("downloads", I.headset, T("सभी डाउनलोड", "All downloads")) +
       item("share", I.share, T("साझा करें", "Share"), ' data-slug="' + esc(cur.book.slug) + '"') +
+      item("focus", I.full, T("पूर्ण स्क्रीन", "Full screen"), "", "abk-narrow") +
       (readUrl ? '<a class="abk-menu-item" href="' + readUrl + '">' + I.book + "<span>" + esc(T("पुस्तक पढ़ें", "Read the book")) + "</span></a>" : "");
     menu.hidden = false;
     expanded(true);
@@ -749,8 +761,9 @@
     if (reader) {
       var main = reader.querySelector(".abk-main");
       if (main) main.innerHTML = on ? I.pause : I.play;
-      var rate = reader.querySelector("[data-abk-rate]");
-      if (rate) rate.textContent = store.rate + "×";
+      Array.prototype.forEach.call(reader.querySelectorAll("[data-abk-rate]"), function (b) { b.textContent = store.rate + "×"; });
+      var pick = reader.querySelector('[data-pick="rate"]');
+      if (pick) pick.value = store.rate;
     }
     Array.prototype.forEach.call(document.querySelectorAll('.abk-row-main[data-abk="open"]'), function (b) {
       var t = trackFromKey(b.getAttribute("data-key"));
@@ -905,6 +918,12 @@
     }
     else if (a === "playlist") openSheet("list");
     else if (a === "settings") openSheet("settings");
+    else if (a === "tune") {
+      ui.tune = !ui.tune;
+      el.innerHTML = ui.tune ? I.close : I.gear;
+      el.setAttribute("aria-expanded", String(ui.tune));
+      el.closest(".abk-player").classList.toggle("is-tune", ui.tune);
+    }
     else if (a === "downloads") { ui.dlTab = Object.keys(loading).length ? "busy" : "done"; openSheet("downloads"); }
     else if (a === "sheet-close") closeSheet();
     else if (a === "dltab") { ui.dlTab = el.getAttribute("data-tab"); renderSheet(); }
@@ -935,11 +954,7 @@
     else if (a === "set-rate") setRate(+v);
     else if (a === "size") {
       var k = SIZES.indexOf(store.size);
-      store.size = +v === 0 || k === -1 ? 18 : SIZES[Math.max(0, Math.min(SIZES.length - 1, k + +v))];
-      save();
-      var r = document.querySelector(".abk-reader");
-      if (r) r.style.setProperty("--abk-size", store.size + "px");
-      paintPage();
+      setSize(+v === 0 || k === -1 ? 18 : SIZES[Math.max(0, Math.min(SIZES.length - 1, k + +v))]);
     }
     else if (a === "focus") {
       ui.focus = !ui.focus;
@@ -953,6 +968,13 @@
     }
     else return;
     e.preventDefault();
+  }
+  function setSize(px) {
+    store.size = px;
+    save();
+    var r = document.querySelector(".abk-reader");
+    if (r) r.style.setProperty("--abk-size", px + "px");
+    paintPage();
   }
   function setTheme(name) {
     store.theme = name;
@@ -988,6 +1010,11 @@
     if (el.classList.contains("abk-seek")) {
       el.__dragging = false;
       if (cur) { ui.scrolledAt = 0; seek(cur.dur * el.value / 1000); }
+    } else if (el.classList.contains("abk-pick")) {
+      var what = el.getAttribute("data-pick");
+      if (what === "rate") setRate(+el.value);
+      else if (what === "size") setSize(+el.value);
+      else setTheme(el.value);
     } else if (el.classList.contains("abk-select") && cur) {
       var t = track(cur.book, +el.value, cur.sum);
       if (t) go(t, { play: playing() });
