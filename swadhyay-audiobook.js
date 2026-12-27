@@ -427,7 +427,6 @@
       btn("dtab", esc(T("अध्याय", "Chapters")), T("अध्याय", "Chapters"), "abk-tab" + (sum ? "" : " is-on"), ' data-tab="full"') +
       btn("dtab", esc(T("सारांश", "Summaries")), T("सारांश", "Summaries"), "abk-tab" + (sum ? " is-on" : ""), ' data-tab="sum"') +
       "</div>" : "") +
-      (sum ? '<p class="abk-note">' + esc(T("ये सारांश AI द्वारा अध्यायके पाठसे तैयार किये गये हैं।", "These summaries were written by AI from the chapter text.")) + "</p>" : "") +
       '<ul class="abk-list">' + book.chapters.map(function (c) { return rowHtml(book, c.n, sum); }).join("") + "</ul>" +
       (marks.length ? '<h2 class="abk-h">' + esc(T("बुकमार्क", "Bookmarks")) + '</h2><ul class="abk-list">' + marks.map(function (m) {
         return '<li class="abk-row"><button type="button" class="abk-row-main" data-abk="mark-open" data-at="' + m.at + '">' +
@@ -531,9 +530,10 @@
   }
 
   /* the spoken lines as paragraphs, each line in its own span */
-  function paragraphs(cls, list) {
+  function paragraphs(cls, list, from) {
     var html = "", open = false;
     (list || lines).forEach(function (l, i) {
+      if (i < (from || 0)) return;
       if (l[2] || !open) { html += (open ? "</p>" : "") + (cls ? '<p class="' + cls + '">' : "<p>"); open = true; }
       html += '<span class="abk-l" data-i="' + i + '">' + esc(l[1]) + "</span> ";
     });
@@ -541,9 +541,12 @@
   }
   /* a summary is set like the book's own prose (master.css: Heading, Normal) */
   function summaryPage(t, list) {
-    return '<p class="Heading">' + esc(chapterName(t.book, t.n) + " – " + T("सारांश", "Summary")) + "</p>" +
-      '<p class="abk-ai">' + esc(T("यह सारांश AI द्वारा अध्यायके पाठसे तैयार किया गया है।", "This summary was written by AI from the chapter text.")) + "</p>" +
-      paragraphs("Normal", list);
+    var name = T("सारांश", "Summary") + (t.n ? " " + t.n : "") + " – ";
+    // a recording opens by saying "अध्याय सार।" and the title: the heading stands for those two lines
+    var opens = list.length > 1 && /सार।$/.test(list[0][1]);
+    function said(i, text) { return '<span class="abk-l" data-i="' + i + '">' + esc(text) + "</span>"; }
+    return '<p class="Heading">' + (opens ? said(0, name) + said(1, list[1][1]) : esc(name + t.ch.title)) + "</p>" +
+      paragraphs("Normal", list, opens ? 2 : 0);
   }
 
   function renderReader(t) {
@@ -600,7 +603,7 @@
       "html.th-dark body{background:#fff !important;filter:invert(.93) hue-rotate(180deg)}" +
       "body,body *{font-family:'NotoSerifDevanagari',serif !important;line-height:1.6em !important}" +
       "body p:not(.para-style-override-61){text-indent:0 !important}p.Heading,p.Sub-Heading{overflow-wrap:anywhere}" +
-      "hr{border:0;margin:1.2rem 0}p.abk-ai{text-align:center;color:#7d6a5d;font-size:.85em;margin:0 0 1.2em}" +
+      "hr{border:0;margin:1.2rem 0}" +
       ".abk-l{cursor:pointer;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}" +
       ".abk-l.is-on{background:#fbdfae;box-shadow:0 0 0 2px #fbdfae}html.th-sepia .abk-l.is-on{background:#ecc77d;box-shadow:0 0 0 2px #ecc77d}" +
       (ctx.bookCss ? ctx.bookCss.replace(/<\/(?=style)/gi, "<\\/") : "");
