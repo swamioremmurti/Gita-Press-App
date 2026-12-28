@@ -16,7 +16,7 @@ const BOOKS = [{
   bookFile: 'अच्छे बनो.html',                       // the same book in the library, for the "read the book" button
   lines: 'audio-player/ache_bano_lines.js',
   audioDir: 'assets/audio/ache_bano',
-  web: 'https://bzh007gswospfzna.public.blob.vercel-storage.com/media/audio/ache_bano/'
+  web: 'https://pub-f339f7a93414429b8fed95c2a4562137.r2.dev/media/audio/ache_bano/'
 }, {
   slug: 'adhyatmavishayak-patr',
   title: 'अध्यात्मविषयक पत्र',
@@ -27,7 +27,17 @@ const BOOKS = [{
   lines: 'audio-player/adhyatm_patr_lines.js',
   audioDir: 'assets/audio/adhyatm_patr',
   // the folder is not in the repository, so the site plays the uploaded copies
-  web: 'https://bzh007gswospfzna.public.blob.vercel-storage.com/media/audio/adhyatm_patr/'
+  web: 'https://pub-f339f7a93414429b8fed95c2a4562137.r2.dev/media/audio/adhyatm_patr/'
+}, {
+  slug: 'anany-bhaktise-bhagavatprapti',
+  title: 'अनन्य भक्तिसे भगवत्प्राप्ति',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/ananya-bhakti-se-bhagwatprapti.jpg',
+  bookFile: 'अनन्य भक्तिसे भगवत्प्राप्ति.html',
+  lines: 'audio-player/anany_lines.js',
+  audioDir: 'assets/audio/anany_bhakti',
+  web: 'https://pub-f339f7a93414429b8fed95c2a4562137.r2.dev/media/audio/anany_bhakti/'
 }];
 
 // length of an MP3 file in seconds, by walking its frames

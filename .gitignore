@@ -22,3 +22,10 @@ assets/audio/ache_bano/
 
 # अध्यात्मविषयक पत्र recordings: large, kept out of git
 assets/audio/adhyatm_patr/
+assets/audio/anany_bhakti/
+
+# देवीस्तोत्ररत्नाकर recordings: large, kept out of git
+assets/audio/devi/
+
+# शतनामस्तोत्रसंग्रह recordings: published to R2 (tools/cdn/upload-r2.mjs), not kept in git
+assets/audio/shatanama/
