@@ -14,9 +14,9 @@ const BOOKS = [{
   category: 'प्रवचन',
   cover: 'assets/covers/achhe-bano.jpg',
   bookFile: 'अच्छे बनो.html',                       // the same book in the library, for the "read the book" button
-  lines: 'audio-player/ache_bano_lines.js',
-  audioDir: 'assets/audio/ache_bano',
-  web: 'https://pub-f339f7a93414429b8fed95c2a4562137.r2.dev/media/audio/ache_bano/'
+  lines: 'audio-player/ache_bano_v2_lines.js',
+  audioDir: 'assets/audio/ache_bano_v2',
+  web: 'https://media.swadhyay.app/media/audio/ache_bano_v2/'
 }, {
   slug: 'adhyatmavishayak-patr',
   title: 'अध्यात्मविषयक पत्र',
@@ -25,9 +25,10 @@ const BOOKS = [{
   cover: 'assets/covers/adhyatma-vishayak-patra.webp',
   bookFile: 'अध्यात्मविषयक पत्र.html',
   lines: 'audio-player/adhyatm_patr_lines.js',
+  coverTrack: true,
   audioDir: 'assets/audio/adhyatm_patr',
   // the folder is not in the repository, so the site plays the uploaded copies
-  web: 'https://pub-f339f7a93414429b8fed95c2a4562137.r2.dev/media/audio/adhyatm_patr/'
+  web: 'https://media.swadhyay.app/media/audio/adhyatm_patr/'
 }, {
   slug: 'anany-bhaktise-bhagavatprapti',
   title: 'अनन्य भक्तिसे भगवत्प्राप्ति',
@@ -36,8 +37,153 @@ const BOOKS = [{
   cover: 'assets/covers/ananya-bhakti-se-bhagwatprapti.jpg',
   bookFile: 'अनन्य भक्तिसे भगवत्प्राप्ति.html',
   lines: 'audio-player/anany_lines.js',
+  coverLines: 3,
   audioDir: 'assets/audio/anany_bhakti',
-  web: 'https://pub-f339f7a93414429b8fed95c2a4562137.r2.dev/media/audio/anany_bhakti/'
+  web: 'https://media.swadhyay.app/media/audio/anany_bhakti/'
+}, {
+  slug: 'dharm-kya-hai',
+  title: 'धर्म क्या है? भगवान् क्या है ?',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/dharm-kyaa-hai-bhagavaan-kyaa-hai.webp',
+  bookFile: 'धर्म क्या है भगवान् क्या है.html',
+  lines: 'audio-player/dharm_bhagavan_lines.js',
+  audioDir: 'assets/audio/dharm_bhagavan',
+  web: 'https://media.swadhyay.app/media/audio/dharm_bhagavan/',
+  numberFrom: 1
+}, {
+  slug: 'geeta-padhne-ke-laabh',
+  title: 'गीता पढ़ने के लाभ (त्याग से भगवत्प्राप्ति गजलगीता सहित)',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/geetaa-parhne-ke-laabh.webp',
+  bookFile: 'गीता पढ़ने के लाभ ( त्याग से भगवत्प्राप्ति गजलगीता सहित).html',
+  lines: 'audio-player/gita_labh_lines.js',
+  noFull: [4],
+  audioDir: 'assets/audio/gita_labh',
+  web: 'https://media.swadhyay.app/media/audio/gita_labh/',
+  numberFrom: 1
+}, {
+  slug: 'satsang-ke-amrit-kan',
+  title: 'सत्संग के अमृत कण',
+  author: 'श्रद्धेय स्वामी श्रीरामसुखदासजी महाराज',
+  category: 'प्रवचन',
+  cover: 'assets/covers/satsng-ke-amrit-kan.webp',
+  bookFile: 'सत्संग के अमृत कण.html',
+  lines: 'audio-player/amrit_kan_lines.js',
+  audioDir: 'assets/audio/amrit_kan',
+  web: 'https://media.swadhyay.app/media/audio/amrit_kan/',
+  numberFrom: 1
+}, {
+  slug: 'param-pita-se-prarthana',
+  title: 'परम पिता से प्रार्थना',
+  author: 'श्रद्धेय स्वामी श्रीरामसुखदासजी महाराज',
+  category: 'प्रवचन',
+  cover: 'assets/covers/param-pitaa-se-praarthanaa.webp',
+  bookFile: 'परम पिता से प्रार्थना.html',
+  lines: 'audio-player/param_pita_prarthana_lines.js',
+  audioDir: 'assets/audio/param_pita_prarthana',
+  web: 'https://media.swadhyay.app/media/audio/param_pita_prarthana/',
+  numberFrom: 1
+}, {
+  slug: 'sachcha-guru',
+  title: 'सच्चा गुरु कौन',
+  author: 'श्रद्धेय स्वामी श्रीरामसुखदासजी महाराज',
+  category: 'प्रवचन',
+  cover: 'assets/covers/sachchaa-guru-kaun.webp',
+  bookFile: 'सच्चा गुरु कौन.html',
+  lines: 'audio-player/sachcha_guru_lines.js',
+  audioDir: 'assets/audio/sachcha_guru',
+  web: 'https://media.swadhyay.app/media/audio/sachcha_guru/',
+  numberFrom: 1
+}, {
+  slug: 'ishwar-ko-kyon-manen',
+  title: 'हम ईश्वर को क्यों मानें',
+  author: 'श्रद्धेय स्वामी श्रीरामसुखदासजी महाराज',
+  category: 'प्रवचन',
+  cover: 'assets/covers/ham-eeshvar-ko-kyon-maanen.webp',
+  bookFile: 'हम ईश्वर को क्यों मानें.html',
+  lines: 'audio-player/ishwar_ko_kyon_manen_lines.js',
+  audioDir: 'assets/audio/ishwar_ko_kyon_manen',
+  web: 'https://media.swadhyay.app/media/audio/ishwar_ko_kyon_manen/',
+  numberFrom: 1
+}, {
+  slug: 'manas-mukta',
+  title: 'मानस-मुक्ता',
+  author: 'श्रद्धेय स्वामी श्रीरामसुखदासजी महाराज',
+  category: 'प्रवचन',
+  cover: 'assets/covers/manas-mukta.webp',
+  bookFile: 'मानस-मुक्ता.html',
+  lines: 'audio-player/manas_mukta_lines.js',
+  audioDir: 'assets/audio/manas_mukta',
+  web: 'https://media.swadhyay.app/media/audio/manas_mukta/',
+  numberFrom: 1
+}, {
+  slug: 'vikas-ya-vinash',
+  title: 'यह विकास है या विनाश जरा सोचिये',
+  author: 'श्रद्धेय स्वामी श्रीरामसुखदासजी महाराज',
+  category: 'प्रवचन',
+  cover: 'assets/covers/yah-vikaas-hai-yaa-vinaash-jaraa-sochiye.webp',
+  bookFile: 'यह विकास है या विनाश जरा सोचिये.html',
+  lines: 'audio-player/vikas_ya_vinash_lines.js',
+  audioDir: 'assets/audio/vikas_ya_vinash',
+  web: 'https://media.swadhyay.app/media/audio/vikas_ya_vinash/',
+  numberFrom: 1
+}, {
+  slug: 'yah-kaliyug',
+  title: 'यह कलियुग है!',
+  author: 'श्रद्धेय स्वामी श्रीरामसुखदासजी महाराज',
+  category: 'प्रवचन',
+  cover: 'assets/covers/yah-kaliyug-hai.webp',
+  bookFile: 'यह कलियुग है!.html',
+  lines: 'audio-player/yah_kaliyug_lines.js',
+  audioDir: 'assets/audio/yah_kaliyug',
+  web: 'https://media.swadhyay.app/media/audio/yah_kaliyug/'
+}, {
+  slug: 'ek-nayi-baat',
+  title: 'एक नयी बात',
+  author: 'श्रद्धेय स्वामी श्रीरामसुखदासजी महाराज',
+  category: 'प्रवचन',
+  cover: 'assets/covers/ek-nayee-baat.webp',
+  bookFile: 'एक नयी बात.html',
+  lines: 'audio-player/ek_nayi_baat_lines.js',
+  audioDir: 'assets/audio/ek_nayi_baat',
+  web: 'https://media.swadhyay.app/media/audio/ek_nayi_baat/',
+  numberFrom: 1
+}, {
+  slug: 'sansar-ka-asar',
+  title: 'संसार का असर कैसे छूटे',
+  author: 'श्रद्धेय स्वामी श्रीरामसुखदासजी महाराज',
+  category: 'प्रवचन',
+  cover: 'assets/covers/snsaar-kaa-asar-kaise-chhoote.webp',
+  bookFile: 'संसार का असर कैसे छूटे.html',
+  lines: 'audio-player/sansar_ka_asar_lines.js',
+  audioDir: 'assets/audio/sansar_ka_asar',
+  web: 'https://media.swadhyay.app/media/audio/sansar_ka_asar/',
+  numberFrom: 1
+}, {
+  slug: 'sarvoch-pad',
+  title: 'सर्वोच्च पद की प्राप्ति का साधन',
+  author: 'श्रद्धेय स्वामी श्रीरामसुखदासजी महाराज',
+  category: 'प्रवचन',
+  cover: 'assets/covers/sarvochch-pad-kee-praapti-kaa-saadhan.webp',
+  bookFile: 'सर्वोच्च पद की प्राप्ति का साधन.html',
+  lines: 'audio-player/sarvoch_pad_lines.js',
+  audioDir: 'assets/audio/sarvoch_pad',
+  web: 'https://media.swadhyay.app/media/audio/sarvoch_pad/',
+  numberFrom: 1
+}, {
+  slug: 'saar-sangrah',
+  title: 'सार संग्रह',
+  author: 'श्रद्धेय स्वामी श्रीरामसुखदासजी महाराज',
+  category: 'प्रवचन',
+  cover: 'assets/covers/saar-sngrah.webp',
+  bookFile: 'सार संग्रह.html',
+  lines: 'audio-player/saar_sangrah_lines.js',
+  skip: [7],
+  audioDir: 'assets/audio/saar_sangrah',
+  web: 'https://media.swadhyay.app/media/audio/saar_sangrah/',
+  numberFrom: 1
 }];
 
 // length of an MP3 file in seconds, by walking its frames
@@ -61,7 +207,8 @@ function mp3Seconds(file) {
 // differ in punctuation, numbers and spacing, so only the Devanagari letters are compared, in reading order.
 const letters = s => s.replace(/<[^>]*>/g, '').replace(/[^\u0900-\u0963\u0971-\u097F]/g, '');
 function bookPages(book, chapters) {
-  const html = fs.readFileSync(path.join(ROOT, 'Gita Press Books', 'Gita Press Books', book.bookFile), 'utf8');
+  const html = fs.readFileSync(path.join(ROOT, 'Gita Press Books', 'Gita Press Books', book.bookFile), 'utf8')
+    .replace(/<p\b[^>]*class="cover-[^>]*>[\s\S]*?<\/p>/g, '');   // the cover page is not shown in audio books
   const chunks = html.split(/<body[^>]*>/i)[1].split(/<\/body>/i)[0].split(/<hr[^>]*>/i)
     .filter(c => letters(c) && !/class="Heading"[^>]*>\s*विषय[\s-]*सूची/.test(c));
   const starts = [];
@@ -92,24 +239,33 @@ const catalogue = BOOKS.map(book => {
   const out = path.join(ROOT, 'assets', 'data', 'audiobooks', book.slug);
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
-  const pages = bookPages(book, box.window.BOOK);
-  const chapters = box.window.BOOK.map((ch, n) => {
-    const id = 'ch' + String(n).padStart(2, '0');
+  // coverLines: lines at the start of the first chapter that are the cover; coverTrack: the first track is nothing but the cover
+  if (book.coverLines) box.window.BOOK[0].full = box.window.BOOK[0].full.slice(book.coverLines);
+  const first = book.coverTrack ? 1 : 0;                     // track numbers, and so file names, stay as recorded
+  // skip: recorded chapters left out of the list (by track number)
+  const kept = box.window.BOOK.map((ch, k) => k).slice(first).filter(k => !(book.skip || []).includes(k));
+  const listed = kept.map(k => box.window.BOOK[k]);
+  const pages = bookPages(book, listed);
+  const chapters = listed.map((ch, i) => {
+    const n = i;                                             // the player finds a chapter by its place in this list
+    const id = 'ch' + String(kept[i]).padStart(2, '0');
+    const num = i + (book.coverTrack ? 1 : book.numberFrom || 0);   // the number shown; 0 is front matter
     const track = (suffix) => {
       const file = `${id}${suffix}.mp3`, rel = `${book.audioDir}/${file}`;
       if (!fs.existsSync(path.join(ROOT, rel))) throw new Error('missing recording ' + rel);
       return { file, dur: mp3Seconds(rel), size: fs.statSync(path.join(ROOT, rel)).size };
     };
-    const data = { full: ch.full, summary: ch.summary || [], page: pages[n] };
+    const silent = (book.noFull || []).includes(kept[i]);   // summary only: no chapter recording on the site
+    const data = { full: silent ? [] : ch.full, summary: ch.summary || [], page: silent ? '' : pages[i] };
     const hasSum = data.summary.length > 0;          // a book may have no chapter summaries
     const json = JSON.stringify(data);
     const text = `${n}-${crypto.createHash('sha1').update(json).digest('hex').slice(0, 8)}.json`;
     fs.writeFileSync(path.join(out, text), json);
-    return { n, title: ch.title.replace(/^[०-९]+\.\s*/, ''), text, full: track(''), sum: hasSum ? track('_summary') : null };   // the site numbers chapters itself
+    return { n, num, title: ch.title.replace(/^[०-९]+\.\s*/, ''), text, full: silent ? null : track(''), sum: hasSum ? track('_summary') : null };   // the site numbers chapters itself
   });
   const { lines, audioDir, web, ...rest } = book;
   console.log(book.slug, chapters.length, 'tracks,', chapters.filter(c => c.sum).length, 'summaries,',
-    Math.round(chapters.reduce((s, c) => s + c.full.dur, 0) / 60), 'minutes');
+    Math.round(chapters.reduce((s, c) => s + (c.full ? c.full.dur : 0), 0) / 60), 'minutes');
   return { ...rest, audioBase: web || audioDir + '/', chapters };
 });
 

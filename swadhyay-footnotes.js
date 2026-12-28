@@ -193,7 +193,8 @@
   function open(doc, note, ref) {
     close();
     ensureStyle(doc);
-    var theme = doc.body.classList.contains("rdr-night") ? " fn-night" : doc.body.classList.contains("rdr-sepia") ? " fn-sepia" : "";
+    var page = doc.body.classList, root = doc.documentElement.classList;          // the reader marks <body>, the audio book page <html>
+    var theme = page.contains("rdr-night") || root.contains("th-dark") ? " fn-night" : page.contains("rdr-sepia") || root.contains("th-sepia") ? " fn-sepia" : "";
     var modal = doc.createElement("div");
     modal.className = "fn-modal" + theme;
     modal.setAttribute("role", "dialog");

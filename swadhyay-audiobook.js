@@ -62,10 +62,11 @@
     return f ? { book: book, n: n, sum: !!sum, ch: ch, dur: f.dur, size: f.size, url: media(book.audioBase + f.file) } : null;
   }
   function keyOf(t) { return t.book.slug + "/" + t.n + (t.sum ? "/s" : ""); }
-  function chapterName(book, n) { return n ? T("अध्याय ", "Chapter ") + n : book.chapters[n].title; }
-  function numbered(book, n) { return (n ? n + ". " : "") + book.chapters[n].title; }
-  function chapterCount(book) { return book.chapters.filter(function (c) { return c.n > 0; }).length; }
-  function totalSeconds(book) { return book.chapters.reduce(function (s, c) { return s + c.full.dur; }, 0); }
+  function numberOf(book, n) { var c = book.chapters[n]; return c.num === undefined ? n : c.num; }
+  function chapterName(book, n) { var k = numberOf(book, n); return k ? T("अध्याय ", "Chapter ") + k : book.chapters[n].title; }
+  function numbered(book, n) { var k = numberOf(book, n); return (k ? k + ". " : "") + book.chapters[n].title; }
+  function chapterCount(book) { return book.chapters.filter(function (c) { return numberOf(book, c.n) > 0; }).length; }
+  function totalSeconds(book) { return book.chapters.reduce(function (s, c) { return s + (c.full ? c.full.dur : 0); }, 0); }
   function urlOf(book, n, sum) {
     return "/audiobooks/" + book.slug + (n === undefined ? "" : "/" + n) + (sum ? "?saar=1" : "");
   }
@@ -391,7 +392,8 @@
     if (!t) return "";
     var on = cur && keyOf(cur) === keyOf(t);
     var title = book.chapters[n].title;
-    var name = sum ? (n ? T("अध्याय " + n + " का सारांश", "Chapter " + n + " summary") : title) : chapterName(book, n);
+    var k = numberOf(book, n);
+    var name = sum ? (k ? T("अध्याय " + k + " का सारांश", "Chapter " + k + " summary") : title) : chapterName(book, n);
     return '<li class="abk-row' + (on ? " is-current" : "") + (on && playing() ? " is-playing" : "") + '">' +
       '<button type="button" class="abk-row-main" data-abk="open" data-key="' + esc(keyOf(t)) + '">' +
       '<span class="abk-round soft">' + (sum ? I.doc : on && playing() ? I.pause : I.play) + '<span class="abk-eq" aria-hidden="true"><i></i><i></i><i></i></span></span>' +
@@ -452,7 +454,7 @@
       btn("mark", I.mark, T("बुकमार्क लगाएँ", "Bookmark this line"), "abk-ib abk-narrow") +
       btn("more", I.dots, T("और विकल्प", "More"), "abk-ib abk-narrow", ' aria-haspopup="true" aria-expanded="false"') + "</div>" +
       '<div class="abk-rhead"><div class="abk-tabs" role="tablist">' +
-      btn("rtab", I.headset + esc(T("अध्याय", "Chapter")), T("अध्याय", "Chapter"), "abk-tab" + (t.sum ? "" : " is-on"), ' data-tab="full"') +
+      btn("rtab", I.headset + esc(T("अध्याय", "Chapter")), T("अध्याय", "Chapter"), "abk-tab" + (t.sum ? "" : " is-on"), ' data-tab="full"' + (t.ch.full ? "" : " disabled")) +
       btn("rtab", I.doc + esc(T("सारांश", "Summary")), T("सारांश", "Summary"), "abk-tab" + (t.sum ? " is-on" : ""), ' data-tab="sum"' + (t.ch.sum ? "" : " disabled")) +
       "</div><span class=\"abk-sep\" aria-hidden=\"true\"></span>" +
       '<select class="abk-select" aria-label="' + esc(T("अध्याय चुनें", "Choose a chapter")) + '">' + book.chapters.map(function (c) {
@@ -461,7 +463,7 @@
       }).join("") + "</select></div>" +
       '<div class="abk-text" data-abk-text><p class="abk-empty">' + esc(T("पाठ लोड हो रहा है…", "Loading…")) + "</p></div>" +
       '<div class="abk-player' + (ui.tune ? " is-tune" : "") + '">' +
-      '<div class="abk-pinfo">' + coverImg(book, "abk-pcover") + '<span class="abk-grow"><b>' + esc((t.n ? chapterName(book, t.n) + " : " : "") + t.ch.title) + "</b><small>" +
+      '<div class="abk-pinfo">' + coverImg(book, "abk-pcover") + '<span class="abk-grow"><b>' + esc((numberOf(book, t.n) ? chapterName(book, t.n) + " : " : "") + t.ch.title) + "</b><small>" +
       esc(book.title + (t.sum ? " · " + T("सारांश", "Summary") : "")) + "</small></span></div>" +
       '<div class="abk-seekrow"><span class="abk-now">0:00</span><span class="abk-slash">/</span><span class="abk-total">' + clock(t.dur) + "</span>" +
       '<input type="range" class="abk-seek" min="0" max="1000" value="0" aria-label="' + esc(T("समय", "Seek")) + '">' + btn("focus", I.unfull, T("पूर्ण स्क्रीन से बाहर", "Exit full screen"), "abk-ib abk-unfull") + "</div>" +
@@ -541,7 +543,7 @@
   }
   /* a summary is set like the book's own prose (master.css: Heading, Normal) */
   function summaryPage(t, list) {
-    var name = T("सारांश", "Summary") + (t.n ? " " + t.n : "") + " – ";
+    var name = T("सारांश", "Summary") + (numberOf(t.book, t.n) ? " " + numberOf(t.book, t.n) : "") + " – ";
     // a recording opens by saying "अध्याय सार।" and the title: the heading stands for those two lines
     var opens = list.length > 1 && /सार।$/.test(list[0][1]);
     function said(i, text) { return '<span class="abk-l" data-i="' + i + '">' + esc(text) + "</span>"; }
@@ -618,6 +620,8 @@
       var doc = frame.contentDocument;
       if (!doc || !doc.body || !frame.isConnected) return;
       paintPage();
+      // footnotes open in the same pop-up as in the reader; they are never narrated
+      if (window.SwadhyayFootnotes) window.SwadhyayFootnotes.init(doc);
       if (!marked) markLines(doc, list);
       if (window.SwadhyayVerseFit) window.SwadhyayVerseFit.init(doc);
       doc.addEventListener("wheel", handScroll, { passive: true });
@@ -782,7 +786,7 @@
     if (show) {
       var href = urlOf(cur.book, cur.n, cur.sum);
       dock.innerHTML = '<a class="abk-dock-main" href="' + href + '">' + coverImg(cur.book, "abk-thumb") +
-        '<span class="abk-grow"><b>' + esc((cur.n ? chapterName(cur.book, cur.n) + " : " : "") + cur.ch.title) + "</b><small>" +
+        '<span class="abk-grow"><b>' + esc((numberOf(cur.book, cur.n) ? chapterName(cur.book, cur.n) + " : " : "") + cur.ch.title) + "</b><small>" +
         esc(cur.book.title + (cur.sum ? " · " + T("सारांश", "Summary") : "")) + "</small></span></a>" +
         btn("toggle", on ? I.pause : I.play, on ? T("रोकें", "Pause") : T("चलाएँ", "Play"), "abk-ib abk-dock-play") +
         '<a class="abk-ib abk-dock-open" href="' + href + '" aria-label="' + esc(T("प्लेयर खोलें", "Open player")) + '">' + I.up + "</a>" +
