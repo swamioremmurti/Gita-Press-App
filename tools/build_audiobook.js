@@ -184,6 +184,17 @@ const BOOKS = [{
   audioDir: 'assets/audio/saar_sangrah',
   web: 'https://media.swadhyay.app/media/audio/saar_sangrah/',
   numberFrom: 1
+}, {
+  slug: 'ek-sant-ki-vasiyat',
+  title: 'एक संत की वसीयत',
+  author: 'श्रद्धेय स्वामी श्रीरामसुखदासजी महाराज',
+  category: 'प्रवचन',
+  cover: 'assets/covers/ek-snt-kee-vaseeyat.webp',
+  bookFile: 'एक संत की वसीयत.html',
+  lines: 'audio-player/ek_sant_ki_vasiyat_lines.js',
+  audioDir: 'assets/audio/ek_sant_ki_vasiyat',
+  web: 'https://media.swadhyay.app/media/audio/ek_sant_ki_vasiyat/',
+  numberFrom: 1
 }];
 
 // length of an MP3 file in seconds, by walking its frames
