@@ -117,7 +117,7 @@
   audio.preload = "metadata";
   var cur = null;            // the loaded track
   var loadToken = 0, seekTo = 0, lastSaved = 0, blobUrl = null;
-  var ui = { sheet: "", focus: false, tune: false, dlTab: "done", detailTab: "full", cat: "", scrolledAt: 0, line: -1 };
+  var ui = { sheet: "", focus: false, tune: false, dlTab: "done", detailTab: "full", cat: "", author: "", scrolledAt: 0, line: -1 };
 
   function playing() { return !!cur && !audio.paused && !audio.ended; }
 
@@ -358,10 +358,21 @@
 
   function coverImg(book, cls) { return '<img class="' + cls + '" src="' + esc(media(book.cover)) + '" alt="' + esc(book.title) + '" loading="lazy">'; }
 
+  /* one name per author, whether or not a book gives the honorific */
+  function authorOf(b) { return String(b.author || "").replace(/^श्रद्धेय\s+/, ""); }
+
   function homeHtml() {
     var cats = [];
     BOOKS.forEach(function (b) { if (cats.indexOf(b.category) === -1) cats.push(b.category); });
-    var shown = BOOKS.filter(function (b) { return !ui.cat || b.category === ui.cat; });
+    var authors = [], count = {};
+    BOOKS.forEach(function (b) {
+      var a = authorOf(b);
+      if (!a) return;
+      if (!count[a]) { authors.push(a); count[a] = 0; }
+      count[a]++;
+    });
+    authors.sort(function (x, y) { return count[y] - count[x]; });
+    var shown = BOOKS.filter(function (b) { return (!ui.cat || b.category === ui.cat) && (!ui.author || authorOf(b) === ui.author); });
     var html = "";
 
     var l = store.last, t = l && track(BY_SLUG[l.slug], l.n, l.sum);
@@ -373,7 +384,13 @@
         '<span class="abk-bar"><i style="width:' + Math.min(100, at / t.dur * 100) + '%"></i></span></span><span class="abk-round">' + I.play + "</span></a>";
     }
 
-    html += '<h2 class="abk-h">' + esc(T("लोकप्रिय ऑडियो पुस्तकें", "Audio books")) + "</h2>" +
+    html += '<h2 class="abk-h">' + esc(T("लोकप्रिय ऑडियो पुस्तकें", "Audio books")) +
+      ' <span class="abk-count">(' + shown.length + (shown.length === BOOKS.length ? "" : " / " + BOOKS.length) + ")</span></h2>" +
+      (authors.length > 1 ? '<div class="abk-chips abk-authors" role="group" aria-label="' + esc(T("लेखक", "Author")) + '">' +
+        [""].concat(authors).map(function (a) {
+          var label = (a || T("सभी लेखक", "All authors")) + " (" + (a ? count[a] : BOOKS.length) + ")";
+          return btn("author", esc(label), label, "abk-chip" + (ui.author === a ? " is-on" : ""), ' data-author="' + esc(a) + '"');
+        }).join("") + "</div>" : "") +
       '<div class="abk-cards">' + shown.map(function (b) {
         return '<a class="abk-card" href="' + urlOf(b) + '">' + coverImg(b, "abk-card-cover") +
           "<b>" + esc(b.title) + "</b><small>" + chapterCount(b) + " " + esc(T("अध्याय", "chapters")) + " · " + esc(span(totalSeconds(b))) + "</small></a>";
@@ -938,6 +955,7 @@
     else if (a === "dl-cancel" && t) { var job = loading[t.url]; if (job && job.ctl) job.ctl.abort(); }
     else if (a === "dl-remove" && t) { if (window.confirm(T("इस डाउनलोड को हटाएँ?", "Remove this download?"))) removeDownload(t); }
     else if (a === "cat") { ui.cat = el.getAttribute("data-cat"); render(); }
+    else if (a === "author") { ui.author = el.getAttribute("data-author"); render(); }
     else if (a === "dtab") { ui.detailTab = el.getAttribute("data-tab"); render(); }
     else if (a === "rtab") {
       var sum = el.getAttribute("data-tab") === "sum", now = cur && track(cur.book, cur.n, sum);

@@ -4295,6 +4295,20 @@ a.tp-chip:hover { box-shadow: inset 0 0 0 1px var(--tp-gold); }
 .abk-card b, .abk-card small { padding: 0 .7rem; }
 .abk-card b { margin-top: .5rem; }
 .abk-card small { color: var(--a-muted); font-size: .76rem; }
+.abk-count { color: var(--a-muted); font-weight: 600; }
+.abk-authors { margin-bottom: .9rem; }
+@media (min-width: 900px) {
+  .abk-cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .abk-card b { font-size: .9rem; overflow-wrap: anywhere; }
+  .abk.content-pad:has(.abk-cards) { width: 80%; max-width: none; }
+}
+@media (max-width: 600px) {
+  .abk-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+  .abk-card { border-radius: 12px; }
+  .abk-card b, .abk-card small { padding: 0 .4rem; overflow-wrap: anywhere; }
+  .abk-card b { font-size: .8rem; line-height: 1.35; }
+  .abk-card small { font-size: .68rem; }
+}
 .abk-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
 .abk-chip { min-width: 3.2rem; padding: .45rem .9rem; border-radius: 10px; border: 1px solid var(--a-line); background: var(--a-soft); font-weight: 700; }
 .abk-chip.is-on { background: var(--a-maroon); border-color: var(--a-maroon); color: #fff !important; }
