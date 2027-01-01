@@ -14,11 +14,12 @@ const BOOKS = [{
   category: 'प्रवचन',
   cover: 'assets/covers/achhe-bano.jpg',
   bookFile: 'अच्छे बनो.html',                       // the same book in the library, for the "read the book" button
-  lines: 'audio-player/ache_bano_v2_lines.js',
-  audioDir: 'assets/audio/ache_bano_v2',
-  web: 'https://media.swadhyay.app/media/audio/ache_bano_v2/'
+  lines: 'audio-player/ache_bano_v3_lines.js',
+  audioDir: 'assets/audio/ache_bano_v3',
+  web: 'https://media.swadhyay.app/media/audio/ache_bano_v3/'
 }, {
   slug: 'adhyatmavishayak-patr',
+  unit: 'पत्र',
   title: 'अध्यात्मविषयक पत्र',
   author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
   category: 'प्रवचन',
@@ -59,7 +60,7 @@ const BOOKS = [{
   cover: 'assets/covers/geetaa-parhne-ke-laabh.webp',
   bookFile: 'गीता पढ़ने के लाभ ( त्याग से भगवत्प्राप्ति गजलगीता सहित).html',
   lines: 'audio-player/gita_labh_lines.js',
-  noFull: [4],
+  skip: [4],   // गजलगीता: no recording and no summary
   audioDir: 'assets/audio/gita_labh',
   web: 'https://media.swadhyay.app/media/audio/gita_labh/',
   numberFrom: 1
@@ -907,6 +908,7 @@ const BOOKS = [{
   numberFrom: 1
 }, {
   slug: 'uddhar-kaise-ho',
+  unit: 'पत्र',
   title: 'उद्धार कैसे हो',
   author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
   category: 'प्रवचन',
@@ -1083,8 +1085,7 @@ const BOOKS = [{
   lines: 'audio-player/amrit_vachan_lines.js',
   audioDir: 'assets/audio/amrit_vachan',
   web: 'https://media.swadhyay.app/media/audio/amrit_vachan/',
-  noFull: [4],   // गजलगीता: summary only
-  skip: [5]      // the song has no summary, so the whole track goes
+  skip: [4, 5]   // गजलगीता: no recording and no summary; the song has none either
 }, {
   slug: 'netron-mein-bhagavan',
   title: 'नेत्रों में भगवान् को बसा लें',
@@ -1177,6 +1178,393 @@ const BOOKS = [{
   lines: 'audio-player/mahabharat_patra_lines.js',
   audioDir: 'assets/audio/mahabharat_patra',
   web: 'https://media.swadhyay.app/media/audio/mahabharat_patra/'
+}, {
+  slug: 'nishkam-bhav',
+  title: 'निष्कामभाव से भगवत्प्राप्ति',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/nishkaamabhaav-se-bhagavatpraapti.webp',
+  bookFile: 'निष्कामभाव से भगवत्प्राप्ति.html',
+  lines: 'audio-player/nishkam_bhav_lines.js',
+  audioDir: 'assets/audio/nishkam_bhav',
+  web: 'https://media.swadhyay.app/media/audio/nishkam_bhav/',
+}, {
+  slug: 'prem-prapti-upay',
+  title: 'भगवत्प्रेम प्राप्ति के उपाय',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/bhagavatprem-praapti-ke-upaay.webp',
+  bookFile: 'भगवत्प्रेम प्राप्ति के उपाय.html',
+  lines: 'audio-player/prem_prapti_upay_lines.js',
+  audioDir: 'assets/audio/prem_prapti_upay',
+  web: 'https://media.swadhyay.app/media/audio/prem_prapti_upay/',
+}, {
+  slug: 'pratikulta-prasannata',
+  title: 'प्रतिकूलता में प्रसन्नता',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/pratikoolataa-men-prasannataa.webp',
+  bookFile: 'प्रतिकूलता में प्रसन्नता.html',
+  lines: 'audio-player/pratikulta_prasannata_lines.js',
+  audioDir: 'assets/audio/pratikulta_prasannata',
+  web: 'https://media.swadhyay.app/media/audio/pratikulta_prasannata/',
+  numberFrom: 1
+}, {
+  slug: 'kalyan-kaise-ho',
+  title: 'कल्याण कैसे हो',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/kalyan-kaise-ho.webp',
+  bookFile: 'कल्याण कैसे हो.html',
+  lines: 'audio-player/kalyan_kaise_ho_lines.js',
+  audioDir: 'assets/audio/kalyan_kaise_ho',
+  web: 'https://media.swadhyay.app/media/audio/kalyan_kaise_ho/',
+  numberFrom: 1
+}, {
+  slug: 'satsang-marmik',
+  title: 'सत्संग की मार्मिक बातें',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/satsng-kee-maarmik-baaten.webp',
+  bookFile: 'सत्संग की मार्मिक बातें.html',
+  lines: 'audio-player/satsang_marmik_lines.js',
+  audioDir: 'assets/audio/satsang_marmik',
+  web: 'https://media.swadhyay.app/media/audio/satsang_marmik/',
+}, {
+  slug: 'chinta-shok',
+  title: 'चिन्ता शोक कैसे मिटें',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/chintaa-shok-kaise-miten.webp',
+  bookFile: 'चिन्ता शोक कैसे मिटें.html',
+  lines: 'audio-player/chinta_shok_lines.js',
+  audioDir: 'assets/audio/chinta_shok',
+  web: 'https://media.swadhyay.app/media/audio/chinta_shok/',
+  numberFrom: 1
+}, {
+  slug: 'dukhon-ka-nash',
+  title: 'दुःखोंका नाश कैसे हो',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/duhkhonkaa-naash-kaise-ho.webp',
+  bookFile: 'दुःखोंका नाश कैसे हो.html',
+  lines: 'audio-player/dukhon_ka_nash_lines.js',
+  audioDir: 'assets/audio/dukhon_ka_nash',
+  web: 'https://media.swadhyay.app/media/audio/dukhon_ka_nash/',
+}, {
+  slug: 'karnavas-satsang',
+  title: 'कर्णवास का सत्संग',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/karnavaas-kaa-satsng.webp',
+  bookFile: 'कर्णवास का सत्संग.html',
+  lines: 'audio-player/karnavas_satsang_lines.js',
+  audioDir: 'assets/audio/karnavas_satsang',
+  web: 'https://media.swadhyay.app/media/audio/karnavas_satsang/',
+}, {
+  slug: 'striyon-kartavya',
+  title: 'स्त्रियों के लिये कर्तव्य शिक्षा',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/striyon-ke-liye-kartavy-shikshaa.webp',
+  bookFile: 'स्त्रियों के लिये कर्तव्य शिक्षा.html',
+  lines: 'audio-player/striyon_kartavya_lines.js',
+  audioDir: 'assets/audio/striyon_kartavya',
+  web: 'https://media.swadhyay.app/media/audio/striyon_kartavya/',
+}, {
+  slug: 'amulya-samay',
+  title: 'अमूल्य समय का सदुपयोग',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/amulya-samay-ka-sadupayog.webp',
+  bookFile: 'अमूल्य समय का सदुपयोग.html',
+  lines: 'audio-player/amulya_samay_lines.js',
+  audioDir: 'assets/audio/amulya_samay',
+  web: 'https://media.swadhyay.app/media/audio/amulya_samay/',
+}, {
+  slug: 'shanti-upay',
+  title: 'शान्ति का उपाय',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/shaanti-kaa-upaay.webp',
+  bookFile: 'शान्ति का उपाय.html',
+  lines: 'audio-player/shanti_upay_lines.js',
+  audioDir: 'assets/audio/shanti_upay',
+  web: 'https://media.swadhyay.app/media/audio/shanti_upay/',
+}, {
+  slug: 'siddhant-rahasya',
+  title: 'सिद्धान्त एवं रहस्य की बातें',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/siddhaant-evn-rahasy-kee-baaten.webp',
+  bookFile: 'सिद्धान्त एवं रहस्य की बातें.html',
+  lines: 'audio-player/siddhant_rahasya_lines.js',
+  audioDir: 'assets/audio/siddhant_rahasya',
+  web: 'https://media.swadhyay.app/media/audio/siddhant_rahasya/',
+}, {
+  slug: 'sachchi-salah',
+  title: 'सच्ची सलाह',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/sachchee-salaah.webp',
+  bookFile: 'सच्ची सलाह.html',
+  lines: 'audio-player/sachchi_salah_lines.js',
+  audioDir: 'assets/audio/sachchi_salah',
+  web: 'https://media.swadhyay.app/media/audio/sachchi_salah/',
+}, {
+  slug: 'sadhan-avashyakta',
+  title: 'साधन की आवश्यकता',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/saadhan-kee-aavashyakataa.webp',
+  bookFile: 'साधन की आवश्यकता.html',
+  lines: 'audio-player/sadhan_avashyakta_lines.js',
+  audioDir: 'assets/audio/sadhan_avashyakta',
+  web: 'https://media.swadhyay.app/media/audio/sadhan_avashyakta/',
+}, {
+  slug: 'adhyatmik-pravachan',
+  title: 'आध्यात्मिक प्रवचन',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/aadhyaatmik-pravachan.webp',
+  bookFile: 'आध्यात्मिक प्रवचन.html',
+  lines: 'audio-player/adhyatmik_pravachan_lines.js',
+  audioDir: 'assets/audio/adhyatmik_pravachan',
+  web: 'https://media.swadhyay.app/media/audio/adhyatmik_pravachan/',
+}, {
+  slug: 'parmarth-sutra',
+  title: 'परमार्थ सूत्र संग्रह',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/paramaarth-sootr-sngrah.webp',
+  bookFile: 'परमार्थ सूत्र संग्रह.html',
+  lines: 'audio-player/parmarth_sutra_lines.js',
+  audioDir: 'assets/audio/parmarth_sutra',
+  web: 'https://media.swadhyay.app/media/audio/parmarth_sutra/',
+}, {
+  slug: 'isi-janm',
+  title: 'इसी जन्ममें परमात्मप्राप्ति',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/isee-janmamen-paramaatmapraapti.webp',
+  bookFile: 'इसी जन्ममें परमात्मप्राप्ति.html',
+  lines: 'audio-player/isi_janm_lines.js',
+  audioDir: 'assets/audio/isi_janm',
+  web: 'https://media.swadhyay.app/media/audio/isi_janm/',
+}, {
+  slug: 'amulya-shiksha',
+  title: 'अमूल्य शिक्षा',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/amulya-shiksha.jpg',
+  bookFile: 'अमूल्य शिक्षा.html',
+  lines: 'audio-player/amulya_shiksha_lines.js',
+  audioDir: 'assets/audio/amulya_shiksha',
+  web: 'https://media.swadhyay.app/media/audio/amulya_shiksha/',
+  numberFrom: 1
+}, {
+  slug: 'hamara-ashcharya',
+  title: 'हमारा आश्चर्य',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/hamaaraa-aashchary.webp',
+  bookFile: 'हमारा आश्चर्य.html',
+  lines: 'audio-player/hamara_ashcharya_lines.js',
+  audioDir: 'assets/audio/hamara_ashcharya',
+  web: 'https://media.swadhyay.app/media/audio/hamara_ashcharya/',
+}, {
+  slug: 'mera-anubhav',
+  title: 'मेरा अनुभव',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/meraa-anubhav.webp',
+  bookFile: 'मेरा अनुभव.html',
+  lines: 'audio-player/mera_anubhav_lines.js',
+  audioDir: 'assets/audio/mera_anubhav',
+  web: 'https://media.swadhyay.app/media/audio/mera_anubhav/',
+}, {
+  slug: 'nishkam-shraddha',
+  title: 'निष्काम श्रद्धा और प्रेम',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/nishkaam-shraddhaa-aur-prem.webp',
+  bookFile: 'निष्काम श्रद्धा और प्रेम.html',
+  lines: 'audio-player/nishkam_shraddha_lines.js',
+  audioDir: 'assets/audio/nishkam_shraddha',
+  web: 'https://media.swadhyay.app/media/audio/nishkam_shraddha/',
+}, {
+  slug: 'prem-ekta',
+  title: 'प्रेम में विलक्षण एकता',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/prem-men-vilakshan-ekataa.webp',
+  bookFile: 'प्रेम में विलक्षण एकता.html',
+  lines: 'audio-player/prem_ekta_lines.js',
+  audioDir: 'assets/audio/prem_ekta',
+  web: 'https://media.swadhyay.app/media/audio/prem_ekta/',
+}, {
+  slug: 'bhagavan-svabhav',
+  title: 'भगवान् के स्वभाव का रहस्य',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/bhagavaan-ke-svabhaav-kaa-rahasy.webp',
+  bookFile: 'भगवान् के स्वभाव का रहस्य.html',
+  lines: 'audio-player/bhagavan_svabhav_lines.js',
+  audioDir: 'assets/audio/bhagavan_svabhav',
+  web: 'https://media.swadhyay.app/media/audio/bhagavan_svabhav/',
+}, {
+  slug: 'rahasyamay-pravachan',
+  title: 'रहस्यमय प्रवचन',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/rahasyamay-pravachan.webp',
+  bookFile: 'रहस्यमय प्रवचन.html',
+  lines: 'audio-player/rahasyamay_pravachan_lines.js',
+  audioDir: 'assets/audio/rahasyamay_pravachan',
+  web: 'https://media.swadhyay.app/media/audio/rahasyamay_pravachan/',
+}, {
+  slug: 'param-seva',
+  title: 'परम सेवा',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/param-sevaa.webp',
+  bookFile: 'परम सेवा.html',
+  lines: 'audio-player/param_seva_lines.js',
+  audioDir: 'assets/audio/param_seva',
+  web: 'https://media.swadhyay.app/media/audio/param_seva/',
+}, {
+  slug: 'bhav-pradhanta',
+  title: 'भगवत्प्राप्तिमें भावकी प्रधानता',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/bhagavatpraaptimen-bhaavakee-pradhaanataa.webp',
+  bookFile: 'भगवत्प्राप्तिमें भावकी प्रधानता.html',
+  lines: 'audio-player/bhav_pradhanta_lines.js',
+  audioDir: 'assets/audio/bhav_pradhanta',
+  web: 'https://media.swadhyay.app/media/audio/bhav_pradhanta/',
+}, {
+  slug: 'updeshprad-kahaniyan',
+  title: 'उपदेशप्रद कहानियाँ',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/upadeshaprad-kahaaniyaan.webp',
+  bookFile: 'उपदेशप्रद कहानियाँ.html',
+  lines: 'audio-player/updeshprad_kahaniyan_lines.js',
+  audioDir: 'assets/audio/updeshprad_kahaniyan',
+  web: 'https://media.swadhyay.app/media/audio/updeshprad_kahaniyan/',
+}, {
+  slug: 'apatra-prapti',
+  title: 'अपात्रको भी भगवत्प्राप्ति',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/apatra-ko-bhi-bhagwatprapti.webp',
+  bookFile: 'अपात्रको भी भगवत्प्राप्ति.html',
+  lines: 'audio-player/apatra_prapti_lines.js',
+  audioDir: 'assets/audio/apatra_prapti',
+  web: 'https://media.swadhyay.app/media/audio/apatra_prapti/',
+}, {
+  slug: 'sadhan-navnit',
+  title: 'साधन नवनीत',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/saadhan-navaneet.webp',
+  bookFile: 'साधन नवनीत.html',
+  lines: 'audio-player/sadhan_navnit_lines.js',
+  audioDir: 'assets/audio/sadhan_navnit',
+  web: 'https://media.swadhyay.app/media/audio/sadhan_navnit/',
+}, {
+  slug: 'sadhanopayogi-patr',
+  title: 'साधनोपयोगी पत्र',
+  unit: 'पत्र',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/saadhanopayogee-patr.webp',
+  bookFile: 'साधनोपयोगी पत्र.html',
+  lines: 'audio-player/sadhanopayogi_patr_lines.js',
+  audioDir: 'assets/audio/sadhanopayogi_patr',
+  web: 'https://media.swadhyay.app/media/audio/sadhanopayogi_patr/',
+}, {
+  slug: 'dharm-labh',
+  title: 'धर्मसे लाभ और अधर्म से हानि',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/dharmase-laabh-aur-adharm-se-haani.webp',
+  bookFile: 'धर्मसे लाभ और अधर्म से हानि.html',
+  lines: 'audio-player/dharm_labh_lines.js',
+  audioDir: 'assets/audio/dharm_labh',
+  web: 'https://media.swadhyay.app/media/audio/dharm_labh/',
+}, {
+  slug: 'pratyaksh-darshan',
+  title: 'प्रत्यक्ष भगवद्दर्शन के उपाय',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/pratyaksh-bhagavaddarshan-ke-upaay.webp',
+  bookFile: 'प्रत्यक्ष भगवद्दर्शन के उपाय.html',
+  lines: 'audio-player/pratyaksh_darshan_lines.js',
+  audioDir: 'assets/audio/pratyaksh_darshan',
+  web: 'https://media.swadhyay.app/media/audio/pratyaksh_darshan/',
+}, {
+  slug: 'paramarthik-patr',
+  title: 'पारमार्थिक पत्र',
+  unit: 'पत्र',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/paaramaarthik-patr.webp',
+  bookFile: 'पारमार्थिक पत्र.html',
+  lines: 'audio-player/paramarthik_patr_lines.js',
+  audioDir: 'assets/audio/paramarthik_patr',
+  web: 'https://media.swadhyay.app/media/audio/paramarthik_patr/',
+}, {
+  slug: 'atmoddhar-sadhan',
+  title: 'आत्मोद्धारके साधन भाग - १',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/atmoddhar-ke-sadhan-bhag-1.webp',
+  bookFile: 'आत्मोद्धारके साधन भाग - १.html',
+  lines: 'audio-player/atmoddhar_sadhan_lines.js',
+  audioDir: 'assets/audio/atmoddhar_sadhan',
+  web: 'https://media.swadhyay.app/media/audio/atmoddhar_sadhan/',
+}, {
+  slug: 'paramanand-kheti',
+  title: 'परमानन्द की खेती',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/paramaanand-kee-khetee.webp',
+  bookFile: 'परमानन्द की खेती.html',
+  lines: 'audio-player/paramanand_kheti_lines.js',
+  audioDir: 'assets/audio/paramanand_kheti',
+  web: 'https://media.swadhyay.app/media/audio/paramanand_kheti/',
+}, {
+  slug: 'atmoddhar-saral',
+  title: 'आत्मोद्धारके सरल उपाय',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/atmoddhar-ke-saral-upay.webp',
+  bookFile: 'आत्मोद्धारके सरल उपाय.html',
+  lines: 'audio-player/atmoddhar_saral_lines.js',
+  audioDir: 'assets/audio/atmoddhar_saral',
+  web: 'https://media.swadhyay.app/media/audio/atmoddhar_saral/',
+}, {
+  slug: 'shikshaprad-patr',
+  title: 'शिक्षाप्रद पत्र',
+  unit: 'पत्र',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/shikshaaprad-patr.webp',
+  bookFile: 'शिक्षाप्रद पत्र.html',
+  lines: 'audio-player/shikshaprad_patr_lines.js',
+  audioDir: 'assets/audio/shikshaprad_patr',
+  web: 'https://media.swadhyay.app/media/audio/shikshaprad_patr/',
+}, {
+  slug: 'vyavahar-kala',
+  title: 'व्यवहारमें परमार्थकी कला',
+  author: 'श्रद्धेय श्रीजयदयालजी गोयन्दका',
+  category: 'प्रवचन',
+  cover: 'assets/covers/vyavahaaramen-paramaarthakee-kalaa.webp',
+  bookFile: 'व्यवहारमें परमार्थकी कला.html',
+  lines: 'audio-player/vyavahar_kala_lines.js',
+  audioDir: 'assets/audio/vyavahar_kala',
+  web: 'https://media.swadhyay.app/media/audio/vyavahar_kala/',
 }];
 
 // length of an MP3 file in seconds, by walking its frames
@@ -1225,6 +1613,8 @@ function bookPages(book, chapters) {
   });
 }
 
+// --local: play the copies on this computer (to listen before uploading). Build without it before committing.
+const LOCAL = process.argv.includes('--local');
 const catalogue = BOOKS.map(book => {
   const box = { window: {} };
   vm.createContext(box);
@@ -1239,27 +1629,32 @@ const catalogue = BOOKS.map(book => {
   const kept = box.window.BOOK.map((ch, k) => k).slice(first).filter(k => !(book.skip || []).includes(k));
   const listed = kept.map(k => box.window.BOOK[k]);
   const pages = bookPages(book, listed);
+  let pending = 0;                                          // summaries still to be redone (50 s or less), tagged on the book's card
   const chapters = listed.map((ch, i) => {
     const n = i;                                             // the player finds a chapter by its place in this list
     const id = 'ch' + String(kept[i]).padStart(2, '0');
     const num = i + (book.coverTrack ? 1 : book.numberFrom || 0);   // the number shown; 0 is front matter
     const track = (suffix) => {
-      const file = `${id}${suffix}.mp3`, rel = `${book.audioDir}/${file}`;
+      const cut = `${id}${suffix}_v2.mp3`;     // a re-cut chapter (drop_dates.py): new name, as the old one is cached
+      const file = fs.existsSync(path.join(ROOT, book.audioDir, cut)) ? cut : `${id}${suffix}.mp3`, rel = `${book.audioDir}/${file}`;
       if (!fs.existsSync(path.join(ROOT, rel))) throw new Error('missing recording ' + rel);
       return { file, dur: mp3Seconds(rel), size: fs.statSync(path.join(ROOT, rel)).size };
     };
     const silent = (book.noFull || []).includes(kept[i]);   // summary only: no chapter recording on the site
     const data = { full: silent ? [] : ch.full, summary: ch.summary || [], page: silent ? '' : pages[i] };
     const hasSum = data.summary.length > 0;          // a book may have no chapter summaries
+    const sum = hasSum ? track('_summary') : null;
+    // a chapter of 2,500 characters or less is too small for a longer summary
+    if (sum && sum.dur <= 50 && ch.full.reduce((s, l) => s + l[1].length, 0) > 2500) pending++;
     const json = JSON.stringify(data);
     const text = `${n}-${crypto.createHash('sha1').update(json).digest('hex').slice(0, 8)}.json`;
     fs.writeFileSync(path.join(out, text), json);
-    return { n, num, title: ch.title.replace(/^[०-९]+\.\s*/, ''), text, full: silent ? null : track(''), sum: hasSum ? track('_summary') : null };   // the site numbers chapters itself
+    return { n, num, title: ch.title.replace(/^[०-९]+\.\s*/, ''), text, full: silent ? null : track(''), sum };   // the site numbers chapters itself
   });
   const { lines, audioDir, web, ...rest } = book;
   console.log(book.slug, chapters.length, 'tracks,', chapters.filter(c => c.sum).length, 'summaries,',
     Math.round(chapters.reduce((s, c) => s + (c.full ? c.full.dur : 0), 0) / 60), 'minutes');
-  return { ...rest, audioBase: web || audioDir + '/', chapters };
+  return { ...rest, audioBase: (!LOCAL && web) || audioDir + '/', pending, chapters };
 });
 
 fs.writeFileSync(path.join(ROOT, 'swadhyay-audiobook-data.js'),

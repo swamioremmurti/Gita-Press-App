@@ -1607,7 +1607,7 @@
     myreads: ["अध्ययन", "My Reading"], authors: ["लेखक", "Lekhak"], chat: ["प्रश्नोत्तर", "Q & A"],
     panchang: ["पंचांग", "Panchang"], admin: ["एडमिन पैनल", "Admin Panel"], settings: ["सेटिंग्स", "Settings"],
     help: ["सहायता", "Help"], feedback: ["विषय सुधार", "Feedback"],
-    gita: ["गीता LMS", "Gita LMS"], audio: ["ऑडियो", "Audio"], audiobooks: ["ऑडियो पुस्तकें", "Audio Books"], sankalp: ["पाठ-संकल्प", "Path Sankalp"], vrat: ["व्रत एवं पर्व", "Vrats & Festivals"], temples: ["मन्दिर", "Temples"],
+    gita: ["गीता LMS", "Gita LMS"], audio: ["ऑडियो", "Audio"], audiobooks: ["ऑडियो पुस्तकें", "Audio Books"], stotraaudio: ["स्तोत्र ऑडियो", "Stotra Audio"], sankalp: ["पाठ-संकल्प", "Path Sankalp"], vrat: ["व्रत एवं पर्व", "Vrats & Festivals"], temples: ["मन्दिर", "Temples"],
     prashnavali: ["प्रश्नावली", "Prashnavali"], shalaka: ["राम शलाका", "Ram Shalaka"], hanuman: ["हनुमान प्रश्नावली", "Hanuman Prashnavali"], vangmay: ["वाङ्मय", "Vangmay"], stotras: ["स्तोत्र", "Stotras"]
   };
   var SHELL_TITLES = [
@@ -6267,7 +6267,7 @@
 
   function setActiveNav(path) {
     var map = { "": "home", "library": "library", "favorites": "favorites", "myreads": "myreads", "notes": "notes", "chat": "chat", "settings": "settings", "panchang": "panchang", "help": "help", "feedback": "feedback", "authors": "authors", "author": "authors", "audio": "audio", "gita": "gita", "sankalp": "home", "vrat": "home", "shalaka": "shalaka", "hanuman": "hanuman", "vangmay": "vangmay", "stotras": "stotras", "stotra": "stotras", "temples": "temples", "admin": "admin", "login": "login", "signup": "login" };
-    var key = map[path.split("/")[0]] || "";
+    var key = path.indexOf("audio/stotras") === 0 ? "stotraaudio" : map[path.split("/")[0]] || "";
     document.querySelectorAll("[data-nav]").forEach(function (el) {
       el.classList.toggle("active", el.getAttribute("data-nav") === key);
     });
@@ -6368,6 +6368,10 @@
       setMeta("Swadhyay | स्वाध्याय — " + (ab ? ab.title + " | ऑडियो पुस्तक | " + ab.author : "ऑडियो पुस्तकें | Audio Books"),
         ab ? ab.title + " — अध्याय-वार ऑडियो, साथमें पाठ और सारांश।" : "धार्मिक ग्रंथ सुनें और साथमें पढ़ें। Listen to Hindu scriptures with the text.",
         ab ? "/audiobooks/" + ab.slug : "/audiobooks");
+      return;
+    }
+    if (seg[0] === "audio" && seg[1] === "stotras") {
+      setMeta("Swadhyay | स्वाध्याय — स्तोत्र ऑडियो | Stotra Audio", "स्तोत्र सुनें और साथमें पढ़ें। Listen to stotras with the text.", "/" + seg.slice(0, 4).join("/"));
       return;
     }
     if (seg[0] === "stotra" && seg[1] !== undefined) {
@@ -6475,6 +6479,7 @@
     else if (seg[0] === "login") { if (isLoggedIn()) { navigate("/"); return; } html = viewLogin(); }
     else if (seg[0] === "signup") { if (isLoggedIn()) { navigate("/"); return; } html = viewSignup(); }
     else if (seg[0] === "authors") { html = viewAuthors(); }
+    else if (seg[0] === "audio" && seg[1] === "stotras") { html = window.SwadhyayStotraAudio ? window.SwadhyayStotraAudio.pageHtml() : viewHome(); }
     else if (seg[0] === "audio") { html = window.SwadhyayAudio ? window.SwadhyayAudio.pageHtml() : viewHome(); }
     else if (seg[0] === "audiobooks") { html = window.SwadhyayAudiobook ? window.SwadhyayAudiobook.pageHtml() : viewHome(); }
     else if (seg[0] === "vrat") { html = seg[1] ? viewVrat(decodeURIComponent(seg[1])) : viewVratList(); }
@@ -6535,6 +6540,7 @@
     if (window.SwadhyayAudiobook) window.SwadhyayAudiobook.mount({ tx: tx, toast: toast, navigate: navigate, segs: seg, params: r.params,
       bookCss: SITE_STATE.css && SITE_STATE.css.books,
       bookUrl: function (file) { var b = BOOKS.filter(function (x) { return x.file === file; })[0]; return b ? bookPath(b) : null; } });
+    if (window.SwadhyayStotraAudio) window.SwadhyayStotraAudio.mount({ tx: tx, segs: seg });
     if (window.SwadhyayDaily) window.SwadhyayDaily.mount({ tx: tx, toast: toast });
     if (seg[0] === "vrat") { if (seg[1]) loadVratDetail(decodeURIComponent(seg[1])); else wireVratList(); }
     if (window.SwadhyaySankalp && seg[0] === "sankalp") window.SwadhyaySankalp.mount({ tx: tx, toast: toast });

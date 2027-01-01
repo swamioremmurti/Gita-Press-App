@@ -63,7 +63,9 @@
   }
   function keyOf(t) { return t.book.slug + "/" + t.n + (t.sum ? "/s" : ""); }
   function numberOf(book, n) { var c = book.chapters[n]; return c.num === undefined ? n : c.num; }
-  function chapterName(book, n) { var k = numberOf(book, n); return k ? T("अध्याय ", "Chapter ") + k : book.chapters[n].title; }
+  /* what one part of a book is called: लेख, unless the book says otherwise (पत्र) */
+  function unitOf(book) { return book.unit || "लेख"; }
+  function chapterName(book, n) { var k = numberOf(book, n); return k ? T(unitOf(book) + " ", "Chapter ") + k : book.chapters[n].title; }
   function numbered(book, n) { var k = numberOf(book, n); return (k ? k + ". " : "") + book.chapters[n].title; }
   function chapterCount(book) { return book.chapters.filter(function (c) { return numberOf(book, c.n) > 0; }).length; }
   function totalSeconds(book) { return book.chapters.reduce(function (s, c) { return s + (c.full ? c.full.dur : 0); }, 0); }
@@ -393,7 +395,8 @@
         }).join("") + "</div>" : "") +
       '<div class="abk-cards">' + shown.map(function (b) {
         return '<a class="abk-card" href="' + urlOf(b) + '">' + coverImg(b, "abk-card-cover") +
-          "<b>" + esc(b.title) + "</b><small>" + chapterCount(b) + " " + esc(T("अध्याय", "chapters")) + " · " + esc(span(totalSeconds(b))) + "</small></a>";
+          (b.pending ? '<span class="abk-tag">' + esc(T("सारांश बाकी", "Summaries pending")) + "</span>" : "") +
+          "<b>" + esc(b.title) + "</b><small>" + chapterCount(b) + " " + esc(T(unitOf(b), "chapters")) + " · " + esc(span(totalSeconds(b))) + "</small></a>";
       }).join("") + "</div>";
     if (!BOOKS.length) html += '<p class="abk-empty">' + esc(T("ऑडियो पुस्तकें शीघ्र ही जोड़ी जाएँगी।", "Audio books will be added soon.")) + "</p>";
 
@@ -409,12 +412,10 @@
     if (!t) return "";
     var on = cur && keyOf(cur) === keyOf(t);
     var title = book.chapters[n].title;
-    var k = numberOf(book, n);
-    var name = sum ? (k ? T("अध्याय " + k + " का सारांश", "Chapter " + k + " summary") : title) : chapterName(book, n);
     return '<li class="abk-row' + (on ? " is-current" : "") + (on && playing() ? " is-playing" : "") + '">' +
       '<button type="button" class="abk-row-main" data-abk="open" data-key="' + esc(keyOf(t)) + '">' +
       '<span class="abk-round soft">' + (sum ? I.doc : on && playing() ? I.pause : I.play) + '<span class="abk-eq" aria-hidden="true"><i></i><i></i><i></i></span></span>' +
-      '<span class="abk-grow"><span class="abk-name"><b>' + esc(name) + "</b>" + (title === name ? "" : "<small>" + esc(title) + "</small>") + "</span>" +
+      '<span class="abk-grow"><span class="abk-name"><b>' + esc(title) + "</b></span>" +
       '<em class="abk-nowline">' + nowText(on) + "</em></span>" +
       '<span class="abk-time">' + clock(t.dur) + "</span></button>" +
       '<span class="abk-rowdl" data-abk-dl="' + esc(keyOf(t)) + '">' + downloadButton(t) + "</span></li>";
@@ -437,13 +438,13 @@
       "</div>" +
       '<div class="abk-hero">' + coverImg(book, "abk-hero-cover") + "<div><h1>" + esc(book.title) + '</h1><p class="abk-author">' + esc(book.author) + "</p>" +
       '<p class="abk-fact">' + I.headset + esc(T("ऑडियो पुस्तक", "Audio book")) + "</p>" +
-      '<p class="abk-fact">' + I.book + chapterCount(book) + " " + esc(T("अध्याय", "chapters")) + "</p>" +
+      '<p class="abk-fact">' + I.book + chapterCount(book) + " " + esc(T(unitOf(book), "chapters")) + "</p>" +
       '<p class="abk-fact">' + I.list + esc(T("कुल अवधि: ", "Length: ") + span(totalSeconds(book))) + "</p></div></div>" +
       '<button type="button" class="abk-cta" data-abk="resume" data-slug="' + esc(book.slug) + '">' + I.play +
       esc(resume ? T("आगे सुनें · ", "Continue · ") + chapterName(book, resume.n) : T("सुनना प्रारम्भ करें", "Start listening")) + "</button>" +
-      '<h2 class="abk-h abk-listhead">' + esc(T("अध्याय सूची", "Chapters")) + "</h2>" +
+      '<h2 class="abk-h abk-listhead">' + esc(T(unitOf(book) + " सूची", "Chapters")) + "</h2>" +
       (hasSum ? '<div class="abk-tabs abk-listtabs" role="tablist">' +
-      btn("dtab", esc(T("अध्याय", "Chapters")), T("अध्याय", "Chapters"), "abk-tab" + (sum ? "" : " is-on"), ' data-tab="full"') +
+      btn("dtab", esc(T(unitOf(book), "Chapters")), T(unitOf(book), "Chapters"), "abk-tab" + (sum ? "" : " is-on"), ' data-tab="full"') +
       btn("dtab", esc(T("सारांश", "Summaries")), T("सारांश", "Summaries"), "abk-tab" + (sum ? " is-on" : ""), ' data-tab="sum"') +
       "</div>" : "") +
       '<ul class="abk-list">' + book.chapters.map(function (c) { return rowHtml(book, c.n, sum); }).join("") + "</ul>" +
@@ -471,10 +472,10 @@
       btn("mark", I.mark, T("बुकमार्क लगाएँ", "Bookmark this line"), "abk-ib abk-narrow") +
       btn("more", I.dots, T("और विकल्प", "More"), "abk-ib abk-narrow", ' aria-haspopup="true" aria-expanded="false"') + "</div>" +
       '<div class="abk-rhead"><div class="abk-tabs" role="tablist">' +
-      btn("rtab", I.headset + esc(T("अध्याय", "Chapter")), T("अध्याय", "Chapter"), "abk-tab" + (t.sum ? "" : " is-on"), ' data-tab="full"' + (t.ch.full ? "" : " disabled")) +
+      btn("rtab", I.headset + esc(T(unitOf(book), "Chapter")), T(unitOf(book), "Chapter"), "abk-tab" + (t.sum ? "" : " is-on"), ' data-tab="full"' + (t.ch.full ? "" : " disabled")) +
       btn("rtab", I.doc + esc(T("सारांश", "Summary")), T("सारांश", "Summary"), "abk-tab" + (t.sum ? " is-on" : ""), ' data-tab="sum"' + (t.ch.sum ? "" : " disabled")) +
       "</div><span class=\"abk-sep\" aria-hidden=\"true\"></span>" +
-      '<select class="abk-select" aria-label="' + esc(T("अध्याय चुनें", "Choose a chapter")) + '">' + book.chapters.map(function (c) {
+      '<select class="abk-select" aria-label="' + esc(T(unitOf(book) + " चुनें", "Choose a chapter")) + '">' + book.chapters.map(function (c) {
         if (!track(book, c.n, t.sum)) return "";
         return '<option value="' + c.n + '"' + (c.n === t.n ? " selected" : "") + ">" + esc(numbered(book, c.n)) + "</option>";
       }).join("") + "</select></div>" +
@@ -487,9 +488,9 @@
       '<div class="abk-ctrls">' +
       btn("playlist", I.list, T("प्ले लिस्ट", "Playlist"), "abk-sq abk-narrow") +
       btn("back10", I.back10, "-10s") +
-      btn("prev", I.prev, T("पिछला अध्याय", "Previous chapter")) +
+      btn("prev", I.prev, T("पिछला " + unitOf(book), "Previous chapter")) +
       btn("toggle", playing() ? I.pause : I.play, T("चलाएँ या रोकें", "Play or pause"), "abk-main") +
-      btn("next", I.next, T("अगला अध्याय", "Next chapter")) +
+      btn("next", I.next, T("अगला " + unitOf(book), "Next chapter")) +
       btn("fwd10", I.fwd10, "+10s") +
       btn("tune", ui.tune ? I.close : I.gear, T("सेटिंग्स", "Settings"), "abk-sq abk-narrow", ' aria-expanded="' + !!ui.tune + '"') + "</div>" +
       tuneHtml() +
@@ -539,7 +540,7 @@
     }
     menu.innerHTML = item("playlist", I.list, T("प्ले लिस्ट", "Playlist")) +
       (kept[cur.url] ? item("dl-remove", I.done, T("डाउनलोड हटाएँ", "Remove download"), key)
-        : item("dl", I.down, T("यह अध्याय डाउनलोड करें", "Download this chapter") + " (" + mb(cur.size) + ")", key)) +
+        : item("dl", I.down, T("यह " + unitOf(cur.book) + " डाउनलोड करें", "Download this chapter") + " (" + mb(cur.size) + ")", key)) +
       item("downloads", I.headset, T("सभी डाउनलोड", "All downloads")) +
       item("share", I.share, T("साझा करें", "Share"), ' data-slug="' + esc(cur.book.slug) + '"') +
       item("focus", I.full, T("पूर्ण स्क्रीन", "Full screen"), "", "abk-narrow") +
@@ -628,7 +629,7 @@
       (ctx.bookCss ? ctx.bookCss.replace(/<\/(?=style)/gi, "<\\/") : "");
     var frame = document.createElement("iframe");
     frame.className = "abk-bookframe";
-    frame.title = T("अध्यायका पाठ", "Chapter text");
+    frame.title = T("पाठ", "Chapter text");
     frame.srcdoc = '<!DOCTYPE html><html lang="hi" class="th-' + themeName() + '"><head><meta charset="UTF-8">' +
       '<meta http-equiv="Content-Security-Policy" content="script-src \'none\'; object-src \'none\'; frame-src \'none\'; form-action \'none\'">' +
       '<base href="' + esc(base) + '"><link rel="stylesheet" href="' + esc(new URL("master.css", document.baseURI).href) + '">' +
