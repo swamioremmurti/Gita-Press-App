@@ -23,13 +23,15 @@ for (let m, re = /<p\b([^>]*)>([\s\S]*?)<\/p>/g; (m = re.exec(html));) {
   if (/^(SHLOK|Shlok|Shlok-part-\d)( |$)/.test(cls)) {
     if (!cur) cur = { chapter, title, pos: m.index, lines: [] };
     cur.lines.push(t);
+    // one paragraph may hold several lines, broken by <br>: kept apart for the recording (the mapper matches the paragraph)
+    if (/<br/i.test(m[2])) (cur.br = cur.br || []).push(...m[2].split(/<br\s*\/?>/i).map(text).filter(Boolean));
     if (END.test(t)) flush();
     else if (cur.lines.length >= 10) flush('long');
     continue;
   }
   if (!/^(Page-Break|Footnotes)/.test(cls)) flush('cut');
   if (/^Heading/.test(cls)) { chapter = (m[1].match(/id="([^"]*)"/) || [])[1] || chapter; title = t; }
-  else if (/^uwach|^uvach/i.test(cls) && /(उवाच|रुवाच|त्युवाच|ऊचुः|ऊचतुः|वाच)$/.test(t) && !uvach.some(u => u.text === t))
+  else if (/^(uwach|uvach|uvaacha)/i.test(cls) && /(उवाच|रुवाच|त्युवाच|ऊचुः|ऊचतुः|वाच)\s*[।॥]?$/.test(t) && !uvach.some(u => u.text === t))
     uvach.push({ id: pre + 'u' + String(uvach.length + 1).padStart(2, '0'), text: t });
 }
 flush('end');

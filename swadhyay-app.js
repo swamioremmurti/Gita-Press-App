@@ -511,6 +511,7 @@
     "गंगालहरी.html": "assets/covers/gngaalaharee.webp",
     "गजलगीता.html": "assets/covers/gajalageetaa.webp",
     "गीता माधुर्य.html": "assets/covers/gita-madhurya-388.webp",
+    "श्रीविष्णुस्तोत्ररत्नाकर.html": "assets/covers/shri-vishnu-stotra-ratnakar.webp",
     "गीता माधुर्यम्.html": "assets/covers/geetaa-maadhury.webp",   // this picture reads गीता-माधुर्यम्
     "गो सेवा के चमत्कार.html": "assets/covers/go-sevaa-ke-chamatkaar.webp",
     "चिन्ता शोक कैसे मिटें.html": "assets/covers/chintaa-shok-kaise-miten.webp",
@@ -982,6 +983,7 @@
     "बृहस्पतिवार व्रतकथा.html": true,
     "प्रदोष (त्रयोदशी) व्रत कथा.html": true,
     "नृसिंह चतुर्दशी.html": true,
+    "श्रीविष्णुस्तोत्ररत्नाकर.html": true,
     "भारतीय मनोविज्ञान.html": true,
     "ब्रज का एक दिन.html": true,
     "कल्कि अवतार.html": true,
@@ -1188,6 +1190,7 @@
     "काशी-दर्शन.html": "kashi-darshan",
     "श्रीशिवमहापुराण.html": "shiv-mahapuran",
     "श्रीवाग्देवीस्तवः.html": "shri-vagdevi-stavah",
+    "श्रीविष्णुस्तोत्ररत्नाकर.html": "shri-vishnu-stotra-ratnakar",
     "महाभागवत (देवीपुराण).html": "mahabhagavat-devipurana",
     "छान्दोग्योपनिषद् (शांकरभाष्य).html": "chandogyopanishad-shankara-bhashya",
     "श्रीकृष्णलीलाका चिन्तन.html": "shri-krishna-leela-chintan",

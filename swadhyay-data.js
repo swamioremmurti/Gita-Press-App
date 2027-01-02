@@ -5862,5 +5862,16 @@ var SWADHYAY_BOOKS_RAW = [
         "swith_arth":  "yes",
         "arth_hide":  "stotra-arth*",
         "sizeKB":  30.9
+    },
+    {
+        "file":  "श्रीविष्णुस्तोत्ररत्नाकर.html",
+        "category":  "Stotra evam Naamavali",
+        "author":  "",
+        "tikakar":  "",
+        "translator":  "",
+        "publisher":  "स्वाध्याय",
+        "swith_arth":  "yes",
+        "arth_hide":  "stotra-arth*",
+        "sizeKB":  340.0
     }
 ];

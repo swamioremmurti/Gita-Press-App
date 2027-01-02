@@ -9,7 +9,8 @@ const OUT = path.join(ROOT, 'stotra-audio');
 const ALBUMS = [
   { slug: 'ganesha', title: 'गणेशस्तोत्ररत्नाकर', file: 'गणेशस्तोत्ररत्नाकर.html', cover: 'assets/covers/ganeshastotraratnaakar.webp' },
   { slug: 'devi', title: 'देवीस्तोत्ररत्नाकर', file: 'देवीस्तोत्ररत्नाकर.html', cover: 'assets/covers/devi-stotra-ratnakar.jpg' },
-  { slug: 'shiv', title: 'शिवस्तोत्ररत्नाकर', file: 'शिव स्तोत्र रत्नाकर.html', cover: 'assets/covers/shiv-stotra-ratnakar.jpg' }
+  { slug: 'shiv', title: 'शिवस्तोत्ररत्नाकर', file: 'शिव स्तोत्र रत्नाकर.html', cover: 'assets/covers/shiv-stotra-ratnakar.jpg' },
+  { slug: 'vishnu', title: 'श्रीविष्णुस्तोत्ररत्नाकर', file: 'श्रीविष्णुस्तोत्ररत्नाकर.html', cover: 'assets/covers/shri-vishnu-stotra-ratnakar.webp' }
 ];
 const text = h => h.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 const END = /॥\s*(\(?[०-९]+\)?\s*॥)?\s*[*†]*$/;
@@ -37,13 +38,13 @@ for (const a of ALBUMS) {
     if (!t) continue;
     if (/^(Sub-)?Heading/.test(cls)) { lost(); open(t.replace(/^[०-९]+[.।]\s*/, '').replace(/\s*[*†]+$/, '')); continue; }
     if (/^shlok/i.test(cls)) {
-      verse.push(t);
+      verse.push(...m[2].split(/<br\s*\/?>/i).map(text).filter(Boolean));
       if (src) { if (cur) cur.verses.push([src, verse]); verse = []; }
       else if (END.test(t)) lost();
       continue;
     }
     lost();
-    if (/^(Uvach|Uwach)/.test(cls) && src && cur) cur.verses.push([src, [t]]);
+    if (/^(Uvaacha|Uvach|Uwach)/.test(cls) && src && cur) cur.verses.push([src, [t]]);
   }
   lost();
   // Shiv is still being recorded: its stotras appear once complete. In the other books the odd

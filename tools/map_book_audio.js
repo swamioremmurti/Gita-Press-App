@@ -41,7 +41,7 @@ console.log('name groups:', place(list(`${key}_names_shlokas.json`), /^Text-/, f
 const uvId = new Map(list(`${key}_uvach.json`).map(u => [u.text, u.id]));
 let uv = 0;
 for (const p of paras) {
-  const file = /^(uwach|uvach)( |$)/i.test(p.cls) && uvId.has(p.t) && fileOf(uvId.get(p.t));
+  const file = /^(uwach|uvach|uvaacha)( |$)/i.test(p.cls) && uvId.has(p.t) && fileOf(uvId.get(p.t));
   if (file) { inserts.push({ at: p.at, file }); uv++; }
 }
 console.log('uvach lines with audio:', uv);
